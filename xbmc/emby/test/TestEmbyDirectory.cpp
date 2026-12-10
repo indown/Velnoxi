@@ -1,0 +1,293 @@
+/*
+ *  Copyright (C) 2026 Velnoxi contributors
+ *  This file is part of Velnoxi, a fork of Kodi - https://kodi.tv
+ *
+ *  SPDX-License-Identifier: GPL-2.0-or-later
+ *  See LICENSES/README.md for more information.
+ */
+
+#include "EmbyTestUtils.h"
+#include "FileItem.h"
+#include "FileItemList.h"
+#include "URL.h"
+#include "emby/EmbyClient.h"
+#include "emby/EmbyDirectory.h"
+#include "utils/JSONVariantParser.h"
+#include "utils/Variant.h"
+#include "video/Bookmark.h"
+#include "video/VideoInfoTag.h"
+
+#include <string>
+
+#include <gtest/gtest.h>
+
+using namespace KODI::EMBY;
+using namespace KODI::EMBY::TEST;
+
+namespace
+{
+const std::string ROOT{"emby://" + SERVER.id + "/"};
+const std::string API{"http://emby.test:8096/emby"};
+const std::string USER{"/Users/" + SERVER.userId};
+
+class TestEmbyDirectory : public testing::Test
+{
+protected:
+  bool List(const std::string& path)
+  {
+    return CEmbyDirectory::GetDirectory(m_client, CURL{ROOT + path}, m_items);
+  }
+
+  //! \brief The only request that was made, as a URL whose options are its parameters.
+  CURL Request() const
+  {
+    EXPECT_EQ(m_transport.m_requests.size(), 1U);
+    return m_transport.m_requests.empty() ? CURL{} : CURL{m_transport.m_requests[0].url};
+  }
+
+  CTransport m_transport;
+  const CEmbyClient m_client{SERVER, DEVICE, m_transport};
+  CFileItemList m_items;
+};
+} // namespace
+
+TEST_F(TestEmbyDirectory, ServerRootListsLibraries)
+{
+  m_transport.Answer(USER + "/Views", HTTP_OK, LoadRecording("views.json"));
+
+  ASSERT_TRUE(List(""));
+  EXPECT_EQ(Request().GetWithoutOptions(), API + USER + "/Views");
+  ASSERT_EQ(m_items.Size(), 2);
+  EXPECT_EQ(m_items[0]->GetPath(), ROOT + "movies/101/");
+  EXPECT_EQ(m_items[1]->GetPath(), ROOT + "tvshows/103/");
+}
+
+TEST_F(TestEmbyDirectory, Views)
+{
+  m_transport.Answer(USER + "/Views", HTTP_OK, LoadRecording("views.json"));
+
+  ASSERT_TRUE(List("views/"));
+  EXPECT_EQ(m_items.Size(), 2);
+}
+
+TEST_F(TestEmbyDirectory, MoviesOfALibrary)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("movies.json"));
+
+  ASSERT_TRUE(List("movies/101/"));
+  const CURL request{Request()};
+  EXPECT_EQ(request.GetWithoutOptions(), API + USER + "/Items");
+  EXPECT_EQ(request.GetOption("ParentId"), "101");
+  EXPECT_EQ(request.GetOption("IncludeItemTypes"), "Movie");
+  EXPECT_EQ(request.GetOption("Recursive"), "true");
+  EXPECT_EQ(request.GetOption("SortBy"), "SortName");
+  EXPECT_TRUE(request.HasOption("Fields"));
+
+  ASSERT_EQ(m_items.Size(), 3);
+  EXPECT_EQ(m_items[0]->GetLabel(), "蝙蝠侠：黑暗骑士");
+  EXPECT_EQ(m_items[1]->GetLabel(), "盗梦空间");
+  EXPECT_EQ(m_items[2]->GetLabel(), "沙丘");
+  EXPECT_EQ(m_items.GetContent(), "movies");
+}
+
+TEST_F(TestEmbyDirectory, MoviesOfAllLibraries)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("movies.json"));
+
+  ASSERT_TRUE(List("movies/"));
+  EXPECT_FALSE(Request().HasOption("ParentId"));
+  EXPECT_EQ(m_items.Size(), 3);
+}
+
+TEST_F(TestEmbyDirectory, SeriesOfALibrary)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("tvshows.json"));
+
+  ASSERT_TRUE(List("tvshows/103/"));
+  const CURL request{Request()};
+  EXPECT_EQ(request.GetOption("ParentId"), "103");
+  EXPECT_EQ(request.GetOption("IncludeItemTypes"), "Series");
+
+  ASSERT_EQ(m_items.Size(), 2);
+  EXPECT_EQ(m_items[0]->GetPath(), ROOT + "series/1112/");
+  EXPECT_EQ(m_items.GetContent(), "tvshows");
+}
+
+TEST_F(TestEmbyDirectory, SeasonsOfASeries)
+{
+  m_transport.Answer("/Shows/1112/Seasons", HTTP_OK, LoadRecording("seasons.json"));
+
+  ASSERT_TRUE(List("series/1112/"));
+  EXPECT_EQ(Request().GetOption("UserId"), SERVER.userId);
+
+  ASSERT_EQ(m_items.Size(), 2);
+  EXPECT_EQ(m_items[0]->GetPath(), ROOT + "series/1112/1122/");
+  EXPECT_EQ(m_items.GetContent(), "seasons");
+}
+
+TEST_F(TestEmbyDirectory, EpisodesOfASeason)
+{
+  m_transport.Answer("/Shows/1112/Episodes", HTTP_OK, LoadRecording("episodes.json"));
+
+  ASSERT_TRUE(List("series/1112/1122/"));
+  const CURL request{Request()};
+  EXPECT_EQ(request.GetOption("SeasonId"), "1122");
+  EXPECT_EQ(request.GetOption("UserId"), SERVER.userId);
+
+  ASSERT_EQ(m_items.Size(), 3);
+  EXPECT_EQ(m_items[2]->GetPath(), ROOT + "item/1127");
+  EXPECT_EQ(m_items.GetContent(), "episodes");
+}
+
+TEST_F(TestEmbyDirectory, ContinueWatching)
+{
+  m_transport.Answer(USER + "/Items/Resume", HTTP_OK, LoadRecording("resume.json"));
+
+  ASSERT_TRUE(List("resume/"));
+  EXPECT_EQ(Request().GetOption("MediaTypes"), "Video");
+
+  // an episode and a movie, in the order the server put them
+  CVariant recording;
+  ASSERT_TRUE(CJSONVariantParser::Parse(LoadRecording("resume.json"), recording));
+  ASSERT_EQ(m_items.Size(), 2);
+  for (int i = 0; i < m_items.Size(); ++i)
+  {
+    EXPECT_EQ(m_items[i]->GetPath(), ROOT + "item/" + recording["Items"][i]["Id"].asString());
+    EXPECT_TRUE(m_items[i]->GetVideoInfoTag()->GetResumePoint().IsSet());
+  }
+}
+
+TEST_F(TestEmbyDirectory, NextUp)
+{
+  m_transport.Answer("/Shows/NextUp", HTTP_OK, LoadRecording("nextup.json"));
+
+  ASSERT_TRUE(List("nextup/"));
+  const CURL request{Request()};
+  EXPECT_EQ(request.GetOption("UserId"), SERVER.userId);
+  EXPECT_EQ(request.GetOption("Legacynextup"), "true");
+
+  ASSERT_EQ(m_items.Size(), 2);
+  EXPECT_EQ(m_items[0]->GetPath(), ROOT + "item/1119");
+}
+
+TEST_F(TestEmbyDirectory, LatestComesAsBareList)
+{
+  m_transport.Answer(USER + "/Items/Latest", HTTP_OK, LoadRecording("latest.json"));
+
+  ASSERT_TRUE(List("latest/"));
+  ASSERT_EQ(m_items.Size(), 2);
+  EXPECT_EQ(m_items[0]->GetPath(), ROOT + "item/144");
+  EXPECT_EQ(m_items[1]->GetPath(), ROOT + "series/1112/");
+}
+
+TEST_F(TestEmbyDirectory, Search)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("search.json"));
+
+  ASSERT_TRUE(List("search/" + CURL::Encode("沙丘 2") + "/"));
+  const CURL request{Request()};
+  EXPECT_EQ(request.GetOption("SearchTerm"), "沙丘 2");
+  EXPECT_EQ(request.GetOption("Recursive"), "true");
+  EXPECT_EQ(request.GetOption("IncludeItemTypes"), "Movie,Series,Episode");
+  EXPECT_EQ(m_items.Size(), 2);
+}
+
+TEST_F(TestEmbyDirectory, Folder)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, R"({"Items": [], "TotalRecordCount": 0})");
+
+  ASSERT_TRUE(List("folder/55/"));
+  EXPECT_EQ(Request().GetOption("ParentId"), "55");
+  EXPECT_EQ(m_items.Size(), 0);
+}
+
+TEST_F(TestEmbyDirectory, Favourites)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("movies.json"));
+
+  ASSERT_TRUE(List("favourites/"));
+  const CURL request{Request()};
+  EXPECT_EQ(request.GetOption("Filters"), "IsFavorite");
+  EXPECT_EQ(request.GetOption("Recursive"), "true");
+  EXPECT_EQ(m_items.Size(), 3);
+}
+
+TEST_F(TestEmbyDirectory, DetailsOfOneItem)
+{
+  m_transport.Answer(USER + "/Items/136", HTTP_OK, LoadRecording("item.json"));
+
+  ASSERT_TRUE(List("details/136/"));
+  EXPECT_TRUE(Request().HasOption("Fields"));
+  ASSERT_EQ(m_items.Size(), 1);
+  EXPECT_EQ(m_items[0]->GetPath(), ROOT + "item/136");
+  EXPECT_EQ(m_items[0]->GetLabel(), "寻龙记");
+}
+
+TEST_F(TestEmbyDirectory, CastAndCrew)
+{
+  m_transport.Answer(USER + "/Items/159", HTTP_OK, LoadRecording("people.json"));
+
+  ASSERT_TRUE(List("people/159/"));
+  EXPECT_EQ(Request().GetOption("Fields"), "People");
+  ASSERT_EQ(m_items.Size(), 3);
+  EXPECT_EQ(m_items[0]->GetLabel(), "提莫西·查拉梅");
+  EXPECT_EQ(m_items[0]->GetLabel2(), "Paul Atreides");
+  EXPECT_NE(m_items[0]->GetArt("thumb").find("/Items/550/Images/Primary?tag="), std::string::npos);
+  EXPECT_FALSE(m_items[0]->IsFolder());
+}
+
+TEST_F(TestEmbyDirectory, SimilarItems)
+{
+  m_transport.Answer("/Items/159/Similar", HTTP_OK, LoadRecording("similar.json"));
+
+  ASSERT_TRUE(List("similar/159/"));
+  EXPECT_EQ(Request().GetOption("UserId"), SERVER.userId);
+  ASSERT_EQ(m_items.Size(), 2);
+  EXPECT_EQ(m_items[0]->GetPath(), ROOT + "item/157");
+}
+
+TEST_F(TestEmbyDirectory, NextEpisodeOfASeries)
+{
+  m_transport.Answer("/Shows/NextUp", HTTP_OK, LoadRecording("nextup-series.json"));
+
+  ASSERT_TRUE(List("nextup/1112/"));
+  const CURL request{Request()};
+  EXPECT_EQ(request.GetOption("SeriesId"), "1112");
+  EXPECT_EQ(request.GetOption("Limit"), "1");
+  ASSERT_EQ(m_items.Size(), 1);
+  EXPECT_EQ(m_items[0]->GetPath(), ROOT + "item/1127");
+}
+
+TEST_F(TestEmbyDirectory, IgnoresWhatFollowsAQuestionMark)
+{
+  m_transport.Answer(USER + "/Items/Resume", HTTP_OK, LoadRecording("resume.json"));
+
+  ASSERT_TRUE(List("resume/?rev=7"));
+  EXPECT_EQ(Request().GetWithoutOptions(), API + USER + "/Items/Resume");
+  EXPECT_EQ(m_items.Size(), 2);
+}
+
+TEST_F(TestEmbyDirectory, NothingToListWhileAnIdIsMissing)
+{
+  EXPECT_TRUE(List("details/"));
+  EXPECT_TRUE(List("series/?rev=2"));
+  EXPECT_TRUE(List("similar"));
+  EXPECT_EQ(m_items.Size(), 0);
+  EXPECT_TRUE(m_transport.m_requests.empty());
+}
+
+TEST_F(TestEmbyDirectory, NothingElseCanBeListed)
+{
+  EXPECT_FALSE(List("bogus/"));
+  EXPECT_FALSE(List("item/142"));
+  EXPECT_FALSE(List("resume/142/"));
+  EXPECT_TRUE(m_transport.m_requests.empty());
+}
+
+TEST_F(TestEmbyDirectory, FailsWhenTheServerDoes)
+{
+  m_transport.Answer(USER + "/Items", 500, "");
+
+  EXPECT_FALSE(List("movies/101/"));
+  EXPECT_EQ(m_items.Size(), 0);
+}

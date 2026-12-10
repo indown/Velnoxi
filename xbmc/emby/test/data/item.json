@@ -1,0 +1,503 @@
+{
+ "BackdropImageTags": [
+  "a4083e2b04a0ea405aeb7231206caae0"
+ ],
+ "Bitrate": 353168,
+ "CanDelete": true,
+ "CanDownload": true,
+ "Chapters": [
+  {
+   "ChapterIndex": 0,
+   "MarkerType": "Chapter",
+   "Name": "第 1 章",
+   "StartPositionTicks": 0
+  },
+  {
+   "ChapterIndex": 1,
+   "MarkerType": "Chapter",
+   "Name": "第 2 章",
+   "StartPositionTicks": 1200000000
+  },
+  {
+   "ChapterIndex": 2,
+   "MarkerType": "Chapter",
+   "Name": "第 3 章",
+   "StartPositionTicks": 2400000000
+  },
+  {
+   "ChapterIndex": 3,
+   "MarkerType": "Chapter",
+   "Name": "第 4 章",
+   "StartPositionTicks": 3600000000
+  },
+  {
+   "ChapterIndex": 4,
+   "MarkerType": "Chapter",
+   "Name": "第 5 章",
+   "StartPositionTicks": 4800000000
+  },
+  {
+   "ChapterIndex": 5,
+   "MarkerType": "Chapter",
+   "Name": "第 6 章",
+   "StartPositionTicks": 6000000000
+  }
+ ],
+ "CommunityRating": 7.322,
+ "Container": "mkv",
+ "DateCreated": "2026-12-09T19:30:03.0000000Z",
+ "DateModified": "2026-12-09T19:30:03.0000000Z",
+ "DisplayPreferencesId": "dbf7709c41faaa746463d67978eb863d",
+ "Etag": "251f072c84443c91555065b9d82d7e53",
+ "ExternalUrls": [
+  {
+   "Name": "IMDb",
+   "Url": "https://www.imdb.com/title/tt1727587"
+  },
+  {
+   "Name": "TheMovieDb",
+   "Url": "https://www.themoviedb.org/movie/45745"
+  },
+  {
+   "Name": "TheTVDB",
+   "Url": "https://thetvdb.com/dereferrer/movie/9413"
+  },
+  {
+   "Name": "Trakt",
+   "Url": "https://trakt.tv/search/tmdb/45745?id_type=movie"
+  }
+ ],
+ "FileName": "Sintel (2010).mkv",
+ "ForcedSortName": "寻龙记",
+ "GenreItems": [
+  {
+   "Id": 163,
+   "Name": "动画"
+  },
+  {
+   "Id": 223,
+   "Name": "奇幻"
+  },
+  {
+   "Id": 224,
+   "Name": "冒险"
+  }
+ ],
+ "Genres": [
+  "动画",
+  "奇幻",
+  "冒险"
+ ],
+ "Height": 480,
+ "Id": "136",
+ "ImageTags": {
+  "Logo": "791b645c6e65009d31129c8761af0001",
+  "Primary": "4c5c9b5398f87931fdae695fbcb1b099",
+  "Thumb": "76b8fbdc361256e1a6d58904e3dabc99"
+ },
+ "IsFolder": false,
+ "LocalTrailerCount": 0,
+ "LockData": false,
+ "LockedFields": [],
+ "MediaSources": [
+  {
+   "AddApiKeyToDirectStreamUrl": false,
+   "Bitrate": 353168,
+   "Chapters": [
+    {
+     "ChapterIndex": 0,
+     "MarkerType": "Chapter",
+     "Name": "第 1 章",
+     "StartPositionTicks": 0
+    },
+    {
+     "ChapterIndex": 1,
+     "MarkerType": "Chapter",
+     "Name": "第 2 章",
+     "StartPositionTicks": 1200000000
+    },
+    {
+     "ChapterIndex": 2,
+     "MarkerType": "Chapter",
+     "Name": "第 3 章",
+     "StartPositionTicks": 2400000000
+    },
+    {
+     "ChapterIndex": 3,
+     "MarkerType": "Chapter",
+     "Name": "第 4 章",
+     "StartPositionTicks": 3600000000
+    },
+    {
+     "ChapterIndex": 4,
+     "MarkerType": "Chapter",
+     "Name": "第 5 章",
+     "StartPositionTicks": 4800000000
+    },
+    {
+     "ChapterIndex": 5,
+     "MarkerType": "Chapter",
+     "Name": "第 6 章",
+     "StartPositionTicks": 6000000000
+    }
+   ],
+   "Container": "mkv",
+   "DefaultAudioStreamIndex": 1,
+   "Formats": [],
+   "HasMixedProtocols": false,
+   "Id": "mediasource_136",
+   "IsInfiniteStream": false,
+   "IsRemote": false,
+   "ItemId": "136",
+   "MediaStreams": [
+    {
+     "AspectRatio": "427:240",
+     "AttachmentSize": 0,
+     "AverageFrameRate": 24,
+     "BitDepth": 8,
+     "BitRate": 353168,
+     "Codec": "h264",
+     "DisplayTitle": "480p H264",
+     "ExtendedVideoSubType": "None",
+     "ExtendedVideoSubTypeDescription": "None",
+     "ExtendedVideoType": "None",
+     "Height": 480,
+     "Index": 0,
+     "IsAnamorphic": false,
+     "IsDefault": false,
+     "IsExternal": false,
+     "IsForced": false,
+     "IsHearingImpaired": false,
+     "IsInterlaced": false,
+     "IsTextSubtitleStream": false,
+     "Level": 31,
+     "NalLengthSize": "4",
+     "PixelFormat": "yuv420p",
+     "Profile": "High",
+     "Protocol": "File",
+     "RealFrameRate": 24,
+     "RefFrames": 1,
+     "SupportsExternalStream": false,
+     "TimeBase": "1/1000",
+     "Type": "Video",
+     "VideoRange": "SDR",
+     "Width": 854
+    },
+    {
+     "AttachmentSize": 0,
+     "BitRate": 192000,
+     "ChannelLayout": "stereo",
+     "Channels": 2,
+     "Codec": "aac",
+     "DisplayLanguage": "English",
+     "DisplayTitle": "English AAC stereo",
+     "ExtendedVideoSubType": "None",
+     "ExtendedVideoSubTypeDescription": "None",
+     "ExtendedVideoType": "None",
+     "Index": 1,
+     "IsDefault": false,
+     "IsExternal": false,
+     "IsForced": false,
+     "IsHearingImpaired": false,
+     "IsInterlaced": false,
+     "IsTextSubtitleStream": false,
+     "Language": "eng",
+     "Profile": "LC",
+     "Protocol": "File",
+     "SampleRate": 48000,
+     "SupportsExternalStream": false,
+     "TimeBase": "1/1000",
+     "Title": "English Stereo",
+     "Type": "Audio"
+    },
+    {
+     "AttachmentSize": 0,
+     "Codec": "ass",
+     "DisplayLanguage": "Chinese",
+     "DisplayTitle": "Chinese (ASS)",
+     "ExtendedVideoSubType": "None",
+     "ExtendedVideoSubTypeDescription": "None",
+     "ExtendedVideoType": "None",
+     "Index": 2,
+     "IsDefault": false,
+     "IsExternal": true,
+     "IsForced": false,
+     "IsHearingImpaired": false,
+     "IsInterlaced": false,
+     "IsTextSubtitleStream": true,
+     "Language": "zh",
+     "Path": "/mnt/media/movies/Sintel (2010)/Sintel (2010).chi.ass",
+     "Protocol": "File",
+     "SupportsExternalStream": true,
+     "Type": "Subtitle"
+    },
+    {
+     "AttachmentSize": 0,
+     "Codec": "srt",
+     "DisplayLanguage": "Chinese",
+     "DisplayTitle": "Chinese (SRT)",
+     "ExtendedVideoSubType": "None",
+     "ExtendedVideoSubTypeDescription": "None",
+     "ExtendedVideoType": "None",
+     "Index": 3,
+     "IsDefault": false,
+     "IsExternal": true,
+     "IsForced": false,
+     "IsHearingImpaired": false,
+     "IsInterlaced": false,
+     "IsTextSubtitleStream": true,
+     "Language": "zh",
+     "Path": "/mnt/media/movies/Sintel (2010)/Sintel (2010).chi.srt",
+     "Protocol": "File",
+     "SupportsExternalStream": true,
+     "Type": "Subtitle"
+    },
+    {
+     "AttachmentSize": 0,
+     "Codec": "srt",
+     "DisplayLanguage": "English",
+     "DisplayTitle": "English (SRT)",
+     "ExtendedVideoSubType": "None",
+     "ExtendedVideoSubTypeDescription": "None",
+     "ExtendedVideoType": "None",
+     "Index": 4,
+     "IsDefault": false,
+     "IsExternal": true,
+     "IsForced": false,
+     "IsHearingImpaired": false,
+     "IsInterlaced": false,
+     "IsTextSubtitleStream": true,
+     "Language": "en",
+     "Path": "/mnt/media/movies/Sintel (2010)/Sintel (2010).eng.srt",
+     "Protocol": "File",
+     "SupportsExternalStream": true,
+     "Type": "Subtitle"
+    }
+   ],
+   "Name": "寻龙记",
+   "Path": "/mnt/media/movies/Sintel (2010)/Sintel (2010).mkv",
+   "Protocol": "File",
+   "ReadAtNativeFramerate": false,
+   "RequiredHttpHeaders": {},
+   "RequiresClosing": false,
+   "RequiresLooping": false,
+   "RequiresOpening": false,
+   "RunTimeTicks": 7200210000,
+   "Size": 31786137,
+   "SupportsDirectPlay": true,
+   "SupportsDirectStream": true,
+   "SupportsProbing": true,
+   "SupportsTranscoding": true,
+   "Type": "Default"
+  }
+ ],
+ "MediaStreams": [
+  {
+   "AspectRatio": "427:240",
+   "AttachmentSize": 0,
+   "AverageFrameRate": 24,
+   "BitDepth": 8,
+   "BitRate": 353168,
+   "Codec": "h264",
+   "DisplayTitle": "480p H264",
+   "ExtendedVideoSubType": "None",
+   "ExtendedVideoSubTypeDescription": "None",
+   "ExtendedVideoType": "None",
+   "Height": 480,
+   "Index": 0,
+   "IsAnamorphic": false,
+   "IsDefault": false,
+   "IsExternal": false,
+   "IsForced": false,
+   "IsHearingImpaired": false,
+   "IsInterlaced": false,
+   "IsTextSubtitleStream": false,
+   "Level": 31,
+   "NalLengthSize": "4",
+   "PixelFormat": "yuv420p",
+   "Profile": "High",
+   "Protocol": "File",
+   "RealFrameRate": 24,
+   "RefFrames": 1,
+   "SupportsExternalStream": false,
+   "TimeBase": "1/1000",
+   "Type": "Video",
+   "VideoRange": "SDR",
+   "Width": 854
+  },
+  {
+   "AttachmentSize": 0,
+   "BitRate": 192000,
+   "ChannelLayout": "stereo",
+   "Channels": 2,
+   "Codec": "aac",
+   "DisplayLanguage": "English",
+   "DisplayTitle": "English AAC stereo",
+   "ExtendedVideoSubType": "None",
+   "ExtendedVideoSubTypeDescription": "None",
+   "ExtendedVideoType": "None",
+   "Index": 1,
+   "IsDefault": false,
+   "IsExternal": false,
+   "IsForced": false,
+   "IsHearingImpaired": false,
+   "IsInterlaced": false,
+   "IsTextSubtitleStream": false,
+   "Language": "eng",
+   "Profile": "LC",
+   "Protocol": "File",
+   "SampleRate": 48000,
+   "SupportsExternalStream": false,
+   "TimeBase": "1/1000",
+   "Title": "English Stereo",
+   "Type": "Audio"
+  },
+  {
+   "AttachmentSize": 0,
+   "Codec": "ass",
+   "DisplayLanguage": "Chinese",
+   "DisplayTitle": "Chinese (ASS)",
+   "ExtendedVideoSubType": "None",
+   "ExtendedVideoSubTypeDescription": "None",
+   "ExtendedVideoType": "None",
+   "Index": 2,
+   "IsDefault": false,
+   "IsExternal": true,
+   "IsForced": false,
+   "IsHearingImpaired": false,
+   "IsInterlaced": false,
+   "IsTextSubtitleStream": true,
+   "Language": "zh",
+   "Path": "/mnt/media/movies/Sintel (2010)/Sintel (2010).chi.ass",
+   "Protocol": "File",
+   "SupportsExternalStream": true,
+   "Type": "Subtitle"
+  },
+  {
+   "AttachmentSize": 0,
+   "Codec": "srt",
+   "DisplayLanguage": "Chinese",
+   "DisplayTitle": "Chinese (SRT)",
+   "ExtendedVideoSubType": "None",
+   "ExtendedVideoSubTypeDescription": "None",
+   "ExtendedVideoType": "None",
+   "Index": 3,
+   "IsDefault": false,
+   "IsExternal": true,
+   "IsForced": false,
+   "IsHearingImpaired": false,
+   "IsInterlaced": false,
+   "IsTextSubtitleStream": true,
+   "Language": "zh",
+   "Path": "/mnt/media/movies/Sintel (2010)/Sintel (2010).chi.srt",
+   "Protocol": "File",
+   "SupportsExternalStream": true,
+   "Type": "Subtitle"
+  },
+  {
+   "AttachmentSize": 0,
+   "Codec": "srt",
+   "DisplayLanguage": "English",
+   "DisplayTitle": "English (SRT)",
+   "ExtendedVideoSubType": "None",
+   "ExtendedVideoSubTypeDescription": "None",
+   "ExtendedVideoType": "None",
+   "Index": 4,
+   "IsDefault": false,
+   "IsExternal": true,
+   "IsForced": false,
+   "IsHearingImpaired": false,
+   "IsInterlaced": false,
+   "IsTextSubtitleStream": true,
+   "Language": "en",
+   "Path": "/mnt/media/movies/Sintel (2010)/Sintel (2010).eng.srt",
+   "Protocol": "File",
+   "SupportsExternalStream": true,
+   "Type": "Subtitle"
+  }
+ ],
+ "MediaType": "Video",
+ "Name": "寻龙记",
+ "OfficialRating": "PG",
+ "OriginalTitle": "Sintel",
+ "Overview": "Overview of 寻龙记.",
+ "ParentId": "108",
+ "PartCount": 1,
+ "Path": "/mnt/media/movies/Sintel (2010)/Sintel (2010).mkv",
+ "People": [
+  {
+   "Id": "343",
+   "Name": "哈里纳·雷金",
+   "PrimaryImageTag": "7cc31afd243150931c9ca5dfe375e723",
+   "Role": "Sintel (voice)",
+   "Type": "Actor"
+  },
+  {
+   "Id": "344",
+   "Name": "汤姆·霍夫曼",
+   "PrimaryImageTag": "6ae357050efc9f7fca2725b531d9cf79",
+   "Role": "Shaman (voice)",
+   "Type": "Actor"
+  },
+  {
+   "Id": "345",
+   "Name": "Colin Levy",
+   "PrimaryImageTag": "7435a2896d5c34ac7f7e382d5cd7b444",
+   "Role": "Director",
+   "Type": "Director"
+  },
+  {
+   "Id": "346",
+   "Name": "彤·罗森达尔",
+   "PrimaryImageTag": "d7b40eef853e12b748433b95390a8517",
+   "Role": "Producer",
+   "Type": "Producer"
+  },
+  {
+   "Id": "347",
+   "Name": "Esther Wouda",
+   "Role": "Writer",
+   "Type": "Writer"
+  }
+ ],
+ "PremiereDate": "2010-09-30T00:00:00.0000000Z",
+ "PresentationUniqueKey": "p-tmdb-Movie-45745-42ed953bd17f4b1c86a8cc45a97ac792",
+ "PrimaryImageAspectRatio": 0.6666666666666666,
+ "ProductionLocations": [
+  "Netherlands"
+ ],
+ "ProductionYear": 2010,
+ "ProviderIds": {
+  "Imdb": "tt1727587",
+  "Official Website": "http://durian.blender.org/",
+  "Tmdb": "45745",
+  "Tvdb": "9413"
+ },
+ "RemoteTrailers": [
+  {
+   "Url": "https://www.youtube.com/watch?v=HOfdboHvshg"
+  }
+ ],
+ "RunTimeTicks": 7200210000,
+ "ServerId": "feedfacefeedfacefeedfacefeedface",
+ "Size": 31786137,
+ "SortName": "寻龙记",
+ "Studios": [
+  {
+   "Id": 164,
+   "Name": "Blender Foundation"
+  }
+ ],
+ "SupportsSync": true,
+ "TagItems": [],
+ "Taglines": [],
+ "Type": "Movie",
+ "UserData": {
+  "IsFavorite": false,
+  "LastPlayedDate": "2026-12-10T15:42:05.0000000Z",
+  "PlayCount": 1,
+  "PlaybackPositionTicks": 0,
+  "Played": true
+ },
+ "Width": 854
+}

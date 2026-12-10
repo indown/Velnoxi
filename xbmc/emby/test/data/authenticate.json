@@ -1,0 +1,10 @@
+{
+ "AccessToken": "test-token",
+ "ServerId": "feedfacefeedfacefeedfacefeedface",
+ "User": {
+  "HasPassword": true,
+  "Id": "0123456789abcdef0123456789abcdef",
+  "Name": "tester",
+  "ServerId": "feedfacefeedfacefeedfacefeedface"
+ }
+}

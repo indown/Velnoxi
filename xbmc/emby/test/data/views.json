@@ -1,0 +1,75 @@
+{
+ "Items": [
+  {
+   "BackdropImageTags": [],
+   "CanDelete": false,
+   "CanDownload": false,
+   "CollectionType": "movies",
+   "DateCreated": "2026-12-09T19:33:46.0000000Z",
+   "DateModified": "0001-01-01T00:00:00.0000000Z",
+   "DisplayPreferencesId": "42ed953bd17f4b1c86a8cc45a97ac792",
+   "Etag": "f93b79a206277fe1e0d64ccd43195c12",
+   "ExternalUrls": [],
+   "ForcedSortName": "电影",
+   "Guid": "42ed953bd17f4b1c86a8cc45a97ac792",
+   "Id": "101",
+   "ImageTags": {
+    "Primary": "003a7a5a28c80858c582d9047ade245d"
+   },
+   "IsFolder": true,
+   "LockData": false,
+   "LockedFields": [],
+   "Name": "电影",
+   "ParentId": "2",
+   "PresentationUniqueKey": "42ed953bd17f4b1c86a8cc45a97ac792",
+   "PrimaryImageAspectRatio": 1.7777777777777777,
+   "ProviderIds": {},
+   "RemoteTrailers": [],
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "SortName": "电影",
+   "Taglines": [],
+   "Type": "CollectionFolder",
+   "UserData": {
+    "IsFavorite": false,
+    "PlaybackPositionTicks": 0,
+    "Played": false
+   }
+  },
+  {
+   "BackdropImageTags": [],
+   "CanDelete": false,
+   "CanDownload": false,
+   "CollectionType": "tvshows",
+   "DateCreated": "2026-12-09T19:33:47.0000000Z",
+   "DateModified": "0001-01-01T00:00:00.0000000Z",
+   "DisplayPreferencesId": "ea49e9bec0944e0ba54234dc0aa1f92a",
+   "Etag": "f93b79a206277fe1e0d64ccd43195c12",
+   "ExternalUrls": [],
+   "ForcedSortName": "剧集",
+   "Guid": "ea49e9bec0944e0ba54234dc0aa1f92a",
+   "Id": "103",
+   "ImageTags": {
+    "Primary": "278cbaaa29798bfb1b4bd5fbc773029b"
+   },
+   "IsFolder": true,
+   "LockData": false,
+   "LockedFields": [],
+   "Name": "剧集",
+   "ParentId": "2",
+   "PresentationUniqueKey": "ea49e9bec0944e0ba54234dc0aa1f92a",
+   "PrimaryImageAspectRatio": 1.7777777777777777,
+   "ProviderIds": {},
+   "RemoteTrailers": [],
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "SortName": "剧集",
+   "Taglines": [],
+   "Type": "CollectionFolder",
+   "UserData": {
+    "IsFavorite": false,
+    "PlaybackPositionTicks": 0,
+    "Played": false
+   }
+  }
+ ],
+ "TotalRecordCount": 2
+}

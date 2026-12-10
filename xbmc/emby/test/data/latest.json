@@ -1,0 +1,314 @@
+[
+ {
+  "BackdropImageTags": [
+   "136431990a48e97a478312b408b19101"
+  ],
+  "Bitrate": 733721,
+  "CommunityRating": 8.023,
+  "Container": "mkv",
+  "DateCreated": "2026-12-09T19:32:21.0000000Z",
+  "GenreItems": [
+   {
+    "Id": 385,
+    "Name": "剧情"
+   },
+   {
+    "Id": 733,
+    "Name": "历史"
+   },
+   {
+    "Id": 734,
+    "Name": "战争"
+   }
+  ],
+  "Genres": [
+   "剧情",
+   "历史",
+   "战争"
+  ],
+  "Id": "144",
+  "ImageTags": {
+   "Logo": "7e1d77b3124b09c3dc186d235f3669f1",
+   "Primary": "57d241accc173e9e3dd21eebfd446dd3",
+   "Thumb": "f0762994494f6f06cbdf621c5df394fb"
+  },
+  "IsFolder": false,
+  "MediaSources": [
+   {
+    "AddApiKeyToDirectStreamUrl": false,
+    "Bitrate": 733721,
+    "Chapters": [],
+    "Container": "mkv",
+    "DefaultAudioStreamIndex": 1,
+    "Formats": [],
+    "HasMixedProtocols": false,
+    "Id": "mediasource_144",
+    "IsInfiniteStream": false,
+    "IsRemote": false,
+    "ItemId": "144",
+    "MediaStreams": [
+     {
+      "AspectRatio": "16:9",
+      "AttachmentSize": 0,
+      "AverageFrameRate": 24,
+      "BitDepth": 10,
+      "BitRate": 733721,
+      "Codec": "hevc",
+      "ColorPrimaries": "bt2020",
+      "ColorSpace": "bt2020nc",
+      "ColorTransfer": "smpte2084",
+      "DisplayTitle": "4K HDR 10 HEVC",
+      "ExtendedVideoSubType": "Hdr10",
+      "ExtendedVideoSubTypeDescription": "HDR 10",
+      "ExtendedVideoType": "Hdr10",
+      "Height": 2160,
+      "Index": 0,
+      "IsAnamorphic": false,
+      "IsDefault": false,
+      "IsExternal": false,
+      "IsForced": false,
+      "IsHearingImpaired": false,
+      "IsInterlaced": false,
+      "IsTextSubtitleStream": false,
+      "Level": 150,
+      "PixelFormat": "yuv420p10le",
+      "Profile": "Main 10",
+      "Protocol": "File",
+      "RealFrameRate": 24,
+      "RefFrames": 1,
+      "SupportsExternalStream": false,
+      "TimeBase": "1/1000",
+      "Type": "Video",
+      "VideoRange": "HDR 10",
+      "Width": 3840
+     },
+     {
+      "AttachmentSize": 0,
+      "BitRate": 384000,
+      "ChannelLayout": "5.1",
+      "Channels": 6,
+      "Codec": "eac3",
+      "DisplayLanguage": "English",
+      "DisplayTitle": "English EAC3 5.1",
+      "ExtendedVideoSubType": "None",
+      "ExtendedVideoSubTypeDescription": "None",
+      "ExtendedVideoType": "None",
+      "Index": 1,
+      "IsDefault": false,
+      "IsExternal": false,
+      "IsForced": false,
+      "IsHearingImpaired": false,
+      "IsInterlaced": false,
+      "IsTextSubtitleStream": false,
+      "Language": "eng",
+      "Protocol": "File",
+      "SampleRate": 48000,
+      "SupportsExternalStream": false,
+      "TimeBase": "1/1000",
+      "Title": "English 5.1",
+      "Type": "Audio"
+     }
+    ],
+    "Name": "奥本海默",
+    "Path": "/mnt/media/movies/Oppenheimer (2023)/Oppenheimer (2023).mkv",
+    "Protocol": "File",
+    "ReadAtNativeFramerate": false,
+    "RequiredHttpHeaders": {},
+    "RequiresClosing": false,
+    "RequiresLooping": false,
+    "RequiresOpening": false,
+    "RunTimeTicks": 1200000000,
+    "Size": 11005819,
+    "SupportsDirectPlay": true,
+    "SupportsDirectStream": true,
+    "SupportsProbing": true,
+    "SupportsTranscoding": true,
+    "Type": "Default"
+   }
+  ],
+  "MediaStreams": [
+   {
+    "AspectRatio": "16:9",
+    "AttachmentSize": 0,
+    "AverageFrameRate": 24,
+    "BitDepth": 10,
+    "BitRate": 733721,
+    "Codec": "hevc",
+    "ColorPrimaries": "bt2020",
+    "ColorSpace": "bt2020nc",
+    "ColorTransfer": "smpte2084",
+    "DisplayTitle": "4K HDR 10 HEVC",
+    "ExtendedVideoSubType": "Hdr10",
+    "ExtendedVideoSubTypeDescription": "HDR 10",
+    "ExtendedVideoType": "Hdr10",
+    "Height": 2160,
+    "Index": 0,
+    "IsAnamorphic": false,
+    "IsDefault": false,
+    "IsExternal": false,
+    "IsForced": false,
+    "IsHearingImpaired": false,
+    "IsInterlaced": false,
+    "IsTextSubtitleStream": false,
+    "Level": 150,
+    "PixelFormat": "yuv420p10le",
+    "Profile": "Main 10",
+    "Protocol": "File",
+    "RealFrameRate": 24,
+    "RefFrames": 1,
+    "SupportsExternalStream": false,
+    "TimeBase": "1/1000",
+    "Type": "Video",
+    "VideoRange": "HDR 10",
+    "Width": 3840
+   },
+   {
+    "AttachmentSize": 0,
+    "BitRate": 384000,
+    "ChannelLayout": "5.1",
+    "Channels": 6,
+    "Codec": "eac3",
+    "DisplayLanguage": "English",
+    "DisplayTitle": "English EAC3 5.1",
+    "ExtendedVideoSubType": "None",
+    "ExtendedVideoSubTypeDescription": "None",
+    "ExtendedVideoType": "None",
+    "Index": 1,
+    "IsDefault": false,
+    "IsExternal": false,
+    "IsForced": false,
+    "IsHearingImpaired": false,
+    "IsInterlaced": false,
+    "IsTextSubtitleStream": false,
+    "Language": "eng",
+    "Protocol": "File",
+    "SampleRate": 48000,
+    "SupportsExternalStream": false,
+    "TimeBase": "1/1000",
+    "Title": "English 5.1",
+    "Type": "Audio"
+   }
+  ],
+  "MediaType": "Video",
+  "Name": "奥本海默",
+  "OfficialRating": "R",
+  "OriginalTitle": "Oppenheimer",
+  "Overview": "Overview of 奥本海默.",
+  "PremiereDate": "2023-07-19T00:00:00.0000000Z",
+  "ProductionYear": 2023,
+  "RunTimeTicks": 1200000000,
+  "ServerId": "feedfacefeedfacefeedfacefeedface",
+  "Size": 11005819,
+  "Studios": [
+   {
+    "Id": 548,
+    "Name": "Syncopy"
+   },
+   {
+    "Id": 735,
+    "Name": "Universal Pictures"
+   },
+   {
+    "Id": 736,
+    "Name": "Atlas Entertainment"
+   },
+   {
+    "Id": 737,
+    "Name": "Breakheart Films"
+   },
+   {
+    "Id": 738,
+    "Name": "Peters Creek Entertainment"
+   }
+  ],
+  "Taglines": [
+   "Tagline of 奥本海默."
+  ],
+  "Type": "Movie",
+  "UserData": {
+   "IsFavorite": false,
+   "PlayCount": 0,
+   "PlaybackPositionTicks": 0,
+   "Played": false
+  }
+ },
+ {
+  "AirDays": [],
+  "BackdropImageTags": [
+   "cb48bb8a7d8af5c7da9e2b1b220fc36d"
+  ],
+  "CommunityRating": 8.96,
+  "DateCreated": "2026-12-09T19:30:08.0000000Z",
+  "EndDate": "2013-09-29T00:00:00.0000000Z",
+  "GenreItems": [
+   {
+    "Id": 168,
+    "Name": "Drama"
+   },
+   {
+    "Id": 1168,
+    "Name": "Crime"
+   },
+   {
+    "Id": 1169,
+    "Name": "Thriller"
+   },
+   {
+    "Id": 1170,
+    "Name": "Western"
+   }
+  ],
+  "Genres": [
+   "Drama",
+   "Crime",
+   "Thriller",
+   "Western"
+  ],
+  "Id": "1112",
+  "ImageTags": {
+   "Logo": "f9feaca1e79ac4da5c357d90e8b81f15",
+   "Primary": "abf2efd40b2faa316cc4e0f6ae580f89",
+   "Thumb": "3dee67319102bd793d458326676d5e01"
+  },
+  "IsFolder": true,
+  "Name": "绝命毒师",
+  "OfficialRating": "18",
+  "OriginalTitle": "Breaking Bad",
+  "Overview": "Overview of 绝命毒师.",
+  "PremiereDate": "2008-01-20T00:00:00.0000000Z",
+  "ProductionYear": 2008,
+  "RecursiveItemCount": 8,
+  "RunTimeTicks": 28800000000,
+  "ServerId": "feedfacefeedfacefeedfacefeedface",
+  "Status": "Ended",
+  "Studios": [
+   {
+    "Id": 1171,
+    "Name": "AMC"
+   },
+   {
+    "Id": 1172,
+    "Name": "High Bridge Productions"
+   },
+   {
+    "Id": 1173,
+    "Name": "Gran Via Productions"
+   },
+   {
+    "Id": 1174,
+    "Name": "Sony Pictures Television"
+   }
+  ],
+  "Taglines": [
+   "Tagline of 绝命毒师."
+  ],
+  "Type": "Series",
+  "UserData": {
+   "IsFavorite": false,
+   "PlayCount": 0,
+   "PlaybackPositionTicks": 0,
+   "Played": false,
+   "UnplayedItemCount": 6
+  }
+ }
+]

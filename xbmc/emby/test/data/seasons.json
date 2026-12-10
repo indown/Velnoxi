@@ -1,0 +1,79 @@
+{
+ "Items": [
+  {
+   "BackdropImageTags": [],
+   "ChildCount": 3,
+   "DateCreated": "2026-12-09T19:30:08.0000000Z",
+   "GenreItems": [],
+   "Genres": [],
+   "Id": "1122",
+   "ImageTags": {
+    "Primary": "0df44445d20bf962e1de9b8adc754eb1"
+   },
+   "IndexNumber": 1,
+   "IsFolder": true,
+   "Name": "Season 1",
+   "ParentBackdropImageTags": [
+    "cb48bb8a7d8af5c7da9e2b1b220fc36d"
+   ],
+   "ParentBackdropItemId": "1112",
+   "ParentLogoImageTag": "f9feaca1e79ac4da5c357d90e8b81f15",
+   "ParentLogoItemId": "1112",
+   "ParentThumbImageTag": "3dee67319102bd793d458326676d5e01",
+   "ParentThumbItemId": "1112",
+   "RecursiveItemCount": 3,
+   "SeriesId": "1112",
+   "SeriesName": "绝命毒师",
+   "SeriesPrimaryImageTag": "abf2efd40b2faa316cc4e0f6ae580f89",
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "Studios": [],
+   "Taglines": [],
+   "Type": "Season",
+   "UserData": {
+    "IsFavorite": false,
+    "PlayCount": 0,
+    "PlaybackPositionTicks": 0,
+    "Played": false,
+    "UnplayedItemCount": 1
+   }
+  },
+  {
+   "BackdropImageTags": [],
+   "ChildCount": 2,
+   "DateCreated": "2026-12-09T19:30:08.0000000Z",
+   "GenreItems": [],
+   "Genres": [],
+   "Id": "1124",
+   "ImageTags": {
+    "Primary": "8e5515fa7f5b63871b8552fd5d86ad2b"
+   },
+   "IndexNumber": 2,
+   "IsFolder": true,
+   "Name": "Season 2",
+   "ParentBackdropImageTags": [
+    "cb48bb8a7d8af5c7da9e2b1b220fc36d"
+   ],
+   "ParentBackdropItemId": "1112",
+   "ParentLogoImageTag": "f9feaca1e79ac4da5c357d90e8b81f15",
+   "ParentLogoItemId": "1112",
+   "ParentThumbImageTag": "3dee67319102bd793d458326676d5e01",
+   "ParentThumbItemId": "1112",
+   "RecursiveItemCount": 2,
+   "SeriesId": "1112",
+   "SeriesName": "绝命毒师",
+   "SeriesPrimaryImageTag": "abf2efd40b2faa316cc4e0f6ae580f89",
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "Studios": [],
+   "Taglines": [],
+   "Type": "Season",
+   "UserData": {
+    "IsFavorite": false,
+    "PlayCount": 0,
+    "PlaybackPositionTicks": 0,
+    "Played": false,
+    "UnplayedItemCount": 2
+   }
+  }
+ ],
+ "TotalRecordCount": 2
+}

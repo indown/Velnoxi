@@ -1,0 +1,454 @@
+{
+ "BackdropImageTags": [
+  "3acbe134674ce9494e275ce6d5055ed4"
+ ],
+ "Bitrate": 759431,
+ "CanDelete": true,
+ "CanDownload": true,
+ "Chapters": [
+  {
+   "ChapterIndex": 0,
+   "MarkerType": "Chapter",
+   "Name": "第 1 章",
+   "StartPositionTicks": 0
+  },
+  {
+   "ChapterIndex": 1,
+   "MarkerType": "Chapter",
+   "Name": "第 2 章",
+   "StartPositionTicks": 1200000000
+  },
+  {
+   "ChapterIndex": 2,
+   "MarkerType": "Chapter",
+   "Name": "第 3 章",
+   "StartPositionTicks": 2400000000
+  },
+  {
+   "ChapterIndex": 3,
+   "MarkerType": "Chapter",
+   "Name": "第 4 章",
+   "StartPositionTicks": 3600000000
+  },
+  {
+   "ChapterIndex": 4,
+   "MarkerType": "Chapter",
+   "Name": "第 5 章",
+   "StartPositionTicks": 4800000000
+  },
+  {
+   "ChapterIndex": 5,
+   "MarkerType": "Chapter",
+   "Name": "第 6 章",
+   "StartPositionTicks": 6000000000
+  }
+ ],
+ "CommunityRating": 7.789,
+ "Container": "mkv",
+ "DateCreated": "2026-12-09T19:30:05.0000000Z",
+ "DateModified": "2026-12-09T19:30:05.0000000Z",
+ "DisplayPreferencesId": "dbf7709c41faaa746463d67978eb863d",
+ "Etag": "e7e21dc675d048f587e9493f256ea637",
+ "ExternalUrls": [
+  {
+   "Name": "IMDb",
+   "Url": "https://www.imdb.com/title/tt1160419"
+  },
+  {
+   "Name": "TheMovieDb",
+   "Url": "https://www.themoviedb.org/movie/438631"
+  },
+  {
+   "Name": "TheTVDB",
+   "Url": "https://thetvdb.com/dereferrer/movie/290061"
+  },
+  {
+   "Name": "Trakt",
+   "Url": "https://trakt.tv/search/tmdb/438631?id_type=movie"
+  }
+ ],
+ "FileName": "Dune (2021) - 1080p.mkv",
+ "ForcedSortName": "沙丘",
+ "GenreItems": [
+  {
+   "Id": 336,
+   "Name": "科幻"
+  },
+  {
+   "Id": 224,
+   "Name": "冒险"
+  }
+ ],
+ "Genres": [
+  "科幻",
+  "冒险"
+ ],
+ "Height": 1080,
+ "Id": "159",
+ "ImageTags": {
+  "Logo": "84570ffbf1d9d9c9631fdcafe1d62856",
+  "Primary": "9085c8d3f9523e8d31665e2928286479",
+  "Thumb": "9559274cabd8b8e2ee9a7aaf3f81486c"
+ },
+ "IsFolder": false,
+ "LocalTrailerCount": 0,
+ "LockData": false,
+ "LockedFields": [],
+ "MediaSources": [
+  {
+   "AddApiKeyToDirectStreamUrl": false,
+   "Bitrate": 733721,
+   "Chapters": [],
+   "Container": "mkv",
+   "DefaultAudioStreamIndex": 1,
+   "Formats": [],
+   "HasMixedProtocols": false,
+   "Id": "mediasource_158",
+   "IsInfiniteStream": false,
+   "IsRemote": false,
+   "ItemId": "158",
+   "MediaStreams": [
+    {
+     "AspectRatio": "16:9",
+     "AttachmentSize": 0,
+     "AverageFrameRate": 24,
+     "BitDepth": 10,
+     "BitRate": 733721,
+     "Codec": "hevc",
+     "ColorPrimaries": "bt2020",
+     "ColorSpace": "bt2020nc",
+     "ColorTransfer": "smpte2084",
+     "DisplayTitle": "4K HDR 10 HEVC",
+     "ExtendedVideoSubType": "Hdr10",
+     "ExtendedVideoSubTypeDescription": "HDR 10",
+     "ExtendedVideoType": "Hdr10",
+     "Height": 2160,
+     "Index": 0,
+     "IsAnamorphic": false,
+     "IsDefault": false,
+     "IsExternal": false,
+     "IsForced": false,
+     "IsHearingImpaired": false,
+     "IsInterlaced": false,
+     "IsTextSubtitleStream": false,
+     "Level": 150,
+     "PixelFormat": "yuv420p10le",
+     "Profile": "Main 10",
+     "Protocol": "File",
+     "RealFrameRate": 24,
+     "RefFrames": 1,
+     "SupportsExternalStream": false,
+     "TimeBase": "1/1000",
+     "Type": "Video",
+     "VideoRange": "HDR 10",
+     "Width": 3840
+    },
+    {
+     "AttachmentSize": 0,
+     "BitRate": 384000,
+     "ChannelLayout": "5.1",
+     "Channels": 6,
+     "Codec": "eac3",
+     "DisplayLanguage": "English",
+     "DisplayTitle": "English EAC3 5.1",
+     "ExtendedVideoSubType": "None",
+     "ExtendedVideoSubTypeDescription": "None",
+     "ExtendedVideoType": "None",
+     "Index": 1,
+     "IsDefault": false,
+     "IsExternal": false,
+     "IsForced": false,
+     "IsHearingImpaired": false,
+     "IsInterlaced": false,
+     "IsTextSubtitleStream": false,
+     "Language": "eng",
+     "Protocol": "File",
+     "SampleRate": 48000,
+     "SupportsExternalStream": false,
+     "TimeBase": "1/1000",
+     "Title": "English 5.1",
+     "Type": "Audio"
+    }
+   ],
+   "Name": "2160p",
+   "Path": "/mnt/media/movies/Dune (2021)/Dune (2021) - 2160p.mkv",
+   "Protocol": "File",
+   "ReadAtNativeFramerate": false,
+   "RequiredHttpHeaders": {},
+   "RequiresClosing": false,
+   "RequiresLooping": false,
+   "RequiresOpening": false,
+   "RunTimeTicks": 1200000000,
+   "Size": 11005819,
+   "SupportsDirectPlay": true,
+   "SupportsDirectStream": true,
+   "SupportsProbing": true,
+   "SupportsTranscoding": true,
+   "Type": "Grouping"
+  },
+  {
+   "AddApiKeyToDirectStreamUrl": false,
+   "Bitrate": 759431,
+   "Chapters": [
+    {
+     "ChapterIndex": 0,
+     "MarkerType": "Chapter",
+     "Name": "第 1 章",
+     "StartPositionTicks": 0
+    },
+    {
+     "ChapterIndex": 1,
+     "MarkerType": "Chapter",
+     "Name": "第 2 章",
+     "StartPositionTicks": 1200000000
+    },
+    {
+     "ChapterIndex": 2,
+     "MarkerType": "Chapter",
+     "Name": "第 3 章",
+     "StartPositionTicks": 2400000000
+    },
+    {
+     "ChapterIndex": 3,
+     "MarkerType": "Chapter",
+     "Name": "第 4 章",
+     "StartPositionTicks": 3600000000
+    },
+    {
+     "ChapterIndex": 4,
+     "MarkerType": "Chapter",
+     "Name": "第 5 章",
+     "StartPositionTicks": 4800000000
+    },
+    {
+     "ChapterIndex": 5,
+     "MarkerType": "Chapter",
+     "Name": "第 6 章",
+     "StartPositionTicks": 6000000000
+    }
+   ],
+   "Container": "mkv",
+   "DefaultAudioStreamIndex": 1,
+   "Formats": [],
+   "HasMixedProtocols": false,
+   "Id": "mediasource_159",
+   "IsInfiniteStream": false,
+   "IsRemote": false,
+   "ItemId": "159",
+   "MediaStreams": [
+    {
+     "AspectRatio": "16:9",
+     "AttachmentSize": 0,
+     "AverageFrameRate": 24,
+     "BitDepth": 8,
+     "BitRate": 759431,
+     "Codec": "h264",
+     "DisplayTitle": "1080p H264",
+     "ExtendedVideoSubType": "None",
+     "ExtendedVideoSubTypeDescription": "None",
+     "ExtendedVideoType": "None",
+     "Height": 1080,
+     "Index": 0,
+     "IsAnamorphic": false,
+     "IsDefault": false,
+     "IsExternal": false,
+     "IsForced": false,
+     "IsHearingImpaired": false,
+     "IsInterlaced": false,
+     "IsTextSubtitleStream": false,
+     "Level": 40,
+     "NalLengthSize": "4",
+     "PixelFormat": "yuv420p",
+     "Profile": "High",
+     "Protocol": "File",
+     "RealFrameRate": 24,
+     "RefFrames": 1,
+     "SupportsExternalStream": false,
+     "TimeBase": "1/1000",
+     "Type": "Video",
+     "VideoRange": "SDR",
+     "Width": 1920
+    },
+    {
+     "AttachmentSize": 0,
+     "BitRate": 384000,
+     "ChannelLayout": "5.1",
+     "Channels": 6,
+     "Codec": "eac3",
+     "DisplayLanguage": "English",
+     "DisplayTitle": "English EAC3 5.1",
+     "ExtendedVideoSubType": "None",
+     "ExtendedVideoSubTypeDescription": "None",
+     "ExtendedVideoType": "None",
+     "Index": 1,
+     "IsDefault": false,
+     "IsExternal": false,
+     "IsForced": false,
+     "IsHearingImpaired": false,
+     "IsInterlaced": false,
+     "IsTextSubtitleStream": false,
+     "Language": "eng",
+     "Protocol": "File",
+     "SampleRate": 48000,
+     "SupportsExternalStream": false,
+     "TimeBase": "1/1000",
+     "Title": "English 5.1",
+     "Type": "Audio"
+    }
+   ],
+   "Name": "1080p",
+   "Path": "/mnt/media/movies/Dune (2021)/Dune (2021) - 1080p.mkv",
+   "Protocol": "File",
+   "ReadAtNativeFramerate": false,
+   "RequiredHttpHeaders": {},
+   "RequiresClosing": false,
+   "RequiresLooping": false,
+   "RequiresOpening": false,
+   "RunTimeTicks": 7200000000,
+   "Size": 68348863,
+   "SupportsDirectPlay": true,
+   "SupportsDirectStream": true,
+   "SupportsProbing": true,
+   "SupportsTranscoding": true,
+   "Type": "Default"
+  }
+ ],
+ "MediaStreams": [
+  {
+   "AspectRatio": "16:9",
+   "AttachmentSize": 0,
+   "AverageFrameRate": 24,
+   "BitDepth": 8,
+   "BitRate": 759431,
+   "Codec": "h264",
+   "DisplayTitle": "1080p H264",
+   "ExtendedVideoSubType": "None",
+   "ExtendedVideoSubTypeDescription": "None",
+   "ExtendedVideoType": "None",
+   "Height": 1080,
+   "Index": 0,
+   "IsAnamorphic": false,
+   "IsDefault": false,
+   "IsExternal": false,
+   "IsForced": false,
+   "IsHearingImpaired": false,
+   "IsInterlaced": false,
+   "IsTextSubtitleStream": false,
+   "Level": 40,
+   "NalLengthSize": "4",
+   "PixelFormat": "yuv420p",
+   "Profile": "High",
+   "Protocol": "File",
+   "RealFrameRate": 24,
+   "RefFrames": 1,
+   "SupportsExternalStream": false,
+   "TimeBase": "1/1000",
+   "Type": "Video",
+   "VideoRange": "SDR",
+   "Width": 1920
+  },
+  {
+   "AttachmentSize": 0,
+   "BitRate": 384000,
+   "ChannelLayout": "5.1",
+   "Channels": 6,
+   "Codec": "eac3",
+   "DisplayLanguage": "English",
+   "DisplayTitle": "English EAC3 5.1",
+   "ExtendedVideoSubType": "None",
+   "ExtendedVideoSubTypeDescription": "None",
+   "ExtendedVideoType": "None",
+   "Index": 1,
+   "IsDefault": false,
+   "IsExternal": false,
+   "IsForced": false,
+   "IsHearingImpaired": false,
+   "IsInterlaced": false,
+   "IsTextSubtitleStream": false,
+   "Language": "eng",
+   "Protocol": "File",
+   "SampleRate": 48000,
+   "SupportsExternalStream": false,
+   "TimeBase": "1/1000",
+   "Title": "English 5.1",
+   "Type": "Audio"
+  }
+ ],
+ "MediaType": "Video",
+ "Name": "沙丘",
+ "OfficialRating": "PG-13",
+ "OriginalTitle": "Dune",
+ "Overview": "Overview of 沙丘.",
+ "ParentId": "129",
+ "PartCount": 1,
+ "Path": "/mnt/media/movies/Dune (2021)/Dune (2021) - 1080p.mkv",
+ "People": [
+  {
+   "Id": "550",
+   "Name": "提莫西·查拉梅",
+   "PrimaryImageTag": "ea0fc01cfd600e7603119e4808ca6cc9",
+   "Role": "Paul Atreides",
+   "Type": "Actor"
+  },
+  {
+   "Id": "552",
+   "Name": "丽贝卡·弗格森",
+   "PrimaryImageTag": "2610c034f744b1eb97debe53f98885fa",
+   "Role": "Lady Jessica Atreides",
+   "Type": "Actor"
+  },
+  {
+   "Id": "248",
+   "Name": "奥斯卡·伊萨克",
+   "PrimaryImageTag": "a855f11471d49fb9b7fa064b9274871d",
+   "Role": "Duke Leto Atreides",
+   "Type": "Actor"
+  }
+ ],
+ "PremiereDate": "2021-09-15T00:00:00.0000000Z",
+ "PresentationUniqueKey": "p-tmdb-Movie-438631-42ed953bd17f4b1c86a8cc45a97ac792",
+ "PrimaryImageAspectRatio": 0.6666666666666666,
+ "ProductionLocations": [
+  "United States"
+ ],
+ "ProductionYear": 2021,
+ "ProviderIds": {
+  "Imdb": "tt1160419",
+  "Tmdb": "438631",
+  "Tvdb": "290061"
+ },
+ "RemoteTrailers": [
+  {
+   "Url": "https://www.youtube.com/watch?v=n9xhJrPXop4"
+  },
+  {
+   "Url": "https://www.youtube.com/watch?v=8g18jFHCLXk"
+  },
+  {
+   "Url": "https://www.youtube.com/watch?v=w0HgHet0sxg"
+  }
+ ],
+ "RunTimeTicks": 7200000000,
+ "ServerId": "feedfacefeedfacefeedfacefeedface",
+ "Size": 68348863,
+ "SortName": "沙丘",
+ "Studios": [
+  {
+   "Id": 547,
+   "Name": "Legendary Pictures"
+  }
+ ],
+ "SupportsSync": true,
+ "TagItems": [],
+ "Taglines": [
+  "Tagline of 沙丘."
+ ],
+ "Type": "Movie",
+ "UserData": {
+  "IsFavorite": false,
+  "PlayCount": 0,
+  "PlaybackPositionTicks": 0,
+  "Played": false
+ },
+ "Width": 1920
+}

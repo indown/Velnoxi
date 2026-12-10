@@ -1,0 +1,13 @@
+{
+ "Id": "feedfacefeedfacefeedfacefeedface",
+ "LocalAddress": "http://emby.test:8096",
+ "LocalAddresses": [
+  "http://emby.test:8096"
+ ],
+ "RemoteAddresses": [
+  "http://emby.test:8096"
+ ],
+ "ServerName": "Test Server",
+ "Version": "4.9.3.0",
+ "WanAddress": "http://emby.test:8096"
+}
