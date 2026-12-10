@@ -29,6 +29,17 @@ class CEmbyClient;
 class CEmbyService;
 
 /*!
+ * \brief Describe an item of which only the path is known.
+ *
+ * The description holds where the user stopped watching, which is asked for before an item is
+ * played from its path alone.
+ */
+bool LoadDetails(const CEmbyClient& client, CFileItem& item);
+
+//! \brief The same, on the server that the path names.
+bool LoadDetails(CFileItem& item);
+
+/*!
  * \brief Get an item ready to be played.
  *
  * Fills in where the player reads the video from, the external subtitles, and the playback

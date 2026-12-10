@@ -11,6 +11,7 @@
 #include "CueDocument.h"
 #include "ServiceBroker.h"
 #include "Util.h"
+#include "emby/EmbyPlayback.h"
 #include "events/IEvent.h"
 #include "filesystem/CurlFile.h"
 #include "filesystem/Directory.h"
@@ -2248,6 +2249,9 @@ bool CFileItem::LoadDetails()
     CLog::LogF(LOGERROR, "Error filling PVR item details (path={})", GetPath());
     return false;
   }
+
+  if (URIUtils::IsProtocol(m_strPath, "emby"))
+    return HasVideoInfoTag() || EMBY::LoadDetails(*this);
 
   if (!PLAYLIST::IsPlayList(*this) && VIDEO::IsVideo(*this))
   {

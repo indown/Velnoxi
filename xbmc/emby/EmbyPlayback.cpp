@@ -13,6 +13,7 @@
 #include "EmbyService.h"
 #include "FileItem.h"
 #include "ServiceBroker.h"
+#include "URL.h"
 #include "application/Application.h"
 #include "application/ApplicationComponents.h"
 #include "application/ApplicationPlayer.h"
@@ -25,6 +26,7 @@
 #include <algorithm>
 #include <chrono>
 #include <mutex>
+#include <optional>
 #include <utility>
 
 using namespace KODI::EMBY;
@@ -42,6 +44,33 @@ constexpr const char* PROPERTY_PLAY_SESSION{"emby.playsessionid"};
 constexpr const char* PROPERTY_MEDIA_SOURCE{"emby.mediasourceid"};
 } // namespace
 
+bool KODI::EMBY::LoadDetails(const CEmbyClient& client, CFileItem& item)
+{
+  std::string serverId;
+  std::string itemId;
+  if (!ParseItemPath(item.GetPath(), serverId, itemId))
+    return false;
+
+  CVariant dto;
+  if (client.Get("/Users/" + client.GetServer().userId + "/Items/" + itemId,
+                 {{"Fields", ITEM_FIELDS}}, dto) != HTTP_OK)
+    return false;
+  const std::shared_ptr<CFileItem> described{CreateFileItem(dto, client)};
+  if (!described || !described->HasVideoInfoTag() || described->IsFolder())
+    return false;
+  item.SetLabel(described->GetLabel());
+  item.SetArt(described->GetArt());
+  *item.GetVideoInfoTag() = *described->GetVideoInfoTag();
+  return true;
+}
+
+bool KODI::EMBY::LoadDetails(CFileItem& item)
+{
+  const std::string serverId{CURL{item.GetPath()}.GetHostName()};
+  const std::optional<CEmbyClient> client{CServiceBroker::GetEmbyService().GetClient(serverId)};
+  return client && LoadDetails(*client, item);
+}
+
 bool KODI::EMBY::PrepareForPlayback(const CEmbyClient& client, CFileItem& item)
 {
   std::string serverId;
@@ -50,19 +79,8 @@ bool KODI::EMBY::PrepareForPlayback(const CEmbyClient& client, CFileItem& item)
     return false;
   const std::string& userId{client.GetServer().userId};
 
-  if (!item.HasVideoInfoTag())
-  {
-    CVariant dto;
-    if (client.Get("/Users/" + userId + "/Items/" + itemId, {{"Fields", ITEM_FIELDS}}, dto) !=
-        HTTP_OK)
-      return false;
-    const std::shared_ptr<CFileItem> described{CreateFileItem(dto, client)};
-    if (!described || !described->HasVideoInfoTag() || described->IsFolder())
-      return false;
-    item.SetLabel(described->GetLabel());
-    item.SetArt(described->GetArt());
-    *item.GetVideoInfoTag() = *described->GetVideoInfoTag();
-  }
+  if (!item.HasVideoInfoTag() && !LoadDetails(client, item))
+    return false;
 
   CVariant info;
   if (client.Post("/Items/" + itemId + "/PlaybackInfo", {{"UserId", userId}}, CVariant{}, info) !=

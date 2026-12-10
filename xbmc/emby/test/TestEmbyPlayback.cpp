@@ -93,6 +93,19 @@ TEST_F(TestEmbyPlayback, PlaysTheFirstOfSeveralVersions)
   EXPECT_FALSE(item.HasProperty("subtitle:1"));
 }
 
+TEST_F(TestEmbyPlayback, APathLearnsWhereToResume)
+{
+  m_transport.Answer("/Users/" + SERVER.userId + "/Items/7", HTTP_OK,
+                     R"({"Name": "A film", "Id": "7", "Type": "Movie", "RunTimeTicks": 6000000000,
+                         "UserData": {"PlaybackPositionTicks": 1200000000}})");
+  CFileItem item{GetItemPath(SERVER.id, "7"), false};
+
+  ASSERT_TRUE(LoadDetails(m_client, item));
+
+  EXPECT_EQ(item.GetLabel(), "A film");
+  EXPECT_DOUBLE_EQ(item.GetVideoInfoTag()->GetResumePoint().timeInSeconds, 120.0);
+}
+
 TEST_F(TestEmbyPlayback, DescribesAnItemThatIsOnlyAPath)
 {
   m_transport.Answer("/Users/" + SERVER.userId + "/Items/136", HTTP_OK, LoadRecording("item.json"));
