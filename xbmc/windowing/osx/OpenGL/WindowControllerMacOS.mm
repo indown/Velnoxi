@@ -13,6 +13,7 @@
 #include "application/Application.h"
 #include "interfaces/AnnouncementManager.h"
 #include "messaging/ApplicationMessenger.h"
+#include "settings/AdvancedSettings.h"
 #include "settings/DisplaySettings.h"
 #include "settings/Settings.h"
 #include "settings/SettingsComponent.h"
@@ -24,6 +25,9 @@ namespace
 {
 void EnableRenderGUI(bool enable)
 {
+  if (!enable && CServiceBroker::GetSettingsComponent()->GetAdvancedSettings()->m_guiRenderWhenOccluded)
+    return;
+
   const std::shared_ptr<CAppInboundProtocol> appPort(CServiceBroker::GetAppPort());
   if (appPort)
     appPort->SetRenderGUI(enable);

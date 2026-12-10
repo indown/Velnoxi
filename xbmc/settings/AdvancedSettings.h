@@ -389,6 +389,8 @@ class CAdvancedSettings : public ISettingCallback, public ISettingsHandler
     int32_t m_guiAnisotropicFiltering{0};
     bool m_guiFrontToBackRendering{false};
     bool m_guiGeometryClear{true};
+    //! Keep rendering the GUI while its window is hidden behind others (macOS)
+    bool m_guiRenderWhenOccluded{false};
     bool m_guiAsyncTextureUpload{false};
     bool m_guiVideoLayoutTransparent{false};
 
