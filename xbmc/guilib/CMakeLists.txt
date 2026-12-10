@@ -66,6 +66,7 @@ set(SOURCES DDSImage.cpp
             IWindowManagerCallback.cpp
             SkinMapManager.cpp
             StereoscopicsManager.cpp
+            SVGImage.cpp
             TextureBundle.cpp
             TextureBundleXBT.cpp
             Texture.cpp
@@ -157,6 +158,7 @@ set(HEADERS AspectRatio.h
             IWindowManagerCallback.h
             SkinMapManager.h
             StereoscopicsManager.h
+            SVGImage.h
             Texture.h
             TextureBase.h
             TextureBundle.h
@@ -210,6 +212,9 @@ if(CORE_SYSTEM_NAME STREQUAL windows OR CORE_SYSTEM_NAME STREQUAL windowsstore)
 endif()
 
 core_add_library(guilib)
+
+# NanoSVG, which SVGImage.cpp draws with
+target_include_directories(${CORE_LIBRARY} SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/lib/nanosvg)
 
 if(CORE_SYSTEM_NAME STREQUAL windows OR CORE_SYSTEM_NAME STREQUAL windowsstore)
   set(SHADERS_VERTEX guishader_clip_vert.hlsl

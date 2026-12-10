@@ -13,6 +13,7 @@
 #include "addons/ImageDecoder.h"
 #include "addons/addoninfo/AddonType.h"
 #include "guilib/FFmpegImage.h"
+#include "guilib/SVGImage.h"
 #include "utils/Mime.h"
 
 #include <mutex>
@@ -37,6 +38,10 @@ IImage* ImageFactory::CreateLoader(const CURL& url)
 
 IImage* ImageFactory::CreateLoaderFromMimeType(const std::string& strMimeType)
 {
+  // a drawing, which FFmpeg has no decoder for; "image/svg" is what the file extension gives
+  if (strMimeType == "image/svg+xml" || strMimeType == "image/svg")
+    return new CSVGImage();
+
   auto addonInfos = CServiceBroker::GetExtsMimeSupportList().GetMimetypeSupportedAddonInfos(
       strMimeType, CExtsMimeSupportList::FilterSelect::all);
   for (const auto& addonInfo : addonInfos)
