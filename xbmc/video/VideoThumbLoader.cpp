@@ -185,7 +185,8 @@ bool CVideoThumbLoader::LoadItem(CFileItem* pItem)
 
 bool CVideoThumbLoader::LoadItemCached(CFileItem* pItem)
 {
-  if (pItem->IsShareOrDrive() || pItem->IsParentFolder())
+  if (pItem->IsShareOrDrive() || pItem->IsParentFolder() ||
+      URIUtils::IsProtocol(pItem->GetPath(), "emby"))
     return false;
 
   m_videoDatabase->Open();
@@ -252,7 +253,8 @@ bool CVideoThumbLoader::LoadItemCached(CFileItem* pItem)
 
 bool CVideoThumbLoader::LoadItemLookup(CFileItem* pItem)
 {
-  if (pItem->IsShareOrDrive() || pItem->IsParentFolder() || pItem->GetPath() == "add")
+  if (pItem->IsShareOrDrive() || pItem->IsParentFolder() || pItem->GetPath() == "add" ||
+      URIUtils::IsProtocol(pItem->GetPath(), "emby"))
     return false;
 
   if (pItem->HasVideoInfoTag() && !pItem->GetVideoInfoTag()->m_type.empty() &&
