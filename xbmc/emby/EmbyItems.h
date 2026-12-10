@@ -1,0 +1,48 @@
+/*
+ *  Copyright (C) 2026 Velnoxi contributors
+ *  This file is part of Velnoxi, a fork of Kodi - https://kodi.tv
+ *
+ *  SPDX-License-Identifier: GPL-2.0-or-later
+ *  See LICENSES/README.md for more information.
+ */
+
+#pragma once
+
+#include <cstdint>
+#include <memory>
+#include <string>
+
+class CFileItem;
+class CVariant;
+
+namespace KODI::EMBY
+{
+
+class CEmbyClient;
+
+//! \brief The API counts time in units of 100 nanoseconds.
+inline constexpr int64_t TICKS_PER_SECOND{10'000'000};
+
+/*!
+ * \brief What the API asks to be told so that a list holds everything CreateFileItem() reads.
+ */
+inline constexpr const char* ITEM_FIELDS{
+    "Overview,Genres,Studios,Taglines,OfficialRating,CommunityRating,PremiereDate,ProductionYear,"
+    "DateCreated,OriginalTitle,MediaStreams,RecursiveItemCount"};
+
+//! \brief The path of something playable.
+std::string GetItemPath(const std::string& serverId, const std::string& itemId);
+
+//! \brief Take the path of something playable apart, false for any other path.
+bool ParseItemPath(const std::string& path, std::string& serverId, std::string& itemId);
+
+/*!
+ * \brief Turn an item as the API describes it into a list item.
+ * \return the item, null for kinds there is no use for here (music, photos, books)
+ */
+std::shared_ptr<CFileItem> CreateFileItem(const CVariant& dto, const CEmbyClient& client);
+
+//! \brief Turn someone from the cast or crew of an item into a list item: name, role and picture.
+std::shared_ptr<CFileItem> CreatePersonItem(const CVariant& person, const CEmbyClient& client);
+
+} // namespace KODI::EMBY

@@ -1,0 +1,156 @@
+/*
+ *  Copyright (C) 2026 Velnoxi contributors
+ *  This file is part of Velnoxi, a fork of Kodi - https://kodi.tv
+ *
+ *  SPDX-License-Identifier: GPL-2.0-or-later
+ *  See LICENSES/README.md for more information.
+ */
+
+#include "EmbyService.h"
+
+#include "ServiceBroker.h"
+#include "guilib/GUIComponent.h"
+#include "guilib/GUIWindow.h"
+#include "guilib/GUIWindowManager.h"
+#include "guilib/WindowIDs.h"
+#include "messaging/ApplicationMessenger.h"
+#include "utils/SystemInfo.h"
+#include "utils/Variant.h"
+
+#include <utility>
+
+using namespace KODI::EMBY;
+
+namespace
+{
+constexpr int HTTP_UNAUTHORIZED{401};
+constexpr int HTTP_BAD_REQUEST{400};
+
+CGUIWindow* GetHomeWindow()
+{
+  CGUIComponent* gui{CServiceBroker::GetGUI()};
+  return gui ? gui->GetWindowManager().GetWindow(WINDOW_HOME) : nullptr;
+}
+} // namespace
+
+CEmbyService::CEmbyService()
+  : m_transport(m_curl, [this](const std::string& url, int status) { OnAnswer(url, status); }),
+    m_servers("special://profile/emby.json"),
+    m_playbackReporter(*this)
+{
+  PublishActiveServer();
+}
+
+std::vector<Server> CEmbyService::GetServers()
+{
+  return m_servers.GetAll();
+}
+
+std::optional<CEmbyClient> CEmbyService::GetClient(const std::string& serverId)
+{
+  std::optional<Server> server{m_servers.Get(serverId)};
+  if (!server)
+    return std::nullopt;
+  return CEmbyClient{std::move(*server), GetDevice(), m_transport};
+}
+
+int CEmbyService::SignIn(const std::string& address,
+                         const std::string& userName,
+                         const std::string& password,
+                         Server& server)
+{
+  const int status{
+      CEmbyClient::SignIn(m_transport, GetDevice(), address, userName, password, server)};
+  if (status == HTTP_OK)
+  {
+    m_servers.Add(server);
+    PublishActiveServer();
+  }
+  return status;
+}
+
+void CEmbyService::SignOut(const std::string& serverId)
+{
+  if (const auto client{GetClient(serverId)})
+    client->Post("/Sessions/Logout", {}, CVariant{});
+  m_servers.Remove(serverId);
+  PublishActiveServer();
+}
+
+bool CEmbyService::SetActiveServer(const std::string& serverId)
+{
+  if (!m_servers.SetActive(serverId))
+    return false;
+  PublishActiveServer();
+  return true;
+}
+
+void CEmbyService::NotifyChanged()
+{
+  if (CGUIWindow * home{GetHomeWindow()})
+    home->SetProperty("emby.revision", ++m_revision);
+}
+
+void CEmbyService::Refresh()
+{
+  // any answer will do: it is the observer of the transport that draws the conclusion
+  if (const std::optional<Server> server{m_servers.GetActive()})
+  {
+    CVariant info;
+    CEmbyClient{*server, GetDevice(), m_transport}.Get("/System/Info", {}, info);
+  }
+  NotifyChanged();
+}
+
+void CEmbyService::PublishActiveServer()
+{
+  CGUIWindow* home{GetHomeWindow()};
+  if (!home)
+    return;
+
+  const Server server{m_servers.GetActive().value_or(Server{})};
+  home->SetProperty("emby.server", server.id);
+  home->SetProperty("emby.servername", server.name);
+  home->SetProperty("emby.username", server.userName);
+  m_status = Status::OK;
+  home->SetProperty("emby.status", "");
+  NotifyChanged();
+}
+
+void CEmbyService::OnAnswer(const std::string& url, int status)
+{
+  const std::optional<Server> server{m_servers.GetActive()};
+  if (!server || !url.starts_with(server->address + "/"))
+    return;
+
+  if (status == 0)
+    PublishStatus(Status::OFFLINE);
+  else if (status == HTTP_UNAUTHORIZED)
+    PublishStatus(Status::EXPIRED);
+  else if (status < HTTP_BAD_REQUEST)
+    PublishStatus(Status::OK);
+}
+
+void CEmbyService::PublishStatus(Status status)
+{
+  if (m_status.exchange(status) == status)
+    return;
+
+  CGUIWindow* home{GetHomeWindow()};
+  if (!home)
+    return;
+  home->SetProperty("emby.status", status == Status::OFFLINE   ? "offline"
+                                   : status == Status::EXPIRED ? "expired"
+                                                               : "");
+
+  // The home window shows other things now, and its focus must be where they are. This is
+  // seldom the thread of the GUI, which may itself be waiting for the request to finish.
+  const CGUIWindowManager& windows{CServiceBroker::GetGUI()->GetWindowManager()};
+  if (windows.GetActiveWindow() == WINDOW_HOME && !windows.HasModalDialog(true))
+    CServiceBroker::GetAppMessenger()->PostMsg(TMSG_GUI_ACTIVATE_WINDOW, WINDOW_HOME, 1);
+}
+
+Device CEmbyService::GetDevice()
+{
+  return {.id = m_servers.GetDeviceId(), .name = CSysInfo::GetDeviceName()};
+}

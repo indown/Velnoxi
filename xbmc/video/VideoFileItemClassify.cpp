@@ -126,6 +126,10 @@ bool IsVideo(const CFileItem& item)
   if (URIUtils::IsBlurayPath(item.GetPath()) || URIUtils::IsProtocol(item.GetPath(), "dvd"))
     return true;
 
+  // What an Emby server offers for playing is video, even while only its path is known
+  if (!item.IsFolder() && URIUtils::IsProtocol(item.GetPath(), "emby"))
+    return true;
+
   std::string extension;
   if (StringUtils::StartsWithNoCase(item.GetMimeType(), "application/"))
   { /* check for some standard types */

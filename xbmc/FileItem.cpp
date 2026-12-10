@@ -1885,6 +1885,7 @@ bool CFileItem::SkipLocalArt() const
   return (m_strPath.empty() || StringUtils::StartsWithNoCase(m_strPath, "newsmartplaylist://") ||
           StringUtils::StartsWithNoCase(m_strPath, "newplaylist://") || m_bIsShareOrDrive ||
           NETWORK::IsInternetStream(*this) || URIUtils::IsUPnP(m_strPath) ||
+          URIUtils::IsProtocol(m_strPath, "emby") ||
           (URIUtils::IsFTP(m_strPath) &&
            !CServiceBroker::GetSettingsComponent()->GetAdvancedSettings()->m_bFTPThumbs) ||
           IsPlugin() || IsAddonsPath() || IsLibraryFolder() || IsParentFolder() || IsLiveTV() ||

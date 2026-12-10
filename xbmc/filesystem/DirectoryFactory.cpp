@@ -57,6 +57,7 @@
 #endif
 #include "ZipDirectory.h"
 #include "addons/VFSEntry.h"
+#include "emby/EmbyDirectory.h"
 #include "network/WakeOnAccess.h"
 #include "utils/Set.h"
 #include "utils/StringUtils.h"
@@ -188,6 +189,7 @@ IDirectory* CDirectoryFactory::Create(const CURL& url)
   if (url.IsProtocol("udf")) return new CUDFDirectory();
 #endif
   if (url.IsProtocol("plugin")) return new CPluginDirectory();
+  if (url.IsProtocol("emby")) return new KODI::EMBY::CEmbyDirectory();
 #if defined(TARGET_ANDROID)
   if (url.IsProtocol("apk")) return new CAPKDirectory();
 #endif

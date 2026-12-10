@@ -24431,7 +24431,15 @@ msgctxt "#38354"
 msgid "Unable to read xml file"
 msgstr ""
 
-#empty strings from id 38355 to 39003
+#empty strings from id 38355 to 38899
+
+#. Name of the list of the next episode of each series the user is watching on an Emby server
+#: xbmc/emby/EmbyDirectory.cpp
+msgctxt "#38900"
+msgid "Next up"
+msgstr ""
+
+#empty strings from id 38901 to 39003
 
 #. Description of category "Library" with label #14202
 #: system/settings/settings.xml

@@ -16,6 +16,7 @@
 #include "application/ApplicationComponents.h"
 #include "application/ApplicationPlayer.h"
 #include "application/ApplicationStackHelper.h"
+#include "emby/EmbyPlayback.h"
 #ifdef HAVE_LIBBLURAY
 #include "filesystem/BlurayDirectory.h"
 #endif
@@ -358,6 +359,9 @@ void CApplicationPlayerCallback::OnPlayerCloseFile(const CFileItem& file,
 
   CFileItem fileItem{file};
   CBookmark bookmark{bookmarkParam};
+
+  if (EMBY::OnPlayerCloseFile(file, bookmark))
+    return;
 
   // Make sure we don't reset existing bookmark etc. on eg. player start failure
   if (bookmark.timeInSeconds == 0.0)

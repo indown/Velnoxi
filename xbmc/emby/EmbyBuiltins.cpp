@@ -1,0 +1,195 @@
+/*
+ *  Copyright (C) 2026 Velnoxi contributors
+ *  This file is part of Velnoxi, a fork of Kodi - https://kodi.tv
+ *
+ *  SPDX-License-Identifier: GPL-2.0-or-later
+ *  See LICENSES/README.md for more information.
+ */
+
+#include "EmbyBuiltins.h"
+
+#include "EmbyService.h"
+#include "ServiceBroker.h"
+#include "dialogs/GUIDialogBusy.h"
+#include "dialogs/GUIDialogKaiToast.h"
+#include "guilib/GUIComponent.h"
+#include "guilib/GUIKeyboardFactory.h"
+#include "guilib/GUIWindowManager.h"
+#include "guilib/WindowIDs.h"
+#include "messaging/helpers/DialogOKHelper.h"
+#include "resources/LocalizeStrings.h"
+#include "resources/ResourcesComponent.h"
+#include "threads/IRunnable.h"
+#include "utils/StringUtils.h"
+#include "utils/Variant.h"
+
+#include <string>
+#include <vector>
+
+using namespace KODI;
+using namespace KODI::EMBY;
+
+namespace
+{
+constexpr int LABEL_SERVER_ADDRESS{1009};
+constexpr int LABEL_USERNAME{20142};
+constexpr int LABEL_PASSWORD{733};
+constexpr int LABEL_UNABLE_TO_CONNECT{1001};
+constexpr int LABEL_INCORRECT_USER_PASSWORD{35265};
+constexpr int LABEL_LOGGED_IN_AS{35295};
+
+constexpr int HTTP_UNAUTHORIZED{401};
+
+// Everything on screen belongs to the server that was in use: start over from the home window
+void ShowHome()
+{
+  CServiceBroker::GetGUI()->GetWindowManager().ActivateWindow(WINDOW_HOME, {}, true);
+}
+
+class CSignIn : public IRunnable
+{
+public:
+  CSignIn(const std::string& address, const std::string& userName, const std::string& password)
+    : m_address(address),
+      m_userName(userName),
+      m_password(password)
+  {
+  }
+
+  void Run() override
+  {
+    m_status = CServiceBroker::GetEmbyService().SignIn(m_address, m_userName, m_password, m_server);
+  }
+
+  int m_status{0};
+  Server m_server;
+
+private:
+  const std::string& m_address;
+  const std::string& m_userName;
+  const std::string& m_password;
+};
+
+/*! \brief Ask for a server, a user and a password, and sign in.
+ *  \param params (ignored)
+ */
+int Login(const std::vector<std::string>& params)
+{
+  std::string address;
+  std::string userName;
+  std::string password;
+  if (!CGUIKeyboardFactory::ShowAndGetInput(address, CVariant{LABEL_SERVER_ADDRESS}, false) ||
+      !CGUIKeyboardFactory::ShowAndGetInput(userName, CVariant{LABEL_USERNAME}, false) ||
+      !CGUIKeyboardFactory::ShowAndGetInput(password, CVariant{LABEL_PASSWORD}, true, true))
+    return 0;
+
+  // the server may take its time to answer, which must not freeze the screen
+  CSignIn signIn{address, userName, password};
+  CGUIDialogBusy::Wait(&signIn, 100, false);
+
+  if (signIn.m_status == HTTP_OK)
+  {
+    const std::string& loggedInAs{
+        CServiceBroker::GetResourcesComponent().GetLocalizeStrings().Get(LABEL_LOGGED_IN_AS)};
+    CGUIDialogKaiToast::QueueNotification(
+        CGUIDialogKaiToast::Info, signIn.m_server.name,
+        StringUtils::Format(loggedInAs, signIn.m_server.userName));
+    ShowHome();
+  }
+  else
+  {
+    MESSAGING::HELPERS::ShowOKDialogText(CVariant{"Emby"},
+                                         CVariant{signIn.m_status == HTTP_UNAUTHORIZED
+                                                      ? LABEL_INCORRECT_USER_PASSWORD
+                                                      : LABEL_UNABLE_TO_CONNECT});
+  }
+  return 0;
+}
+
+/*! \brief Sign out of a server.
+ *  \param params The parameters.
+ *  \details params[0] = The id of the server.
+ */
+int Logout(const std::vector<std::string>& params)
+{
+  CServiceBroker::GetEmbyService().SignOut(params[0]);
+  ShowHome();
+  return 0;
+}
+
+/*! \brief Ask the server in use whether it is there, and read its lists again.
+ *  \param params (ignored)
+ */
+int Refresh(const std::vector<std::string>& params)
+{
+  class CRefresh : public IRunnable
+  {
+  public:
+    void Run() override { CServiceBroker::GetEmbyService().Refresh(); }
+  };
+  CRefresh refresh;
+  CGUIDialogBusy::Wait(&refresh, 100, false);
+
+  // the home window may have another state to show now
+  if (CServiceBroker::GetGUI()->GetWindowManager().GetActiveWindow() == WINDOW_HOME)
+    ShowHome();
+  return 0;
+}
+
+/*! \brief Make a server the one in use.
+ *  \param params The parameters.
+ *  \details params[0] = The id of the server.
+ */
+int SetServer(const std::vector<std::string>& params)
+{
+  if (CServiceBroker::GetEmbyService().SetActiveServer(params[0]))
+    ShowHome();
+  return 0;
+}
+} // namespace
+
+// Note: For new Texts with comma add a "\" before!!! Is used for table text.
+//
+/// \page page_List_of_built_in_functions
+/// \section built_in_functions_17 Emby built-in's
+///
+/// -----------------------------------------------------------------------------
+///
+/// \table_start
+///   \table_h2_l{
+///     Function,
+///     Description }
+///   \table_row2_l{
+///     <b>`Emby.Login`</b>
+///     ,
+///     Ask for the address of an Emby server\, a user name and a password\, and
+///     sign in. The server then shows up below emby:// and the home window
+///     opens afresh\, as it does after the two commands below.
+///   }
+///   \table_row2_l{
+///     <b>`Emby.Logout(server)`</b>
+///     ,
+///     Sign out of an Emby server.
+///     @param[in] server                The id of the server\, as in emby://id/.
+///   }
+///   \table_row2_l{
+///     <b>`Emby.Refresh`</b>
+///     ,
+///     Ask the Emby server in use whether it is there\, and read its lists again.
+///   }
+///   \table_row2_l{
+///     <b>`Emby.SetServer(server)`</b>
+///     ,
+///     Make one of the servers the user is signed in on the one in use.
+///     @param[in] server                The id of the server\, as in emby://id/.
+///   }
+/// \table_end
+///
+
+CBuiltins::CommandMap CEmbyBuiltins::GetOperations() const
+{
+  return {{"emby.login", {"Sign in on an Emby server", 0, Login}},
+          {"emby.logout", {"Sign out of an Emby server", 1, Logout}},
+          {"emby.refresh", {"Read the lists of the Emby server in use again", 0, Refresh}},
+          {"emby.setserver", {"Make an Emby server the one in use", 1, SetServer}}};
+}

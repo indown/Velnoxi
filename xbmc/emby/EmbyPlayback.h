@@ -1,0 +1,89 @@
+/*
+ *  Copyright (C) 2026 Velnoxi contributors
+ *  This file is part of Velnoxi, a fork of Kodi - https://kodi.tv
+ *
+ *  SPDX-License-Identifier: GPL-2.0-or-later
+ *  See LICENSES/README.md for more information.
+ */
+
+#pragma once
+
+#include "interfaces/IAnnouncer.h"
+#include "threads/CriticalSection.h"
+#include "threads/Event.h"
+#include "threads/Thread.h"
+#include "utils/Variant.h"
+
+#include <deque>
+#include <memory>
+#include <string>
+#include <string_view>
+
+class CBookmark;
+class CFileItem;
+
+namespace KODI::EMBY
+{
+
+class CEmbyClient;
+class CEmbyService;
+
+/*!
+ * \brief Get an item ready to be played.
+ *
+ * Fills in where the player reads the video from, the external subtitles, and the playback
+ * session that progress is reported under. An item that is only a path is described as well.
+ */
+bool PrepareForPlayback(const CEmbyClient& client, CFileItem& item);
+
+/*!
+ * \brief What a server is told about an item that PrepareForPlayback() got ready.
+ * \param event why it is told now, empty at the start and at the end of playback
+ */
+CVariant MakePlaybackReport(const CFileItem& item,
+                            double seconds,
+                            bool paused,
+                            std::string_view event);
+
+/*!
+ * \brief Tell the server where playback of one of its items ended.
+ * \return true if the item is a server's: where it stopped is kept there and nowhere else, so
+ * that every device resumes from the same place
+ */
+bool OnPlayerCloseFile(const CFileItem& file, const CBookmark& bookmark);
+
+//! \brief Keeps servers up to date on what is played and how far it got.
+class CEmbyPlaybackReporter : public ANNOUNCEMENT::IAnnouncer, private CThread
+{
+public:
+  explicit CEmbyPlaybackReporter(CEmbyService& service);
+  ~CEmbyPlaybackReporter() override;
+
+  void Announce(ANNOUNCEMENT::AnnouncementFlag flag,
+                const std::string& sender,
+                const std::string& message,
+                const CVariant& data) override;
+
+  void OnPlaybackEnded(const CFileItem& file, double seconds);
+
+private:
+  struct Report
+  {
+    std::string serverId;
+    std::string path;
+    CVariant body;
+  };
+
+  void Process() override;
+  void Queue(const CFileItem& item, const std::string& path, CVariant body);
+  void QueueProgress(std::string_view event);
+  void SendQueued();
+
+  CEmbyService& m_service;
+  CCriticalSection m_lock;
+  CEvent m_wake;
+  std::deque<Report> m_queue;
+  std::shared_ptr<const CFileItem> m_playing;
+};
+
+} // namespace KODI::EMBY

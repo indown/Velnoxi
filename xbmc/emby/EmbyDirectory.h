@@ -1,0 +1,54 @@
+/*
+ *  Copyright (C) 2026 Velnoxi contributors
+ *  This file is part of Velnoxi, a fork of Kodi - https://kodi.tv
+ *
+ *  SPDX-License-Identifier: GPL-2.0-or-later
+ *  See LICENSES/README.md for more information.
+ */
+
+#pragma once
+
+#include "filesystem/IDirectory.h"
+
+namespace KODI::EMBY
+{
+
+class CEmbyClient;
+
+/*!
+ * \brief Browses Emby servers live, as emby://<server id>/...
+ *
+ *     emby://                               the servers the user is signed in on
+ *     emby://<server>/                      continue watching, next up, latest and the libraries
+ *     emby://<server>/views/                the libraries
+ *     emby://<server>/resume/               continue watching
+ *     emby://<server>/nextup/               the next episode of each series being watched
+ *     emby://<server>/latest/               recently added
+ *     emby://<server>/movies/[<library>/]   movies, of one library or of all
+ *     emby://<server>/tvshows/[<library>/]  series, of one library or of all
+ *     emby://<server>/series/<series>/      the seasons of a series
+ *     emby://<server>/series/<series>/<season>/  the episodes of a season
+ *     emby://<server>/folder/<item>/        what a folder or collection holds
+ *     emby://<server>/search/<text>/        movies, series and episodes matching a text
+ *     emby://<server>/favourites/           the movies and series the user marked as favourites
+ *     emby://<server>/details/<item>/       one item, as the only entry
+ *     emby://<server>/people/<item>/        the cast and crew of an item
+ *     emby://<server>/similar/<item>/       items like an item
+ *     emby://<server>/nextup/<series>/      the episode of a series to watch next, if any
+ *     emby://<server>/item/<item>           something playable
+ *
+ * Whatever follows a ? is ignored: a skin appends a value that changes to have a list read again.
+ */
+class CEmbyDirectory : public XFILE::IDirectory
+{
+public:
+  bool GetDirectory(const CURL& url, CFileItemList& items) override;
+  bool AllowAll() const override { return true; }
+  XFILE::CacheType GetCacheType(const CURL& url) const override { return XFILE::CacheType::NEVER; }
+  bool Resolve(CFileItem& item) const override;
+
+  //! \brief List a path below a server from what that server answers.
+  static bool GetDirectory(const CEmbyClient& client, const CURL& url, CFileItemList& items);
+};
+
+} // namespace KODI::EMBY

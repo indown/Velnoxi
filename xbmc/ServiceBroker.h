@@ -103,6 +103,11 @@ namespace ADDONS
 class CExtsMimeSupportList;
 }
 
+namespace EMBY
+{
+class CEmbyService;
+}
+
 namespace GAME
 {
 class CControllerManager;
@@ -174,6 +179,7 @@ public:
   static KODI::RETRO::CGUIGameRenderManager& GetGameRenderManager();
   static PERIPHERALS::CPeripherals& GetPeripherals();
   static CFavouritesService& GetFavouritesService();
+  static KODI::EMBY::CEmbyService& GetEmbyService();
   static ADDON::CServiceAddonManager& GetServiceAddons();
   static ADDON::CRepositoryUpdater& GetRepositoryUpdater();
   static CInputManager& GetInputManager();

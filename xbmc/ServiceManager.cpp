@@ -21,6 +21,7 @@
 #include "cores/DataCacheCore.h"
 #include "cores/RetroPlayer/guibridge/GUIGameRenderManager.h"
 #include "cores/playercorefactory/PlayerCoreFactory.h"
+#include "emby/EmbyService.h"
 #include "favourites/FavouritesService.h"
 #include "games/GameServices.h"
 #include "games/controllers/ControllerManager.h"
@@ -239,6 +240,8 @@ bool CServiceManager::InitStageThree(const std::shared_ptr<CProfileManager>& pro
 
   m_playerCoreFactory = std::make_unique<CPlayerCoreFactory>(*profileManager);
 
+  m_embyService = std::make_unique<EMBY::CEmbyService>();
+
   if (!m_Platform->InitStageThree())
     return false;
 
@@ -258,6 +261,7 @@ void CServiceManager::DeinitStageThree()
   m_DetectDVDType->StopThread();
   m_DetectDVDType.reset();
 #endif
+  m_embyService.reset();
   m_playerCoreFactory.reset();
   m_PVRManager->Deinit();
   m_contextMenuManager->Deinit();
@@ -432,6 +436,11 @@ PERIPHERALS::CPeripherals& CServiceManager::GetPeripherals()
 CFavouritesService& CServiceManager::GetFavouritesService()
 {
   return *m_favouritesService;
+}
+
+EMBY::CEmbyService& CServiceManager::GetEmbyService()
+{
+  return *m_embyService;
 }
 
 CInputManager& CServiceManager::GetInputManager()

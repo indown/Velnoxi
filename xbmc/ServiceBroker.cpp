@@ -194,6 +194,11 @@ CFavouritesService& CServiceBroker::GetFavouritesService()
   return g_application.m_ServiceManager->GetFavouritesService();
 }
 
+KODI::EMBY::CEmbyService& CServiceBroker::GetEmbyService()
+{
+  return g_application.m_ServiceManager->GetEmbyService();
+}
+
 ADDON::CServiceAddonManager& CServiceBroker::GetServiceAddons()
 {
   return g_application.m_ServiceManager->GetServiceAddons();
