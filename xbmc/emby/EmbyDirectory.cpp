@@ -120,6 +120,12 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
                 {"EnableImageTypes", "Primary,Backdrop,Thumb,Logo,Banner"},
                 {"ImageTypeLimit", "1"}};
 
+  // nothing limits the length of these, so they ask for no more than a wall shows of an item
+  static constexpr std::array<std::string_view, 4> WALLS{"favourites", "folder", "movies",
+                                                         "tvshows"};
+  if (std::ranges::find(WALLS, std::string_view{node}) != WALLS.end())
+    params = {{"EnableImageTypes", "Primary"}, {"ImageTypeLimit", "1"}};
+
   if ((node.empty() || node == "views") && parts.size() == 1)
   {
     path = userPath + "/Views";

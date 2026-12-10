@@ -2,72 +2,14 @@
  "Items": [
   {
    "AirDays": [],
-   "BackdropImageTags": [
-    "cb48bb8a7d8af5c7da9e2b1b220fc36d"
-   ],
-   "CommunityRating": 8.96,
-   "DateCreated": "2026-12-09T19:30:08.0000000Z",
-   "GenreItems": [
-    {
-     "Id": 168,
-     "Name": "Drama"
-    },
-    {
-     "Id": 1168,
-     "Name": "Crime"
-    },
-    {
-     "Id": 1169,
-     "Name": "Thriller"
-    },
-    {
-     "Id": 1170,
-     "Name": "Western"
-    }
-   ],
-   "Genres": [
-    "Drama",
-    "Crime",
-    "Thriller",
-    "Western"
-   ],
    "Id": "1112",
    "ImageTags": {
-    "Logo": "f9feaca1e79ac4da5c357d90e8b81f15",
-    "Primary": "abf2efd40b2faa316cc4e0f6ae580f89",
-    "Thumb": "3dee67319102bd793d458326676d5e01"
+    "Primary": "ae6a15facd01a3acd2ecf43d7a640c17"
    },
    "IsFolder": true,
    "Name": "绝命毒师",
-   "OfficialRating": "18",
-   "OriginalTitle": "Breaking Bad",
-   "Overview": "Overview of 绝命毒师.",
-   "PremiereDate": "2008-01-20T00:00:00.0000000Z",
-   "ProductionYear": 2008,
-   "RecursiveItemCount": 8,
    "RunTimeTicks": 28800000000,
    "ServerId": "feedfacefeedfacefeedfacefeedface",
-   "Studios": [
-    {
-     "Id": 1171,
-     "Name": "AMC"
-    },
-    {
-     "Id": 1172,
-     "Name": "High Bridge Productions"
-    },
-    {
-     "Id": 1173,
-     "Name": "Gran Via Productions"
-    },
-    {
-     "Id": 1174,
-     "Name": "Sony Pictures Television"
-    }
-   ],
-   "Taglines": [
-    "Tagline of 绝命毒师."
-   ],
    "Type": "Series",
    "UserData": {
     "IsFavorite": false,
@@ -79,78 +21,14 @@
   },
   {
    "AirDays": [],
-   "BackdropImageTags": [
-    "7f90c3f0576eef8bcdc384c95d16912d"
-   ],
-   "CommunityRating": 8.747,
-   "DateCreated": "2026-12-09T19:30:08.0000000Z",
-   "GenreItems": [
-    {
-     "Id": 1262,
-     "Name": "Science Fiction"
-    },
-    {
-     "Id": 169,
-     "Name": "Fantasy"
-    },
-    {
-     "Id": 168,
-     "Name": "Drama"
-    },
-    {
-     "Id": 1263,
-     "Name": "Animation"
-    },
-    {
-     "Id": 1264,
-     "Name": "Adventure"
-    },
-    {
-     "Id": 1265,
-     "Name": "Action"
-    }
-   ],
-   "Genres": [
-    "Science Fiction",
-    "Fantasy",
-    "Drama",
-    "Animation",
-    "Adventure",
-    "Action"
-   ],
    "Id": "1114",
    "ImageTags": {
-    "Logo": "fdd6152bcca978c6cd09869d2ee874da",
-    "Primary": "7446e02b47bc5cbcf18754dc5782a77e",
-    "Thumb": "fea435b59ea1c2cd8c4d325f717e7924"
+    "Primary": "88241119472d9b93881b0b9243e8f74b"
    },
    "IsFolder": true,
    "Name": "英雄联盟：双城之战",
-   "OfficialRating": "MA15+",
-   "OriginalTitle": "Arcane",
-   "Overview": "Overview of 英雄联盟：双城之战.",
-   "PremiereDate": "2021-11-06T00:00:00.0000000Z",
-   "ProductionYear": 2021,
-   "RecursiveItemCount": 7,
    "RunTimeTicks": 24600000000,
    "ServerId": "feedfacefeedfacefeedfacefeedface",
-   "Studios": [
-    {
-     "Id": 1266,
-     "Name": "Netflix"
-    },
-    {
-     "Id": 1244,
-     "Name": "YouTube"
-    },
-    {
-     "Id": 1267,
-     "Name": "Gkids"
-    }
-   ],
-   "Taglines": [
-    "Tagline of 英雄联盟：双城之战."
-   ],
    "Type": "Series",
    "UserData": {
     "IsFavorite": false,

@@ -37,6 +37,10 @@ class CEmbyClient;
  *     emby://<server>/nextup/<series>/      the episode of a series to watch next, if any
  *     emby://<server>/item/<item>           something playable
  *
+ * movies, tvshows, folder and favourites can be tens of thousands of items long. Their items
+ * carry no more than a wall of posters shows: a name, a poster and how far the user watched.
+ * The rest of an item comes with details/<item>/.
+ *
  * Whatever follows a ? is ignored: a skin appends a value that changes to have a list read again.
  */
 class CEmbyDirectory : public XFILE::IDirectory

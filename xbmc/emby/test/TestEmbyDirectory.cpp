@@ -81,7 +81,8 @@ TEST_F(TestEmbyDirectory, MoviesOfALibrary)
   EXPECT_EQ(request.GetOption("IncludeItemTypes"), "Movie");
   EXPECT_EQ(request.GetOption("Recursive"), "true");
   EXPECT_EQ(request.GetOption("SortBy"), "SortName");
-  EXPECT_TRUE(request.HasOption("Fields"));
+  EXPECT_FALSE(request.HasOption("Fields"));
+  EXPECT_EQ(request.GetOption("EnableImageTypes"), "Primary");
 
   ASSERT_EQ(m_items.Size(), 3);
   EXPECT_EQ(m_items[0]->GetLabel(), "蝙蝠侠：黑暗骑士");

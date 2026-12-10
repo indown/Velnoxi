@@ -67,54 +67,67 @@ protected:
 
 TEST_F(TestEmbyItems, Movie)
 {
-  const CVariant dto{Find("movies.json", "蝙蝠侠：黑暗骑士")};
+  const CVariant dto{Find("search.json", "沙丘")};
   const std::shared_ptr<CFileItem> item{Create(dto)};
   ASSERT_NE(item, nullptr);
 
-  EXPECT_EQ(item->GetPath(), ROOT + "item/142");
+  EXPECT_EQ(item->GetPath(), ROOT + "item/158");
   EXPECT_FALSE(item->IsFolder());
-  EXPECT_EQ(item->GetLabel(), "蝙蝠侠：黑暗骑士");
+  EXPECT_EQ(item->GetLabel(), "沙丘");
 
   ASSERT_TRUE(item->HasVideoInfoTag());
   const CVideoInfoTag& tag{*item->GetVideoInfoTag()};
   EXPECT_EQ(tag.m_type, MediaTypeMovie);
-  EXPECT_EQ(tag.GetPath(), ROOT + "item/142");
-  EXPECT_EQ(tag.m_strTitle, "蝙蝠侠：黑暗骑士");
-  EXPECT_EQ(tag.m_strOriginalTitle, "The Dark Knight");
-  EXPECT_EQ(tag.m_strPlot, "Overview of 蝙蝠侠：黑暗骑士.");
-  EXPECT_EQ(tag.m_strTagLine, "Tagline of 蝙蝠侠：黑暗骑士.");
+  EXPECT_EQ(tag.GetPath(), ROOT + "item/158");
+  EXPECT_EQ(tag.m_strTitle, "沙丘");
+  EXPECT_EQ(tag.m_strOriginalTitle, "Dune");
+  EXPECT_EQ(tag.m_strPlot, "Overview of 沙丘.");
+  EXPECT_EQ(tag.m_strTagLine, "Tagline of 沙丘.");
   EXPECT_EQ(tag.m_strMPAARating, "PG-13");
-  EXPECT_EQ(tag.GetYear(), 2008);
-  EXPECT_NEAR(tag.GetRating().rating, 8.542f, 0.001f);
-  EXPECT_EQ(tag.m_genre, (std::vector<std::string>{"动作", "惊悚", "犯罪"}));
+  EXPECT_EQ(tag.GetYear(), 2021);
+  EXPECT_NEAR(tag.GetRating().rating, 7.789f, 0.001f);
+  EXPECT_EQ(tag.m_genre, (std::vector<std::string>{"科幻", "冒险"}));
   ASSERT_FALSE(tag.m_studio.empty());
-  EXPECT_EQ(tag.m_studio.front(), "Warner Bros. Pictures");
-  EXPECT_EQ(tag.GetDuration(), 720U);
-  EXPECT_EQ(tag.GetPremiered().GetAsDBDate(), "2008-07-16");
+  EXPECT_EQ(tag.m_studio.front(), "Legendary Pictures");
+  EXPECT_EQ(tag.GetDuration(), 120U);
+  EXPECT_EQ(tag.GetPremiered().GetAsDBDate(), "2021-09-15");
   EXPECT_TRUE(tag.m_dateAdded.IsValid());
 
   const std::string quality{"&quality=90"};
   EXPECT_EQ(item->GetArt("poster"),
-            IMAGES + "142/Images/Primary?tag=" + dto["ImageTags"]["Primary"].asString() +
+            IMAGES + "158/Images/Primary?tag=" + dto["ImageTags"]["Primary"].asString() +
                 "&maxWidth=600" + quality);
   EXPECT_EQ(item->GetArt("thumb"), item->GetArt("poster"));
   EXPECT_EQ(item->GetArt("fanart"),
-            IMAGES + "142/Images/Backdrop?tag=" + dto["BackdropImageTags"][0].asString() +
+            IMAGES + "158/Images/Backdrop?tag=" + dto["BackdropImageTags"][0].asString() +
                 "&maxWidth=1920" + quality);
   EXPECT_EQ(item->GetArt("landscape"),
-            IMAGES + "142/Images/Thumb?tag=" + dto["ImageTags"]["Thumb"].asString() +
+            IMAGES + "158/Images/Thumb?tag=" + dto["ImageTags"]["Thumb"].asString() +
                 "&maxWidth=960" + quality);
   EXPECT_EQ(item->GetArt("clearlogo"),
-            IMAGES + "142/Images/Logo?tag=" + dto["ImageTags"]["Logo"].asString() +
+            IMAGES + "158/Images/Logo?tag=" + dto["ImageTags"]["Logo"].asString() +
                 "&maxWidth=800" + quality);
 
-  EXPECT_EQ(tag.m_streamDetails.GetVideoCodec(), "h264");
-  EXPECT_EQ(tag.m_streamDetails.GetVideoWidth(), 854);
-  EXPECT_EQ(tag.m_streamDetails.GetVideoHeight(), 480);
-  EXPECT_EQ(tag.m_streamDetails.GetVideoHdrType(), "");
-  EXPECT_EQ(tag.m_streamDetails.GetAudioCodec(), "aac");
-  EXPECT_EQ(tag.m_streamDetails.GetAudioChannels(), 2);
+  EXPECT_EQ(tag.m_streamDetails.GetVideoCodec(), "hevc");
+  EXPECT_EQ(tag.m_streamDetails.GetVideoWidth(), 3840);
+  EXPECT_EQ(tag.m_streamDetails.GetVideoHeight(), 2160);
+  EXPECT_EQ(tag.m_streamDetails.GetAudioCodec(), "eac3");
+  EXPECT_EQ(tag.m_streamDetails.GetAudioChannels(), 6);
   EXPECT_EQ(tag.m_streamDetails.GetAudioLanguage(), "eng");
+}
+
+TEST_F(TestEmbyItems, MovieOfAWall)
+{
+  const CVariant dto{Find("movies.json", "盗梦空间")};
+  ASSERT_TRUE(dto["Overview"].isNull());
+
+  const std::shared_ptr<CFileItem> item{Create(dto)};
+  ASSERT_NE(item, nullptr);
+  EXPECT_EQ(item->GetPath(), ROOT + "item/149");
+  EXPECT_EQ(item->GetLabel(), "盗梦空间");
+  EXPECT_EQ(item->GetVideoInfoTag()->m_type, MediaTypeMovie);
+  EXPECT_NE(item->GetArt("poster").find("149/Images/Primary"), std::string::npos);
+  EXPECT_FALSE(item->GetVideoInfoTag()->HasStreamDetails());
 }
 
 TEST_F(TestEmbyItems, PlayedFlagCountsWithoutAPlayCount)
@@ -131,12 +144,12 @@ TEST_F(TestEmbyItems, PlayedFlagCountsWithoutAPlayCount)
 
 TEST_F(TestEmbyItems, MovieInProgress)
 {
-  const std::shared_ptr<CFileItem> item{Create(Find("movies.json", "盗梦空间"))};
+  const std::shared_ptr<CFileItem> item{Create(Find("resume.json", "大雄兔"))};
   ASSERT_NE(item, nullptr);
 
   const CVideoInfoTag& tag{*item->GetVideoInfoTag()};
   EXPECT_EQ(tag.GetPlayCount(), 0);
-  EXPECT_NEAR(tag.GetResumePoint().timeInSeconds, 252.007, 0.001);
+  EXPECT_NEAR(tag.GetResumePoint().timeInSeconds, 576.017, 0.001);
   EXPECT_DOUBLE_EQ(tag.GetResumePoint().totalTimeInSeconds, 720.0);
 
   EXPECT_EQ(tag.m_streamDetails.GetAudioStreamCount(), 3);
@@ -156,7 +169,7 @@ TEST_F(TestEmbyItems, HdrVideo)
 
 TEST_F(TestEmbyItems, Series)
 {
-  const std::shared_ptr<CFileItem> item{Create(Find("tvshows.json", "绝命毒师"))};
+  const std::shared_ptr<CFileItem> item{Create(Find("latest.json", "绝命毒师"))};
   ASSERT_NE(item, nullptr);
 
   EXPECT_EQ(item->GetPath(), ROOT + "series/1112/");
@@ -240,17 +253,17 @@ TEST_F(TestEmbyItems, IdsForBuildingPaths)
 
 TEST_F(TestEmbyItems, BlurredBackdropForGlass)
 {
-  const CVariant dto{Find("movies.json", "盗梦空间")};
+  const CVariant dto{Find("resume.json", "大雄兔")};
   const std::shared_ptr<CFileItem> item{Create(dto)};
   ASSERT_NE(item, nullptr);
 
-  EXPECT_NE(item->GetArt("fanartsmall").find("149/Images/Backdrop"), std::string::npos);
+  EXPECT_NE(item->GetArt("fanartsmall").find("156/Images/Backdrop"), std::string::npos);
   EXPECT_NE(item->GetArt("fanartsmall").find("maxWidth=960"), std::string::npos);
 
   // a small copy of the backdrop, blurred by the image cache
   const std::string blurred{item->GetArt("fanartblur")};
   EXPECT_TRUE(blurred.starts_with("image://")) << blurred;
-  EXPECT_NE(blurred.find("149%2fImages%2fBackdrop"), std::string::npos) << blurred;
+  EXPECT_NE(blurred.find("156%2fImages%2fBackdrop"), std::string::npos) << blurred;
   EXPECT_NE(blurred.find("maxWidth%3d480"), std::string::npos) << blurred;
   EXPECT_TRUE(blurred.ends_with("/?blur=34")) << blurred;
 
