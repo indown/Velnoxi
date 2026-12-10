@@ -1,0 +1,589 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="window" id="1120">
+	<defaultcontrol always="true">8201</defaultcontrol>
+	<backgroundcolor>vx_night</backgroundcolor>
+	<onload condition="!String.IsEqual(Window(home).Property(vx.kind),series)">SetFocus(8201)</onload>
+	<onload condition="String.IsEqual(Window(home).Property(vx.kind),series)">SetFocus(8221)</onload>
+	<controls>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio aligny="top">scale</aspectratio>
+			<fadetime>350</fadetime>
+			<texture background="true">$VAR[VxDFanart]</texture>
+		</control>
+		<!-- The same backdrop, blurred, showing through the glass shapes only -->
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
+			<fadetime>350</fadetime>
+			<texture diffuse="velnoxi/glass-detail-film.png" background="true">$VAR[VxDFanartBlur]</texture>
+			<visible>!String.IsEqual(Window(home).Property(vx.kind),series) + !Container(61).ListItem.IsResumable</visible>
+			<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(8400)">Conditional</animation>
+		</control>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
+			<fadetime>350</fadetime>
+			<texture diffuse="velnoxi/glass-detail-film-2.png" background="true">$VAR[VxDFanartBlur]</texture>
+			<visible>!String.IsEqual(Window(home).Property(vx.kind),series) + Container(61).ListItem.IsResumable</visible>
+			<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(8400)">Conditional</animation>
+		</control>
+		<!-- The same backdrop, blurred, showing through the glass shapes only -->
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
+			<fadetime>350</fadetime>
+			<texture diffuse="velnoxi/glass-detail-series.png" background="true">$VAR[VxDFanartBlur]</texture>
+			<visible>String.IsEqual(Window(home).Property(vx.kind),series)</visible>
+		</control>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<texture>velnoxi/scrim-detail.png</texture>
+		</control>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<texture>velnoxi/scrim-bottom.png</texture>
+		</control>
+
+		<!-- Hidden: the item this page is about, and for a series the episode to watch next -->
+		<control type="list" id="61">
+			<left>-300</left>
+			<top>-300</top>
+			<width>100</width>
+			<height>100</height>
+			<itemlayout width="100" height="100" />
+			<focusedlayout width="100" height="100" />
+			<content>emby://$INFO[Window(home).Property(emby.server)]/details/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</content>
+		</control>
+		<control type="list" id="63">
+			<left>-300</left>
+			<top>-300</top>
+			<width>100</width>
+			<height>100</height>
+			<itemlayout width="100" height="100" />
+			<focusedlayout width="100" height="100" />
+			<content>emby://$INFO[Window(home).Property(emby.server)]/nextup/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</content>
+			<visible>String.IsEqual(Window(home).Property(vx.kind),series)</visible>
+		</control>
+		<control type="label" id="8291">
+			<left>-300</left>
+			<width>1</width>
+			<height>1</height>
+			<font>vx_21</font>
+			<label>$VAR[VxDLogo]</label>
+		</control>
+
+		<!-- ===== Film ===== -->
+		<control type="group" id="8200">
+			<visible>!String.IsEqual(Window(home).Property(vx.kind),series)</visible>
+			<control type="group">
+				<left>96</left>
+				<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(8400)">Conditional</animation>
+				<control type="image">
+					<top>92</top>
+					<width>600</width>
+					<height>170</height>
+					<aspectratio align="left" aligny="bottom">keep</aspectratio>
+					<texture background="true">$VAR[VxDLogo]</texture>
+				</control>
+				<control type="label">
+					<top>152</top>
+					<width>1050</width>
+					<height>110</height>
+					<aligny>bottom</aligny>
+					<font>vx_76m</font>
+					<textcolor>vx_hi</textcolor>
+					<label>$VAR[VxDTitle]</label>
+					<visible>String.IsEmpty(Control.GetLabel(8291))</visible>
+				</control>
+				<control type="label">
+					<top>292</top>
+					<width>1100</width>
+					<height>36</height>
+					<aligny>center</aligny>
+					<font>vx_26</font>
+					<textcolor>vx_mid</textcolor>
+					<label>$VAR[VxDMeta]</label>
+				</control>
+				<control type="grouplist">
+					<top>346</top>
+					<width>900</width>
+					<height>40</height>
+					<orientation>horizontal</orientation>
+					<itemgap>12</itemgap>
+					<control type="button" id="8281">
+						<include>VxChip</include>
+						<label>$VAR[VxDBadge1]</label>
+						<visible>!String.IsEmpty(Control.GetLabel(8281))</visible>
+					</control>
+					<control type="button" id="8282">
+						<include>VxChip</include>
+						<label>$VAR[VxDBadge2]</label>
+						<visible>!String.IsEmpty(Control.GetLabel(8282))</visible>
+					</control>
+					<control type="button" id="8283">
+						<include>VxChip</include>
+						<label>$VAR[VxDBadge3]</label>
+						<visible>!String.IsEmpty(Control.GetLabel(8283))</visible>
+					</control>
+				</control>
+				<control type="textbox">
+					<top>404</top>
+					<width>900</width>
+					<height>178</height>
+					<font>vx_27</font>
+					<textcolor>vx_mid</textcolor>
+					<label>$VAR[VxDPlot]</label>
+				</control>
+
+				<control type="image">
+					<left>-7</left>
+					<top>611</top>
+					<width>264</width>
+					<height>98</height>
+					<texture border="49">velnoxi/btn-84-glow.png</texture>
+					<visible>Control.HasFocus(8201)</visible>
+					<animation effect="zoom" start="100" end="105" center="auto" time="160" tween="cubic" easing="out" condition="Control.HasFocus(8201)">Conditional</animation>
+				</control>
+				<control type="button" id="8201">
+					<top>618</top>
+					<width>250</width>
+					<align>left</align>
+					<textoffsetx>90</textoffsetx>
+					<textwidth>150</textwidth>
+					<include>VxPillButton</include>
+					<label>$VAR[VxDPlay]</label>
+					<onright>8202</onright>
+					<ondown>8300</ondown>
+					<onclick>PlayMedia($INFO[Container(61).ListItem.FileNameAndPath],resume)</onclick>
+				</control>
+				<control type="image">
+					<left>48</left>
+					<top>645</top>
+					<width>30</width>
+					<height>30</height>
+					<texture colordiffuse="vx_ink">velnoxi/icon-play.png</texture>
+					<visible>Control.HasFocus(8201)</visible>
+				</control>
+				<control type="image">
+					<left>48</left>
+					<top>645</top>
+					<width>30</width>
+					<height>30</height>
+					<texture colordiffuse="vx_hi">velnoxi/icon-play.png</texture>
+					<visible>!Control.HasFocus(8201)</visible>
+				</control>
+				<control type="button" id="8202">
+					<left>270</left>
+					<top>618</top>
+					<width>220</width>
+					<include>VxPillButton</include>
+					<label>$LOCALIZE[31907]</label>
+					<onleft>8201</onleft>
+					<ondown>8300</ondown>
+					<onclick>PlayMedia($INFO[Container(61).ListItem.FileNameAndPath],noresume)</onclick>
+					<visible>Container(61).ListItem.IsResumable</visible>
+				</control>
+			</control>
+
+			<!-- Version, audio and subtitle panel -->
+			<control type="group">
+				<left>1224</left>
+				<top>92</top>
+				<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(8400)">Conditional</animation>
+				<control type="image">
+					<width>600</width>
+					<height>372</height>
+					<texture border="60">velnoxi/panel-44.png</texture>
+				</control>
+				<control type="label">
+					<left>30</left>
+					<top>30</top>
+					<width>96</width>
+					<height>88</height>
+					<aligny>center</aligny>
+					<font>vx_26</font>
+					<textcolor>vx_lo</textcolor>
+					<label>$LOCALIZE[31911]</label>
+				</control>
+				<control type="label">
+					<left>126</left>
+					<top>30</top>
+					<width>444</width>
+					<height>88</height>
+					<aligny>center</aligny>
+					<font>vx_26</font>
+					<textcolor>vx_hi</textcolor>
+					<label>$VAR[VxDVideo]</label>
+				</control>
+				<control type="image">
+					<left>30</left>
+					<top>130</top>
+					<width>540</width>
+					<height>2</height>
+					<texture>velnoxi/line.png</texture>
+				</control>
+				<control type="label">
+					<left>30</left>
+					<top>142</top>
+					<width>96</width>
+					<height>88</height>
+					<aligny>center</aligny>
+					<font>vx_26</font>
+					<textcolor>vx_lo</textcolor>
+					<label>$LOCALIZE[31912]</label>
+				</control>
+				<control type="label">
+					<left>126</left>
+					<top>142</top>
+					<width>444</width>
+					<height>88</height>
+					<aligny>center</aligny>
+					<font>vx_26</font>
+					<textcolor>vx_hi</textcolor>
+					<label>$VAR[VxDAudio]</label>
+				</control>
+				<control type="image">
+					<left>30</left>
+					<top>242</top>
+					<width>540</width>
+					<height>2</height>
+					<texture>velnoxi/line.png</texture>
+				</control>
+				<control type="label">
+					<left>30</left>
+					<top>254</top>
+					<width>96</width>
+					<height>88</height>
+					<aligny>center</aligny>
+					<font>vx_26</font>
+					<textcolor>vx_lo</textcolor>
+					<label>$LOCALIZE[31913]</label>
+				</control>
+				<control type="label">
+					<left>126</left>
+					<top>254</top>
+					<width>444</width>
+					<height>88</height>
+					<aligny>center</aligny>
+					<font>vx_26</font>
+					<textcolor>vx_hi</textcolor>
+					<label>$VAR[VxDSubtitles]</label>
+				</control>
+			</control>
+
+			<!-- Cast, then similar titles -->
+			<control type="group">
+				<animation effect="slide" start="0,0" end="0,-330" time="320" tween="cubic" easing="inout" condition="Control.HasFocus(8400)">Conditional</animation>
+				<control type="label">
+					<left>96</left>
+					<top>712</top>
+					<width>900</width>
+					<height>40</height>
+					<aligny>center</aligny>
+					<font>vx_30m</font>
+					<textcolor>vx_hi</textcolor>
+					<label>$LOCALIZE[31908]</label>
+					<visible>!Integer.IsEqual(Container(8300).NumItems,0)</visible>
+				</control>
+				<control type="list" id="8300">
+					<left>70</left>
+					<top>748</top>
+					<width>1850</width>
+					<height>240</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">320</scrolltime>
+					<onup>8201</onup>
+					<ondown>8400</ondown>
+					<itemlayout width="184" height="240">
+						<include>VxPortrait</include>
+						<control type="image">
+							<left>24</left>
+							<top>12</top>
+							<width>136</width>
+							<height>136</height>
+							<texture colordiffuse="38FFFFFF">velnoxi/ring-circle.png</texture>
+						</control>
+					</itemlayout>
+					<focusedlayout width="184" height="240">
+						<control type="group">
+							<animation effect="zoom" start="100" end="108" center="92,80" time="180" tween="cubic" easing="out" condition="Control.HasFocus(8300)">Conditional</animation>
+							<include>VxPortrait</include>
+							<control type="image">
+								<left>24</left>
+								<top>12</top>
+								<width>136</width>
+								<height>136</height>
+								<texture colordiffuse="38FFFFFF">velnoxi/ring-circle.png</texture>
+								<visible>!Control.HasFocus(8300)</visible>
+							</control>
+							<control type="image">
+								<left>20</left>
+								<top>8</top>
+								<width>144</width>
+								<height>144</height>
+								<texture>velnoxi/ring-circle-focus.png</texture>
+								<visible>Control.HasFocus(8300)</visible>
+							</control>
+						</control>
+					</focusedlayout>
+					<onclick>noop</onclick>
+					<content>emby://$INFO[Window(home).Property(emby.server)]/people/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</content>
+				</control>
+				<control type="label">
+					<left>96</left>
+					<top>1016</top>
+					<width>900</width>
+					<height>40</height>
+					<aligny>center</aligny>
+					<font>vx_30m</font>
+					<textcolor>vx_hi</textcolor>
+					<label>$LOCALIZE[31909]</label>
+					<visible>!Integer.IsEqual(Container(8400).NumItems,0)</visible>
+				</control>
+				<control type="list" id="8400">
+					<left>72</left>
+					<top>1048</top>
+					<width>1848</width>
+					<height>380</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">320</scrolltime>
+					<onup>8300</onup>
+					<itemlayout width="236" height="380">
+						<control type="group">
+							<left>24</left>
+							<top>24</top>
+							<include>VxPosterBody</include>
+						</control>
+					</itemlayout>
+					<focusedlayout width="236" height="380">
+						<control type="group">
+							<left>24</left>
+							<top>24</top>
+							<animation effect="zoom" start="100" end="108" center="104,156" time="180" tween="cubic" easing="out" condition="Control.HasFocus(8400)">Conditional</animation>
+							<include>VxPosterBody</include>
+							<control type="image">
+								<left>-5</left>
+								<top>-5</top>
+								<width>218</width>
+								<height>322</height>
+								<texture border="40">velnoxi/ring-20.png</texture>
+								<visible>Control.HasFocus(8400)</visible>
+							</control>
+						</control>
+					</focusedlayout>
+					<onclick>SetProperty(vx.id,$INFO[ListItem.Property(emby.id)],home)</onclick>
+					<onclick>SetFocus(8201)</onclick>
+					<content>emby://$INFO[Window(home).Property(emby.server)]/similar/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</content>
+				</control>
+			</control>
+		</control>
+
+		<!-- ===== Series ===== -->
+		<control type="group" id="8220">
+			<visible>String.IsEqual(Window(home).Property(vx.kind),series)</visible>
+			<control type="group">
+				<left>96</left>
+				<control type="image">
+					<top>84</top>
+					<width>520</width>
+					<height>124</height>
+					<aspectratio align="left" aligny="bottom">keep</aspectratio>
+					<texture background="true">$VAR[VxDLogo]</texture>
+				</control>
+				<control type="label">
+					<top>108</top>
+					<width>1050</width>
+					<height>100</height>
+					<aligny>bottom</aligny>
+					<font>vx_76m</font>
+					<textcolor>vx_hi</textcolor>
+					<label>$VAR[VxDTitle]</label>
+					<visible>String.IsEmpty(Control.GetLabel(8291))</visible>
+				</control>
+				<control type="label">
+					<top>234</top>
+					<width>1100</width>
+					<height>36</height>
+					<aligny>center</aligny>
+					<font>vx_26</font>
+					<textcolor>vx_mid</textcolor>
+					<label>$VAR[VxDMeta]</label>
+				</control>
+				<control type="textbox">
+					<top>288</top>
+					<width>900</width>
+					<height>92</height>
+					<font>vx_27</font>
+					<textcolor>vx_mid</textcolor>
+					<label>$VAR[VxDPlot]</label>
+				</control>
+				<control type="image">
+					<left>-7</left>
+					<top>397</top>
+					<width>474</width>
+					<height>98</height>
+					<texture border="49">velnoxi/btn-84-glow.png</texture>
+					<visible>Control.HasFocus(8221)</visible>
+					<animation effect="zoom" start="100" end="103" center="auto" time="160" tween="cubic" easing="out" condition="Control.HasFocus(8221)">Conditional</animation>
+				</control>
+				<control type="button" id="8221">
+					<top>404</top>
+					<width>460</width>
+					<align>left</align>
+					<textoffsetx>92</textoffsetx>
+					<textwidth>350</textwidth>
+					<animation effect="zoom" start="100" end="103" center="auto" time="160" tween="cubic" easing="out">Focus</animation>
+					<animation effect="zoom" start="103" end="100" center="auto" time="120" tween="cubic" easing="out">UnFocus</animation>
+					<include>VxPillButton</include>
+					<label>$VAR[VxDSeriesPlay]</label>
+					<ondown>8230</ondown>
+					<onclick condition="Integer.IsGreater(Container(63).NumItems,0)">PlayMedia($INFO[Container(63).ListItem.FileNameAndPath],resume)</onclick>
+					<onclick condition="!Integer.IsGreater(Container(63).NumItems,0)">PlayMedia($INFO[Container(8500).ListItemAbsolute(0).FileNameAndPath],resume)</onclick>
+				</control>
+				<control type="image">
+					<left>48</left>
+					<top>431</top>
+					<width>30</width>
+					<height>30</height>
+					<texture colordiffuse="vx_ink">velnoxi/icon-play.png</texture>
+					<visible>Control.HasFocus(8221)</visible>
+				</control>
+				<control type="image">
+					<left>48</left>
+					<top>431</top>
+					<width>30</width>
+					<height>30</height>
+					<texture colordiffuse="vx_hi">velnoxi/icon-play.png</texture>
+					<visible>!Control.HasFocus(8221)</visible>
+				</control>
+
+				<!-- Seasons: the one the list rests on is the one whose episodes show below -->
+				<control type="list" id="8230">
+					<top>534</top>
+					<width>1600</width>
+					<height>76</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">240</scrolltime>
+					<onup>8221</onup>
+					<ondown>8500</ondown>
+					<onclick>SetFocus(8500)</onclick>
+					<itemlayout width="170" height="76">
+						<control type="label">
+							<top>7</top>
+							<width>158</width>
+							<height>62</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>vx_26m</font>
+							<textcolor>vx_mid</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+					</itemlayout>
+					<focusedlayout width="170" height="76">
+						<control type="image">
+							<top>7</top>
+							<width>158</width>
+							<height>62</height>
+							<texture border="31">velnoxi/pill-64-sel.png</texture>
+							<visible>!Control.HasFocus(8230)</visible>
+						</control>
+						<control type="image">
+							<top>7</top>
+							<width>158</width>
+							<height>62</height>
+							<texture border="31">velnoxi/focus-62.png</texture>
+							<visible>Control.HasFocus(8230)</visible>
+						</control>
+						<control type="label">
+							<top>7</top>
+							<width>158</width>
+							<height>62</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>vx_26m</font>
+							<textcolor>vx_hi</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>!Control.HasFocus(8230)</visible>
+						</control>
+						<control type="label">
+							<top>7</top>
+							<width>158</width>
+							<height>62</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>vx_26m</font>
+							<textcolor>vx_ink</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>Control.HasFocus(8230)</visible>
+						</control>
+					</focusedlayout>
+					<content>emby://$INFO[Window(home).Property(emby.server)]/series/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</content>
+				</control>
+			</control>
+
+			<control type="list" id="8500">
+				<left>72</left>
+				<top>628</top>
+				<width>1848</width>
+				<height>350</height>
+				<orientation>horizontal</orientation>
+				<scrolltime tween="cubic" easing="out">320</scrolltime>
+				<onup>8230</onup>
+				<itemlayout width="432" height="350">
+					<control type="group">
+						<left>24</left>
+						<top>22</top>
+						<include>VxEpisodeBody</include>
+					</control>
+				</itemlayout>
+				<focusedlayout width="432" height="350">
+					<control type="group">
+						<left>24</left>
+						<top>22</top>
+						<animation effect="zoom" start="100" end="106" center="202,114" time="180" tween="cubic" easing="out" condition="Control.HasFocus(8500)">Conditional</animation>
+						<include>VxEpisodeBody</include>
+						<control type="image">
+							<left>-5</left>
+							<top>-5</top>
+							<width>414</width>
+							<height>237</height>
+							<texture border="40">velnoxi/ring-22.png</texture>
+							<visible>Control.HasFocus(8500)</visible>
+						</control>
+					</control>
+				</focusedlayout>
+				<onclick>PlayMedia($INFO[ListItem.FileNameAndPath],resume)</onclick>
+				<content>$VAR[VxDEpisodesPath]</content>
+			</control>
+			<control type="label">
+				<left>96</left>
+				<top>996</top>
+				<width>1300</width>
+				<height>36</height>
+				<aligny>center</aligny>
+				<font>vx_24</font>
+				<textcolor>vx_mid</textcolor>
+				<label>$INFO[Container(8500).ListItem.Plot]</label>
+			</control>
+		</control>
+	</controls>
+</window>

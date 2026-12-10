@@ -1004,3 +1004,128 @@ msgstr ""
 msgctxt "#31615"
 msgid "Subtitle language"
 msgstr ""
+
+#. Velnoxi home screen
+
+msgctxt "#31900"
+msgid "Next episode"
+msgstr ""
+
+msgctxt "#31901"
+msgid "Continue watching"
+msgstr ""
+
+msgctxt "#31902"
+msgid "Recently added"
+msgstr ""
+
+msgctxt "#31903"
+msgid "Home"
+msgstr ""
+
+msgctxt "#31904"
+msgid "Movies"
+msgstr ""
+
+msgctxt "#31905"
+msgid "TV shows"
+msgstr ""
+
+msgctxt "#31906"
+msgid "Favourites"
+msgstr ""
+
+msgctxt "#31907"
+msgid "Play from start"
+msgstr ""
+
+#. Velnoxi detail page and player
+
+msgctxt "#31908"
+msgid "Cast"
+msgstr ""
+
+msgctxt "#31909"
+msgid "More like this"
+msgstr ""
+
+msgctxt "#31910"
+msgid "Trailer"
+msgstr ""
+
+msgctxt "#31911"
+msgid "Video"
+msgstr ""
+
+msgctxt "#31912"
+msgid "Audio"
+msgstr ""
+
+msgctxt "#31913"
+msgid "Subtitles"
+msgstr ""
+
+msgctxt "#31914"
+msgid "Skip intro"
+msgstr ""
+
+msgctxt "#31915"
+msgid "Picture"
+msgstr ""
+
+msgctxt "#31916"
+msgid "Continue"
+msgstr ""
+
+msgctxt "#31917"
+msgid "Ends at"
+msgstr ""
+
+msgctxt "#31918"
+msgid "Watched"
+msgstr ""
+
+msgctxt "#31919"
+msgid "Left"
+msgstr ""
+
+msgctxt "#31920"
+msgid "min"
+msgstr ""
+
+msgctxt "#31921"
+msgid "Details"
+msgstr ""
+
+msgctxt "#31922"
+msgid "Connect to your Emby server"
+msgstr ""
+
+msgctxt "#31923"
+msgid "Sign in"
+msgstr ""
+
+msgctxt "#31924"
+msgid "Nothing here yet"
+msgstr ""
+
+
+msgctxt "#31925"
+msgid "Add a server or account"
+msgstr ""
+
+msgctxt "#31926"
+msgid "Sign out"
+msgstr ""
+
+msgctxt "#31927"
+msgid "Unable to reach the server"
+msgstr ""
+
+msgctxt "#31928"
+msgid "Your sign-in has expired"
+msgstr ""
+
+msgctxt "#31929"
+msgid "Try again"
+msgstr ""

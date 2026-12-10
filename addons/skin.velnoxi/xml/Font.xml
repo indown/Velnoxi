@@ -4,76 +4,76 @@
 		<!-- Normal Fonts -->
 		<font>
 			<name>font10</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>23</size>
 			<style>lighten</style>
 		</font>
 		<font>
 			<name>font12</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>25</size>
 			<style>lighten</style>
 		</font>
 		<font>
 			<name>font13</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>30</size>
 			<style>lighten</style>
 		</font>
 		<font>
 			<name>font14</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>33</size>
 			<style>lighten</style>
 		</font>
 		<font>
 			<name>font23_narrow</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>23</size>
 			<style>lighten</style>
 			<linespacing>0.8</linespacing>
 		</font>
 		<font>
 			<name>font25_narrow</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>25</size>
 			<style>lighten</style>
 			<linespacing>0.8</linespacing>
 		</font>
 		<font>
 			<name>font27</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>27</size>
 			<style>lighten</style>
 		</font>
 		<font>
 			<name>font27_narrow</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>27</size>
 			<style>lighten</style>
 			<linespacing>0.8</linespacing>
 		</font>
 		<font>
 			<name>font32</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>32</size>
 			<style>lighten</style>
 		</font>
 		<font>
 			<name>font37</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>37</size>
 			<style>lighten</style>
 		</font>
 		<font>
 			<name>font45</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>45</size>
 			<style>lighten</style>
 		</font>
 		<font>
 			<name>font60</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>60</size>
 			<style>lighten</style>
 		</font>
@@ -85,68 +85,68 @@
 		<!-- Title Fonts -->
 		<font>
 			<name>font_flag</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>18</size>
 			<style>bold</style>
 		</font>
 		<font>
 			<name>font20_title</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>20</size>
 			<style>bold</style>
 		</font>
 		<font>
 			<name>font25_title</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>25</size>
 			<style>bold</style>
 		</font>
 		<font>
 			<name>font30_title</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>30</size>
 			<style>bold</style>
 		</font>
 		<font>
 			<name>font32_title</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>32</size>
 			<style>bold</style>
 		</font>
 		<font>
 			<name>font36_title</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>36</size>
 			<style>bold</style>
 		</font>
 		<font>
 			<name>font40_title</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>40</size>
 			<style>bold</style>
 		</font>
 		<font>
 			<name>font45_title</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>45</size>
 			<style>bold</style>
 		</font>
 		<font>
 			<name>font52_title</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>52</size>
 			<style>bold</style>
 		</font>
 		<font>
 			<name>font_MainMenu</name>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>60</size>
 			<style>bold</style>
 		</font>
 		<font>
 			<name>WeatherTemp</name>
 			<aspect>0.85</aspect>
-			<filename>NotoSans-Regular.ttf</filename>
+			<filename>NotoSansSC-Regular.ttf</filename>
 			<size>120</size>
 			<style>bold</style>
 		</font>
@@ -154,6 +154,72 @@
 			<name>Mono26</name>
 			<filename>NotoMono-Regular.ttf</filename>
 			<size>26</size>
+		</font>
+		<!-- Velnoxi -->
+		<font>
+			<name>vx_21</name>
+			<filename>NotoSansSC-Regular.ttf</filename>
+			<size>21</size>
+		</font>
+		<font>
+			<name>vx_22</name>
+			<filename>NotoSansSC-Regular.ttf</filename>
+			<size>22</size>
+		</font>
+		<font>
+			<name>vx_23</name>
+			<filename>NotoSansSC-Regular.ttf</filename>
+			<size>23</size>
+		</font>
+		<font>
+			<name>vx_24</name>
+			<filename>NotoSansSC-Regular.ttf</filename>
+			<size>24</size>
+		</font>
+		<font>
+			<name>vx_26</name>
+			<filename>NotoSansSC-Regular.ttf</filename>
+			<size>26</size>
+		</font>
+		<font>
+			<name>vx_27</name>
+			<filename>NotoSansSC-Regular.ttf</filename>
+			<size>27</size>
+		</font>
+		<font>
+			<name>vx_21m</name>
+			<filename>NotoSansSC-Medium.ttf</filename>
+			<size>21</size>
+		</font>
+		<font>
+			<name>vx_26m</name>
+			<filename>NotoSansSC-Medium.ttf</filename>
+			<size>26</size>
+		</font>
+		<font>
+			<name>vx_27m</name>
+			<filename>NotoSansSC-Medium.ttf</filename>
+			<size>27</size>
+		</font>
+		<font>
+			<name>vx_28m</name>
+			<filename>NotoSansSC-Medium.ttf</filename>
+			<size>28</size>
+		</font>
+		<font>
+			<name>vx_30m</name>
+			<filename>NotoSansSC-Medium.ttf</filename>
+			<size>30</size>
+		</font>
+		<font>
+			<name>vx_36m</name>
+			<filename>NotoSansSC-Medium.ttf</filename>
+			<size>36</size>
+		</font>
+		<font>
+			<name>vx_76m</name>
+			<filename>NotoSansSC-Medium.ttf</filename>
+			<size>76</size>
 		</font>
 	</fontset>
 	<fontset id="Arial" idloc="31053">
@@ -300,6 +366,72 @@
 			<name>Mono26</name>
 			<filename>arial.ttf</filename>
 			<size>26</size>
+		</font>
+		<!-- Velnoxi -->
+		<font>
+			<name>vx_21</name>
+			<filename>NotoSansSC-Regular.ttf</filename>
+			<size>21</size>
+		</font>
+		<font>
+			<name>vx_22</name>
+			<filename>NotoSansSC-Regular.ttf</filename>
+			<size>22</size>
+		</font>
+		<font>
+			<name>vx_23</name>
+			<filename>NotoSansSC-Regular.ttf</filename>
+			<size>23</size>
+		</font>
+		<font>
+			<name>vx_24</name>
+			<filename>NotoSansSC-Regular.ttf</filename>
+			<size>24</size>
+		</font>
+		<font>
+			<name>vx_26</name>
+			<filename>NotoSansSC-Regular.ttf</filename>
+			<size>26</size>
+		</font>
+		<font>
+			<name>vx_27</name>
+			<filename>NotoSansSC-Regular.ttf</filename>
+			<size>27</size>
+		</font>
+		<font>
+			<name>vx_21m</name>
+			<filename>NotoSansSC-Medium.ttf</filename>
+			<size>21</size>
+		</font>
+		<font>
+			<name>vx_26m</name>
+			<filename>NotoSansSC-Medium.ttf</filename>
+			<size>26</size>
+		</font>
+		<font>
+			<name>vx_27m</name>
+			<filename>NotoSansSC-Medium.ttf</filename>
+			<size>27</size>
+		</font>
+		<font>
+			<name>vx_28m</name>
+			<filename>NotoSansSC-Medium.ttf</filename>
+			<size>28</size>
+		</font>
+		<font>
+			<name>vx_30m</name>
+			<filename>NotoSansSC-Medium.ttf</filename>
+			<size>30</size>
+		</font>
+		<font>
+			<name>vx_36m</name>
+			<filename>NotoSansSC-Medium.ttf</filename>
+			<size>36</size>
+		</font>
+		<font>
+			<name>vx_76m</name>
+			<filename>NotoSansSC-Medium.ttf</filename>
+			<size>76</size>
 		</font>
 	</fontset>
 </fonts>

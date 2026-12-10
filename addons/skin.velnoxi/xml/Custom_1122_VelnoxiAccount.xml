@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Who is signed in where: switch between servers, add one, or sign out. -->
+<window type="dialog" id="1122">
+	<defaultcontrol always="true">9301</defaultcontrol>
+	<animation effect="fade" start="0" end="100" time="160">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="120">WindowClose</animation>
+	<controls>
+		<control type="group">
+			<left>1304</left>
+			<top>140</top>
+			<control type="image">
+				<width>520</width>
+				<height>524</height>
+				<texture border="60">velnoxi/panel-44.png</texture>
+			</control>
+			<control type="label">
+				<left>36</left>
+				<top>26</top>
+				<width>448</width>
+				<height>44</height>
+				<aligny>center</aligny>
+				<font>vx_30m</font>
+				<textcolor>vx_hi</textcolor>
+				<label>$INFO[Window(home).Property(emby.username)]</label>
+			</control>
+			<control type="label">
+				<left>36</left>
+				<top>70</top>
+				<width>448</width>
+				<height>34</height>
+				<aligny>center</aligny>
+				<font>vx_22</font>
+				<textcolor>vx_lo</textcolor>
+				<label>$INFO[Window(home).Property(emby.servername)]</label>
+			</control>
+			<control type="image">
+				<left>36</left>
+				<top>120</top>
+				<width>448</width>
+				<height>2</height>
+				<texture>velnoxi/line.png</texture>
+			</control>
+			<!-- the servers signed in on; the one in use carries the mark -->
+			<control type="list" id="9300">
+				<left>14</left>
+				<top>128</top>
+				<width>492</width>
+				<height>152</height>
+				<orientation>vertical</orientation>
+				<onup>9303</onup>
+				<ondown>9301</ondown>
+				<onclick>Dialog.Close(1122,true)</onclick>
+				<onclick>Emby.SetServer($INFO[ListItem.Property(emby.id)])</onclick>
+				<itemlayout width="492" height="76">
+					<include>VxAccountRow</include>
+				</itemlayout>
+				<focusedlayout width="492" height="76">
+					<control type="image">
+						<width>492</width>
+						<height>76</height>
+						<texture border="22">velnoxi/row-sel.png</texture>
+						<visible>Control.HasFocus(9300)</visible>
+					</control>
+					<include>VxAccountRow</include>
+				</focusedlayout>
+				<content>emby:///?rev=$INFO[Window(home).Property(emby.revision)]</content>
+			</control>
+			<control type="image">
+				<left>36</left>
+				<top>284</top>
+				<width>448</width>
+				<height>2</height>
+				<texture>velnoxi/line.png</texture>
+			</control>
+			<control type="button" id="9301">
+				<top>292</top>
+				<include>VxAccountButton</include>
+				<label>$LOCALIZE[31925]</label>
+				<onup>9300</onup>
+				<ondown>9302</ondown>
+				<onclick>Dialog.Close(1122,true)</onclick>
+				<onclick>Emby.Login</onclick>
+			</control>
+			<control type="button" id="9302">
+				<top>368</top>
+				<include>VxAccountButton</include>
+				<label>$LOCALIZE[31926]</label>
+				<onup>9301</onup>
+				<ondown>9303</ondown>
+				<onclick>Dialog.Close(1122,true)</onclick>
+				<onclick>Emby.Logout($INFO[Window(home).Property(emby.server)])</onclick>
+			</control>
+			<control type="button" id="9303">
+				<top>444</top>
+				<include>VxAccountButton</include>
+				<label>$LOCALIZE[5]</label>
+				<onup>9302</onup>
+				<ondown>9300</ondown>
+				<onclick>Dialog.Close(1122,true)</onclick>
+				<onclick>ActivateWindow(Settings)</onclick>
+			</control>
+		</control>
+	</controls>
+</window>

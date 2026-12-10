@@ -846,3 +846,128 @@ msgstr "字幕语言"
 #~ msgctxt "#31138"
 #~ msgid "Player process info"
 #~ msgstr "播放器处理信息"
+
+#. Velnoxi home screen
+
+msgctxt "#31900"
+msgid "Next episode"
+msgstr "下一集"
+
+msgctxt "#31901"
+msgid "Continue watching"
+msgstr "继续观看"
+
+msgctxt "#31902"
+msgid "Recently added"
+msgstr "最近添加"
+
+msgctxt "#31903"
+msgid "Home"
+msgstr "首页"
+
+msgctxt "#31904"
+msgid "Movies"
+msgstr "电影"
+
+msgctxt "#31905"
+msgid "TV shows"
+msgstr "剧集"
+
+msgctxt "#31906"
+msgid "Favourites"
+msgstr "收藏"
+
+msgctxt "#31907"
+msgid "Play from start"
+msgstr "从头播放"
+
+#. Velnoxi detail page and player
+
+msgctxt "#31908"
+msgid "Cast"
+msgstr "演职员"
+
+msgctxt "#31909"
+msgid "More like this"
+msgstr "相似影片"
+
+msgctxt "#31910"
+msgid "Trailer"
+msgstr "预告片"
+
+msgctxt "#31911"
+msgid "Video"
+msgstr "视频"
+
+msgctxt "#31912"
+msgid "Audio"
+msgstr "音轨"
+
+msgctxt "#31913"
+msgid "Subtitles"
+msgstr "字幕"
+
+msgctxt "#31914"
+msgid "Skip intro"
+msgstr "跳过片头"
+
+msgctxt "#31915"
+msgid "Picture"
+msgstr "画面"
+
+msgctxt "#31916"
+msgid "Continue"
+msgstr "继续播放"
+
+msgctxt "#31917"
+msgid "Ends at"
+msgstr "播完于"
+
+msgctxt "#31918"
+msgid "Watched"
+msgstr "已看"
+
+msgctxt "#31919"
+msgid "Left"
+msgstr "剩余"
+
+msgctxt "#31920"
+msgid "min"
+msgstr "分钟"
+
+msgctxt "#31921"
+msgid "Details"
+msgstr "详情"
+
+msgctxt "#31922"
+msgid "Connect to your Emby server"
+msgstr "连接到你的 Emby 服务器"
+
+msgctxt "#31923"
+msgid "Sign in"
+msgstr "登录"
+
+msgctxt "#31924"
+msgid "Nothing here yet"
+msgstr "这里还没有内容"
+
+
+msgctxt "#31925"
+msgid "Add a server or account"
+msgstr "添加服务器或账号"
+
+msgctxt "#31926"
+msgid "Sign out"
+msgstr "退出登录"
+
+msgctxt "#31927"
+msgid "Unable to reach the server"
+msgstr "无法连接到服务器"
+
+msgctxt "#31928"
+msgid "Your sign-in has expired"
+msgstr "登录已过期，请重新登录"
+
+msgctxt "#31929"
+msgid "Try again"
+msgstr "重试"

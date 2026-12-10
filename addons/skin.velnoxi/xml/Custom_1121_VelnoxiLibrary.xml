@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Everything of one kind on the server, or what a search found, as a wall of posters.
+     Which list it is comes from the home window: vx.library names a list below the server. -->
+<window type="window" id="1121">
+	<defaultcontrol always="true">50</defaultcontrol>
+	<backgroundcolor>vx_night</backgroundcolor>
+	<controls>
+		<control type="label">
+			<left>96</left>
+			<top>52</top>
+			<width>1200</width>
+			<height>64</height>
+			<aligny>center</aligny>
+			<font>vx_36m</font>
+			<textcolor>vx_hi</textcolor>
+			<label>$VAR[VxLibraryTitle]</label>
+		</control>
+		<control type="label">
+			<left>1324</left>
+			<top>52</top>
+			<width>500</width>
+			<height>64</height>
+			<align>right</align>
+			<aligny>center</aligny>
+			<font>vx_24</font>
+			<textcolor>vx_lo</textcolor>
+			<label>$INFO[Container(50).NumItems]</label>
+			<visible>!Container(50).IsUpdating + !Integer.IsEqual(Container(50).NumItems,0)</visible>
+		</control>
+		<control type="label">
+			<top>480</top>
+			<width>1920</width>
+			<height>60</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<font>vx_27</font>
+			<textcolor>vx_lo</textcolor>
+			<label>$LOCALIZE[31924]</label>
+			<visible>!Container(50).IsUpdating + Integer.IsEqual(Container(50).NumItems,0)</visible>
+		</control>
+		<control type="panel" id="50">
+			<left>74</left>
+			<top>132</top>
+			<width>1771</width>
+			<height>948</height>
+			<orientation>vertical</orientation>
+			<scrolltime tween="cubic" easing="out">320</scrolltime>
+			<itemlayout width="253" height="412">
+				<control type="group">
+					<left>22</left>
+					<top>24</top>
+					<include>VxPosterBody</include>
+					<control type="label">
+						<top>322</top>
+						<width>208</width>
+						<height>34</height>
+						<aligny>center</aligny>
+						<font>vx_22</font>
+						<textcolor>vx_lo</textcolor>
+						<label>$VAR[VxCardTitle]</label>
+					</control>
+				</control>
+			</itemlayout>
+			<focusedlayout width="253" height="412">
+				<control type="group">
+					<left>22</left>
+					<top>24</top>
+					<control type="group">
+						<animation effect="zoom" start="100" end="106" center="104,156" time="180" tween="cubic" easing="out" condition="Control.HasFocus(50)">Conditional</animation>
+						<include>VxPosterBody</include>
+						<control type="image">
+							<left>-5</left>
+							<top>-5</top>
+							<width>218</width>
+							<height>322</height>
+							<texture border="40">velnoxi/ring-20.png</texture>
+							<visible>Control.HasFocus(50)</visible>
+						</control>
+					</control>
+					<control type="label">
+						<top>330</top>
+						<width>208</width>
+						<height>34</height>
+						<aligny>center</aligny>
+						<font>vx_22</font>
+						<textcolor>vx_hi</textcolor>
+						<label>$VAR[VxCardTitle]</label>
+					</control>
+				</control>
+			</focusedlayout>
+			<include>VxOpenDetail</include>
+			<content>emby://$INFO[Window(home).Property(emby.server)]/$VAR[VxLibraryPath]/?rev=$INFO[Window(home).Property(emby.revision)]</content>
+		</control>
+	</controls>
+</window>
