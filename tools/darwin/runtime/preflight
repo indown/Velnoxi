@@ -21,7 +21,7 @@ sub get_app_home {
     my $home = get_home();
     return if !defined $home;
     if ( $os eq "osx" ) {
-        return $home."/Library/Application Support/Kodi";
+        return $home."/Library/Application Support/".($ENV{'KODI_APP_NAME'} || "Kodi");
     }
     elsif ( $os eq "linux" ) {
         return $home."/.kodi";

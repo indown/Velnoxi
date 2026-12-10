@@ -8,6 +8,7 @@
 
 #include "PlatformDarwinOSX.h"
 
+#include "CompileInfo.h"
 #include "Util.h"
 #include "filesystem/SpecialProtocol.h"
 
@@ -39,6 +40,7 @@ bool CPlatformDarwinOSX::InitStageOne()
 
   std::string install_path(CUtil::GetHomePath());
   setenv("KODI_HOME", install_path.c_str(), 0);
+  setenv("KODI_APP_NAME", CCompileInfo::GetAppName(), 1);
   setenv("AACS_HOME", CSpecialProtocol::TranslatePath("special://home").c_str(), 1);
   setenv("LIBBLURAY_CP", (CDarwinUtils::GetJavaCPPath() + "/").c_str(), 1);
 
