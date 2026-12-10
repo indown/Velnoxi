@@ -28,6 +28,7 @@
 #include "utils/log.h"
 
 #include <algorithm>
+#include <cstdlib>
 #include <cstring>
 
 #include "PlatformDefs.h"
@@ -98,6 +99,10 @@ bool ShouldCheckForChanges(const std::string& specialType, const std::string& ur
       StringUtils::StartsWith(url, "http://") || StringUtils::StartsWith(url, "https://");
   return !isHTTP;
 }
+
+// The "blur" option of an image URL is given in pixels of an image this wide
+constexpr float BLUR_REFERENCE_WIDTH = 1920.0f;
+constexpr unsigned int BLURRED_IMAGE_SIZE = 384;
 } // namespace
 
 bool CTextureCacheJob::CacheTexture()
@@ -197,6 +202,14 @@ std::unique_ptr<CTexture> CTextureCacheJob::LoadImage(const IMAGE_FILES::CImageF
       return texture;
   }
 
+  // A blurred image holds no detail, so a small one is decoded and cached
+  const float blur = static_cast<float>(std::atof(imageURL.GetOption("blur").c_str()));
+  if (blur > 0.0f)
+  {
+    maxWidth = BLURRED_IMAGE_SIZE;
+    maxHeight = BLURRED_IMAGE_SIZE;
+  }
+
   // Validate file URL to see if it is an image
   CFileItem file(imageURL.GetTargetFile(), false);
 
@@ -235,6 +248,12 @@ std::unique_ptr<CTexture> CTextureCacheJob::LoadImage(const IMAGE_FILES::CImageF
   // When flipped we have an additional <flipX> on the left, which is equivalent to toggling the last bit
   if (imageURL.flipped)
     texture->SetOrientation(texture->GetOrientation() ^ 1);
+
+  if (blur > 0.0f)
+  {
+    CPicture::Blur(texture->GetPixels(), texture->GetWidth(), texture->GetHeight(),
+                   texture->GetPitch(), blur * texture->GetWidth() / BLUR_REFERENCE_WIDTH);
+  }
 
   return texture;
 }

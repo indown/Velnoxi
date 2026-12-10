@@ -23,6 +23,9 @@ namespace IMAGE_FILES
  * to _create_ or _modify_ a special image path, or are working on the details of such image files.
  *
  * URL string format is `image://[type@]<url_encoded_path>?options`
+ *
+ * The option `blur=<pixels>` caches a small blurred copy of the image; the amount is the standard
+ * deviation in pixels of an image 1920 wide.
 */
 class CImageFileURL
 {

@@ -10,6 +10,7 @@ set(SOURCES TestAutoSwitch.cpp
             TestMediaManager.cpp
             TestMediaSource.cpp
             TestPasswordManager.cpp
+            TestPicture.cpp
             TestPlayListPlayer.cpp
             TestTextureCacheJob.cpp
             TestURL.cpp

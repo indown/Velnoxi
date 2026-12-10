@@ -22,6 +22,8 @@
 #include "utils/log.h"
 
 #include <algorithm>
+#include <cmath>
+#include <vector>
 
 extern "C" {
 #include <libswscale/swscale.h>
@@ -351,6 +353,60 @@ std::unique_ptr<CTexture> CPicture::CreateTiledThumb(const std::vector<std::stri
                            reinterpret_cast<unsigned char*>(buffer.get()));
 
   return result;
+}
+
+namespace
+{
+// One box blur pass along a line of 4 byte pixels, with the edge pixels repeated
+void BoxBlurLine(const uint8_t* src, uint8_t* dst, int count, int srcStep, int radius)
+{
+  const int window = 2 * radius + 1;
+  for (int channel = 0; channel < 4; ++channel)
+  {
+    int sum = 0;
+    for (int i = -radius; i <= radius; ++i)
+      sum += src[std::clamp(i, 0, count - 1) * srcStep + channel];
+
+    for (int i = 0; i < count; ++i)
+    {
+      dst[i * 4 + channel] = static_cast<uint8_t>((sum + window / 2) / window);
+      sum += src[std::min(i + radius + 1, count - 1) * srcStep + channel] -
+             src[std::max(i - radius, 0) * srcStep + channel];
+    }
+  }
+}
+} // namespace
+
+void CPicture::Blur(uint8_t* pixels, uint32_t width, uint32_t height, uint32_t pitch, float sigma)
+{
+  if (!pixels || width == 0 || height == 0 || sigma <= 0.0f)
+    return;
+
+  // Three box blurs in a row come close to a Gaussian; this is the box that matches sigma
+  static constexpr int PASSES = 3;
+  const int radius = static_cast<int>(
+      std::lround((std::sqrt(12.0f * sigma * sigma / PASSES + 1.0f) - 1.0f) / 2.0f));
+  if (radius < 1)
+    return;
+
+  std::vector<uint8_t> line(static_cast<size_t>(std::max(width, height)) * 4);
+  for (int pass = 0; pass < PASSES; ++pass)
+  {
+    for (uint32_t y = 0; y < height; ++y)
+    {
+      uint8_t* row = pixels + static_cast<size_t>(y) * pitch;
+      BoxBlurLine(row, line.data(), static_cast<int>(width), 4, radius);
+      std::copy_n(line.data(), static_cast<size_t>(width) * 4, row);
+    }
+    for (uint32_t x = 0; x < width; ++x)
+    {
+      uint8_t* column = pixels + static_cast<size_t>(x) * 4;
+      BoxBlurLine(column, line.data(), static_cast<int>(height), static_cast<int>(pitch), radius);
+      for (uint32_t y = 0; y < height; ++y)
+        std::copy_n(line.data() + static_cast<size_t>(y) * 4, 4,
+                    column + static_cast<size_t>(y) * pitch);
+    }
+  }
 }
 
 void CPicture::GetScale(unsigned int width, unsigned int height, unsigned int &out_width, unsigned int &out_height)

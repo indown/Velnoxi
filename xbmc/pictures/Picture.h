@@ -69,6 +69,11 @@ public:
     uint32_t &dest_width, uint32_t &dest_height, const std::string &dest,
     CPictureScalingAlgorithm::Algorithm scalingAlgorithm = CPictureScalingAlgorithm::NoAlgorithm);
 
+  /*! \brief Blur 32 bit pixels in place
+   \param sigma standard deviation of the blur, in pixels
+   */
+  static void Blur(uint8_t* pixels, uint32_t width, uint32_t height, uint32_t pitch, float sigma);
+
   static void GetScale(unsigned int width, unsigned int height, unsigned int &out_width, unsigned int &out_height);
   static bool ScaleImage(
       uint8_t* in_pixels,
