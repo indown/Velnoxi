@@ -1,3 +1,25 @@
+Velnoxi's skin is a modified version of Estuary 4.1.0, the default skin of
+Kodi, taken from <https://github.com/xbmc/xbmc/tree/Piers/addons/skin.estuary>.
+The Velnoxi contributors changed it from December 2026 on; the history of
+<https://github.com/indown/Velnoxi> lists every change.
+
+Copyright (C) 2026 Velnoxi contributors
+
+These changes are licensed as Estuary itself is: artwork under the
+Creative Commons Attribution-ShareAlike 4.0 International License, code
+under the GNU General Public License, Version 2.0. Estuary's own notice is
+kept at the end of this file.
+
+The fonts in fonts/ are separate works. Each comes with its licence in a
+text file next to it. NotoSansSC-Regular.ttf and NotoSansSC-Medium.ttf are
+Noto Sans SC 2.004, (C) 2014-2021 Adobe (http://www.adobe.com/), licensed
+under the SIL Open Font License 1.1, see fonts/notosanssc_license.txt. They
+are the files of <https://github.com/notofonts/noto-cjk>, folder
+Sans/SubsetOTF/SC, unchanged except that .otf in their names became .ttf.
+Noto is a trademark of Google Inc.
+
+----------------------------------------------------------------------------
+
 Estuary by phil65 (Team Kodi)
 
 Estuary Artwork is licensed under a

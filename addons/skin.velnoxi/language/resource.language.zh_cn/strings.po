@@ -18,16 +18,16 @@ msgstr ""
 "X-Generator: Weblate 2026.7\n"
 
 msgctxt "Addon Summary"
-msgid "Estuary skin by phil65. (Kodi's default skin)"
-msgstr "由 phil65 开发的 Estuary 皮肤（Kodi 默认皮肤）"
+msgid "The interface of Velnoxi, made for Emby"
+msgstr "Velnoxi 的界面，为 Emby 设计"
 
 msgctxt "Addon Description"
-msgid "Estuary is the default skin for Kodi 17.0 and above. It attempts to be easy for first time Kodi users to understand and use."
-msgstr "Estuary 是 Kodi 17.0 的默认皮肤。它力求使首次使用 Kodi 的用户易于上手。"
+msgid "Velnoxi's own interface for the films and series of an Emby server: what to continue, what is up next, libraries, favourites and search, with large artwork behind glass panels. It is a modified version of Estuary, the skin by phil65 and Ichabod Fletchman."
+msgstr "Velnoxi 自带的界面，用来浏览和播放 Emby 服务器上的电影与剧集：继续观看、接下来播放、媒体库、收藏和搜索，配以大幅图片与玻璃质感的面板。它由 phil65 与 Ichabod Fletchman 的 Estuary 皮肤修改而来。"
 
 msgctxt "Addon Disclaimer"
-msgid "Estuary is the default skin for Kodi, removing it may cause issues"
-msgstr "Estuary 是 Kodi 的默认皮肤，删除它可能导致故障。"
+msgid "Velnoxi is not affiliated with or endorsed by Team Kodi, the XBMC Foundation or the makers of Emby."
+msgstr "Velnoxi 与 Team Kodi、XBMC 基金会以及 Emby 的开发方均无隶属关系，也未获其认可。"
 
 msgctxt "#31000"
 msgid "Now playing"
