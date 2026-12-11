@@ -1,3 +1,13 @@
+# Velnoxi
+
+Velnoxi is a modified version (a fork) of [Kodi](https://kodi.tv). It turns Kodi into a player for Emby servers on Android TV, with an interface of its own. It is in early development.
+
+Velnoxi is not affiliated with, endorsed by or supported by Team Kodi or the XBMC Foundation, nor by the makers of Emby. The name Kodi and its logo belong to the XBMC Foundation; Velnoxi uses the name only to say where its code comes from. Please do not ask the Kodi team or the Kodi forum for help with Velnoxi.
+
+Velnoxi is licensed as Kodi is, under the GNU General Public License, version 2 or later, see [LICENSE.md](LICENSE.md). What was changed, and when, is in the commit history of this repository. The rest of this file is Kodi's own README, unchanged.
+
+---
+
 ![Kodi Logo](docs/resources/banner.png)
 
 <p align="center">
