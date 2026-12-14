@@ -8,6 +8,7 @@
 
 #include "EmbyTestUtils.h"
 #include "FileItem.h"
+#include "FileItemList.h"
 #include "XBDateTime.h"
 #include "emby/EmbyClient.h"
 #include "emby/EmbyItems.h"
@@ -396,6 +397,112 @@ TEST_F(TestEmbyItems, ItemPathsSayWhatToPlayWith)
   EXPECT_FALSE(GetPlaybackChoices("emby://abc/item/142?audio=&subtitle=x1").audioIndex.has_value());
   EXPECT_FALSE(
       GetPlaybackChoices("emby://abc/item/142?audio=&subtitle=x1").subtitleIndex.has_value());
+}
+
+TEST_F(TestEmbyItems, Versions)
+{
+  const CVariant playbackInfo{Parse(LoadRecording("playbackinfo-versions.json"))};
+  const CVariant& sources{playbackInfo["MediaSources"]};
+  ASSERT_EQ(sources.size(), 2U);
+
+  EXPECT_EQ(FindVersion(sources, "mediasource_159"), &sources[1]);
+  EXPECT_EQ(FindVersion(sources, ""), &sources[0]);
+  EXPECT_EQ(FindVersion(sources, "gone"), &sources[0]);
+  EXPECT_EQ(FindVersion(Parse("[]"), ""), nullptr);
+
+  const std::shared_ptr<CFileItem> uhd{CreateVersionItem(sources[0], "159", m_client)};
+  EXPECT_EQ(uhd->GetPath(), ROOT + "item/159?source=mediasource_158");
+  EXPECT_FALSE(uhd->IsFolder());
+  EXPECT_EQ(uhd->GetLabel(), "2160p");
+  EXPECT_EQ(uhd->GetProperty("emby.source").asString(), "mediasource_158");
+  EXPECT_EQ(uhd->GetProperty("emby.video").asString(), "4K");
+  EXPECT_EQ(uhd->GetProperty("emby.hdr").asString(), "HDR10");
+  EXPECT_EQ(uhd->GetProperty("emby.audio").asString(), "Dolby Digital+ 5.1");
+  EXPECT_EQ(uhd->GetProperty("emby.audioname").asString(), "English 5.1");
+  EXPECT_FALSE(uhd->HasProperty("emby.subtitlename"));
+  EXPECT_FALSE(uhd->GetProperty("emby.size").asString().empty());
+  EXPECT_EQ(uhd->GetVideoInfoTag()->m_streamDetails.GetVideoCodec(), "hevc");
+  EXPECT_EQ(uhd->GetVideoInfoTag()->GetDuration(), 120U);
+
+  const std::shared_ptr<CFileItem> hd{CreateVersionItem(sources[1], "159", m_client)};
+  EXPECT_EQ(hd->GetPath(), ROOT + "item/159?source=mediasource_159");
+  EXPECT_EQ(hd->GetLabel(), "1080p");
+  EXPECT_EQ(hd->GetProperty("emby.video").asString(), "1080p");
+}
+
+TEST_F(TestEmbyItems, VersionNamesWhatTheServerPrefers)
+{
+  CVariant playbackInfo{Parse(LoadRecording("playbackinfo-streams.json"))};
+  CVariant& source{playbackInfo["MediaSources"][0]};
+
+  // the server remembers what the user chose last time
+  source["DefaultAudioStreamIndex"] = 2;
+  source["DefaultSubtitleStreamIndex"] = 7;
+  const std::shared_ptr<CFileItem> item{CreateVersionItem(source, "157", m_client)};
+
+  EXPECT_EQ(item->GetProperty("emby.audio").asString(), "Dolby Digital 5.1");
+  EXPECT_EQ(item->GetProperty("emby.audioname").asString(), "日本語 5.1");
+  EXPECT_EQ(item->GetProperty("emby.subtitlename").asString(), "English");
+  EXPECT_TRUE(item->GetProperty("emby.subtitleformat").asString().starts_with("SRT "));
+}
+
+TEST_F(TestEmbyItems, SoundTracksOfAVersion)
+{
+  const CVariant playbackInfo{Parse(LoadRecording("playbackinfo-streams.json"))};
+  CFileItemList items;
+
+  AddStreamItems(playbackInfo["MediaSources"][0], "157", StreamKind::AUDIO, m_client, items);
+
+  ASSERT_EQ(items.Size(), 3);
+  EXPECT_EQ(items[0]->GetPath(), ROOT + "item/157?audio=1&source=mediasource_157");
+  EXPECT_EQ(items[0]->GetLabel(), "English Stereo");
+  EXPECT_EQ(items[0]->GetLabel2(), "AAC 2.0");
+  EXPECT_EQ(items[0]->GetProperty("emby.source").asString(), "mediasource_157");
+  EXPECT_EQ(items[0]->GetProperty("emby.index").asInteger(), 1);
+  EXPECT_EQ(items[0]->GetProperty("emby.language").asString(), "English");
+  EXPECT_TRUE(items[0]->GetProperty("emby.default").asBoolean());
+
+  EXPECT_EQ(items[1]->GetLabel(), "日本語 5.1");
+  EXPECT_EQ(items[1]->GetLabel2(), "Dolby Digital 5.1");
+  EXPECT_EQ(items[1]->GetProperty("emby.index").asInteger(), 2);
+  EXPECT_EQ(items[1]->GetProperty("emby.language").asString(), "Japanese");
+  EXPECT_FALSE(items[1]->HasProperty("emby.default"));
+
+  EXPECT_EQ(items[2]->GetPath(), ROOT + "item/157?audio=3&source=mediasource_157");
+}
+
+TEST_F(TestEmbyItems, SubtitlesOfAVersion)
+{
+  const CVariant playbackInfo{Parse(LoadRecording("playbackinfo-streams.json"))};
+  CFileItemList items;
+
+  AddStreamItems(playbackInfo["MediaSources"][0], "157", StreamKind::SUBTITLE, m_client, items);
+
+  // none, three inside the video and one in a file beside it
+  ASSERT_EQ(items.Size(), 5);
+  EXPECT_EQ(items[0]->GetPath(), ROOT + "item/157?source=mediasource_157&subtitle=-1");
+  EXPECT_EQ(items[0]->GetProperty("emby.index").asInteger(), -1);
+  // the server shows this user no subtitles unless asked to
+  EXPECT_TRUE(items[0]->GetProperty("emby.default").asBoolean());
+
+  EXPECT_EQ(items[1]->GetLabel(), "简体中文");
+  EXPECT_EQ(items[1]->GetLabel2(), "SRT");
+  EXPECT_EQ(items[1]->GetProperty("emby.index").asInteger(), 4);
+  EXPECT_EQ(items[1]->GetProperty("emby.language").asString(), "Chinese Simplified");
+  EXPECT_FALSE(items[1]->HasProperty("emby.default"));
+
+  // a title that is the language says it already
+  EXPECT_EQ(items[2]->GetLabel(), "English");
+  EXPECT_FALSE(items[2]->HasProperty("emby.language"));
+
+  EXPECT_EQ(items[3]->GetLabel(), "特效字幕");
+  EXPECT_EQ(items[3]->GetLabel2(), "ASS");
+
+  // a file has no title: its language is its name
+  EXPECT_EQ(items[4]->GetLabel(), "English");
+  EXPECT_TRUE(items[4]->GetLabel2().starts_with("SRT "));
+  EXPECT_EQ(items[4]->GetProperty("emby.index").asInteger(), 7);
+  EXPECT_EQ(items[4]->GetPath(), ROOT + "item/157?source=mediasource_157&subtitle=7");
 }
 
 TEST_F(TestEmbyItems, TellsTheServerWhatIsFavouriteAndWhatIsWatched)

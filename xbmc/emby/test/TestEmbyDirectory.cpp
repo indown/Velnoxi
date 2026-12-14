@@ -259,6 +259,41 @@ TEST_F(TestEmbyDirectory, NextEpisodeOfASeries)
   EXPECT_EQ(m_items[0]->GetPath(), ROOT + "item/1127");
 }
 
+TEST_F(TestEmbyDirectory, VersionsOfAnItem)
+{
+  m_transport.Answer("/Items/159/PlaybackInfo", HTTP_OK,
+                     LoadRecording("playbackinfo-versions.json"));
+
+  ASSERT_TRUE(List("versions/159/"));
+  EXPECT_FALSE(m_transport.m_requests[0].post);
+  EXPECT_EQ(Request().GetOption("UserId"), SERVER.userId);
+  ASSERT_EQ(m_items.Size(), 2);
+  EXPECT_EQ(m_items[0]->GetPath(), ROOT + "item/159?source=mediasource_158");
+  EXPECT_EQ(m_items[1]->GetPath(), ROOT + "item/159?source=mediasource_159");
+}
+
+TEST_F(TestEmbyDirectory, SoundTracksAndSubtitlesOfAVersion)
+{
+  m_transport.Answer("/Items/159/PlaybackInfo", HTTP_OK,
+                     LoadRecording("playbackinfo-versions.json"));
+
+  ASSERT_TRUE(List("audio/159/mediasource_159/?rev=3"));
+  ASSERT_EQ(m_items.Size(), 1);
+  EXPECT_EQ(m_items[0]->GetPath(), ROOT + "item/159?audio=1&source=mediasource_159");
+
+  // of the version listed first unless told which
+  m_items.Clear();
+  ASSERT_TRUE(List("audio/159/"));
+  ASSERT_EQ(m_items.Size(), 1);
+  EXPECT_EQ(m_items[0]->GetPath(), ROOT + "item/159?audio=1&source=mediasource_158");
+
+  // without subtitles there is still the choice of none
+  m_items.Clear();
+  ASSERT_TRUE(List("subtitles/159/mediasource_159/"));
+  ASSERT_EQ(m_items.Size(), 1);
+  EXPECT_EQ(m_items[0]->GetPath(), ROOT + "item/159?source=mediasource_159&subtitle=-1");
+}
+
 TEST_F(TestEmbyDirectory, IgnoresWhatFollowsAQuestionMark)
 {
   m_transport.Answer(USER + "/Items/Resume", HTTP_OK, LoadRecording("resume.json"));
@@ -273,6 +308,9 @@ TEST_F(TestEmbyDirectory, NothingToListWhileAnIdIsMissing)
   EXPECT_TRUE(List("details/"));
   EXPECT_TRUE(List("series/?rev=2"));
   EXPECT_TRUE(List("similar"));
+  EXPECT_TRUE(List("versions/"));
+  EXPECT_TRUE(List("audio/?rev=2"));
+  EXPECT_TRUE(List("subtitles"));
   EXPECT_EQ(m_items.Size(), 0);
   EXPECT_TRUE(m_transport.m_requests.empty());
 }

@@ -10,10 +10,14 @@
 
 #include "EmbyClient.h"
 #include "FileItem.h"
+#include "FileItemList.h"
+#include "ServiceBroker.h"
 #include "URL.h"
 #include "XBDateTime.h"
 #include "imagefiles/ImageFileURL.h"
 #include "media/MediaType.h"
+#include "resources/LocalizeStrings.h"
+#include "resources/ResourcesComponent.h"
 #include "utils/StreamDetails.h"
 #include "utils/StringUtils.h"
 #include "utils/UrlOptions.h"
@@ -49,6 +53,15 @@ constexpr int PERSON_WIDTH{300};
 // The backdrop as it shows through glass: a small copy is all a blur of this strength needs
 constexpr int BLURRED_BACKDROP_WIDTH{480};
 constexpr const char* BACKDROP_BLUR{"34"};
+
+constexpr int LABEL_NONE{231};
+constexpr int LABEL_UNKNOWN{13205};
+constexpr int LABEL_EXTERNAL{21602};
+
+std::string Localize(int label)
+{
+  return CServiceBroker::GetResourcesComponent().GetLocalizeStrings().Get(label);
+}
 
 std::string GetImageUrl(const CEmbyClient& client,
                         const std::string& itemId,
@@ -210,11 +223,36 @@ std::string GetAudioLabel(const CVariant& stream)
   return layout.empty() ? label : label + " " + layout;
 }
 
+bool IsOfKind(const CVariant& stream, StreamKind kind)
+{
+  // sound in a file of its own is not something the player is given
+  return kind == StreamKind::AUDIO
+             ? stream["Type"].asString() == "Audio" && !stream["IsExternal"].asBoolean()
+             : stream["Type"].asString() == "Subtitle";
+}
+
+// The stream of a kind that the server has play unless another is asked for, null if none
+const CVariant* FindDefaultStream(const CVariant& source, StreamKind kind)
+{
+  const CVariant& index{source[kind == StreamKind::AUDIO ? "DefaultAudioStreamIndex"
+                                                         : "DefaultSubtitleStreamIndex"]};
+  if (!index.isInteger())
+    return nullptr;
+
+  const CVariant& streams{source["MediaStreams"]};
+  for (auto it = streams.begin_array(); it != streams.end_array(); ++it)
+  {
+    if (IsOfKind(*it, kind) && (*it)["Index"].asInteger() == index.asInteger())
+      return &*it;
+  }
+  return nullptr;
+}
+
 // Short technical labels of the picture, of the sound that plays by default and of the subtitles
-void SetStreamLabels(const CVariant& streams, CFileItem& item)
+void SetStreamLabels(const CVariant& streams, CFileItem& item, const CVariant* audio = nullptr)
 {
   const CVariant* video{nullptr};
-  const CVariant* audio{nullptr};
+  const bool audioKnown{audio != nullptr};
   std::vector<std::string> subtitles;
   for (auto it = streams.begin_array(); it != streams.end_array(); ++it)
   {
@@ -222,7 +260,7 @@ void SetStreamLabels(const CVariant& streams, CFileItem& item)
     const std::string type{stream["Type"].asString()};
     if (type == "Video" && !video)
       video = &stream;
-    else if (type == "Audio" &&
+    else if (type == "Audio" && !audioKnown &&
              (!audio || (!(*audio)["IsDefault"].asBoolean() && stream["IsDefault"].asBoolean())))
       audio = &stream;
     else if (type == "Subtitle")
@@ -246,6 +284,37 @@ void SetStreamLabels(const CVariant& streams, CFileItem& item)
   }
   if (!subtitles.empty())
     item.SetProperty("emby.subtitles", StringUtils::Join(subtitles, " / "));
+}
+
+std::string GetSubtitleFormat(const CVariant& stream)
+{
+  static const std::map<std::string, std::string, std::less<>> NAMES{
+      {"subrip", "SRT"},    {"pgssub", "PGS"},   {"hdmv_pgs_subtitle", "PGS"},
+      {"dvdsub", "VobSub"}, {"dvbsub", "DVB"},   {"dvd_subtitle", "VobSub"},
+      {"webvtt", "VTT"},    {"mov_text", "TX3G"}};
+
+  const std::string codec{stream["Codec"].asString()};
+  const auto name{NAMES.find(codec)};
+  std::string format{name == NAMES.end() ? StringUtils::ToUpper(codec) : name->second};
+  if (stream["IsExternal"].asBoolean())
+    format += " " + Localize(LABEL_EXTERNAL);
+  return format;
+}
+
+// What tells a stream from the others of its kind: the title it was given, else its language
+std::string GetStreamName(const CVariant& stream)
+{
+  for (const char* key : {"Title", "DisplayLanguage"})
+  {
+    if (std::string name{stream[key].asString()}; !name.empty())
+      return name;
+  }
+  return Localize(LABEL_UNKNOWN);
+}
+
+std::string GetStreamFormat(const CVariant& stream, StreamKind kind)
+{
+  return kind == StreamKind::AUDIO ? GetAudioLabel(stream) : GetSubtitleFormat(stream);
 }
 
 std::vector<std::string> GetStrings(const CVariant& array)
@@ -504,6 +573,87 @@ const CVariant* KODI::EMBY::FindVersion(const CVariant& sources, const std::stri
       return &*it;
   }
   return &sources[0];
+}
+
+std::shared_ptr<CFileItem> KODI::EMBY::CreateVersionItem(const CVariant& source,
+                                                         const std::string& itemId,
+                                                         const CEmbyClient& client)
+{
+  const std::string sourceId{source["Id"].asString()};
+  auto item{std::make_shared<CFileItem>(
+      GetItemPath(client.GetServer().id, itemId, {.sourceId = sourceId}), false)};
+  item->SetLabel(source["Name"].asString());
+  item->SetProperty("emby.id", itemId);
+  item->SetProperty("emby.source", sourceId);
+  if (const int64_t size{source["Size"].asInteger()}; size > 0)
+    item->SetProperty("emby.size", StringUtils::SizeToString(size));
+
+  const CVariant& streams{source["MediaStreams"]};
+  CVideoInfoTag& tag{*item->GetVideoInfoTag()};
+  tag.SetFileNameAndPath(item->GetPath());
+  tag.SetTitle(item->GetLabel());
+  const int duration{static_cast<int>(source["RunTimeTicks"].asInteger() / TICKS_PER_SECOND)};
+  tag.SetDuration(duration);
+  SetStreamDetails(streams, duration, tag);
+
+  const CVariant* audio{FindDefaultStream(source, StreamKind::AUDIO)};
+  SetStreamLabels(streams, *item, audio);
+  if (audio)
+    item->SetProperty("emby.audioname", GetStreamName(*audio));
+  if (const CVariant * subtitle{FindDefaultStream(source, StreamKind::SUBTITLE)})
+  {
+    item->SetProperty("emby.subtitlename", GetStreamName(*subtitle));
+    item->SetProperty("emby.subtitleformat", GetSubtitleFormat(*subtitle));
+  }
+  return item;
+}
+
+void KODI::EMBY::AddStreamItems(const CVariant& source,
+                                const std::string& itemId,
+                                StreamKind kind,
+                                const CEmbyClient& client,
+                                CFileItemList& items)
+{
+  const std::string sourceId{source["Id"].asString()};
+  const CVariant* byDefault{FindDefaultStream(source, kind)};
+
+  const auto add = [&](int index, const std::string& name)
+  {
+    PlaybackChoices choices{.sourceId = sourceId};
+    (kind == StreamKind::AUDIO ? choices.audioIndex : choices.subtitleIndex) = index;
+    auto item{
+        std::make_shared<CFileItem>(GetItemPath(client.GetServer().id, itemId, choices), false)};
+    item->SetLabel(name);
+    item->SetProperty("emby.source", sourceId);
+    item->SetProperty("emby.index", index);
+    items.Add(item);
+    return item;
+  };
+
+  if (kind == StreamKind::SUBTITLE)
+  {
+    const std::shared_ptr<CFileItem> none{add(-1, Localize(LABEL_NONE))};
+    if (!byDefault)
+      none->SetProperty("emby.default", true);
+  }
+
+  const CVariant& streams{source["MediaStreams"]};
+  for (auto it = streams.begin_array(); it != streams.end_array(); ++it)
+  {
+    const CVariant& stream{*it};
+    if (!IsOfKind(stream, kind))
+      continue;
+    const std::shared_ptr<CFileItem> item{
+        add(stream["Index"].asInteger32(), GetStreamName(stream))};
+    item->SetLabel2(GetStreamFormat(stream, kind));
+
+    // a title does not say which language it is in
+    const std::string language{stream["DisplayLanguage"].asString()};
+    if (!language.empty() && !StringUtils::EqualsNoCase(language, item->GetLabel()))
+      item->SetProperty("emby.language", language);
+    if (&stream == byDefault)
+      item->SetProperty("emby.default", true);
+  }
 }
 
 bool KODI::EMBY::SetFavourite(const CEmbyClient& client, const std::string& itemId, bool favourite)

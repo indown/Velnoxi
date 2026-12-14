@@ -14,6 +14,7 @@
 #include <string>
 
 class CFileItem;
+class CFileItemList;
 class CVariant;
 
 namespace KODI::EMBY
@@ -68,6 +69,40 @@ std::shared_ptr<CFileItem> CreatePersonItem(const CVariant& person, const CEmbyC
  * \return null if there are no versions at all
  */
 const CVariant* FindVersion(const CVariant& sources, const std::string& sourceId);
+
+enum class StreamKind
+{
+  AUDIO,
+  SUBTITLE,
+};
+
+/*!
+ * \brief Turn a version of an item into a list item that plays that version.
+ * \param source the version as the API describes it among the MediaSources of an item
+ *
+ * Besides what any item says of its streams, the properties emby.audioname, emby.subtitlename
+ * and emby.subtitleformat describe what plays unless something else is asked for; without
+ * subtitles the latter two are missing. emby.source is the id of the version, emby.size how
+ * large its file is.
+ */
+std::shared_ptr<CFileItem> CreateVersionItem(const CVariant& source,
+                                             const std::string& itemId,
+                                             const CEmbyClient& client);
+
+/*!
+ * \brief List the sound tracks or the subtitles of a version, each as an item that plays the
+ * version with it. Subtitles start with an entry for none.
+ *
+ * An item is labelled with the title of the stream, else its language, and with its format. The
+ * property emby.source is the id of the version, emby.index the index the server gives the
+ * stream, -1 for no subtitles, emby.language its language where the label does not say it, and
+ * emby.default marks what plays unless something else is asked for.
+ */
+void AddStreamItems(const CVariant& source,
+                    const std::string& itemId,
+                    StreamKind kind,
+                    const CEmbyClient& client,
+                    CFileItemList& items);
 
 //! \brief Tell the server whether the user counts an item among their favourites.
 bool SetFavourite(const CEmbyClient& client, const std::string& itemId, bool favourite);
