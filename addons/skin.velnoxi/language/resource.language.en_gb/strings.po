@@ -1137,3 +1137,7 @@ msgstr ""
 msgctxt "#31931"
 msgid "Remove from favourites"
 msgstr ""
+
+msgctxt "#31932"
+msgid "Version"
+msgstr ""

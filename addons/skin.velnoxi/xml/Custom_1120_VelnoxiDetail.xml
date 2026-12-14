@@ -2,8 +2,12 @@
 <window type="window" id="1120">
 	<defaultcontrol always="true">8201</defaultcontrol>
 	<backgroundcolor>vx_night</backgroundcolor>
+	<onload>ClearProperty(vx.pick,home)</onload>
 	<onload condition="!String.IsEqual(Window(home).Property(vx.kind),series)">SetFocus(8201)</onload>
 	<onload condition="String.IsEqual(Window(home).Property(vx.kind),series)">SetFocus(8221)</onload>
+	<!-- Leaving for good forgets what was chosen; leaving to play does not, it comes back here -->
+	<onunload condition="!Player.HasVideo">SetFocus(62,0,absolute)</onunload>
+	<onunload condition="!Player.HasVideo">ClearProperty(vx.choice,home)</onunload>
 	<controls>
 		<control type="image">
 			<left>0</left>
@@ -173,7 +177,8 @@
 					<label>$VAR[VxDPlay]</label>
 					<onright>8210</onright>
 					<ondown>8300</ondown>
-					<onclick>PlayMedia($INFO[Container(61).ListItem.FileNameAndPath],resume)</onclick>
+					<onclick>PlayMedia($VAR[VxDPlayPath],resume)</onclick>
+					<onclick>ClearProperty(vx.choice,home)</onclick>
 				</control>
 				<control type="image">
 					<left>48</left>
@@ -199,12 +204,14 @@
 					<orientation>horizontal</orientation>
 					<itemgap>20</itemgap>
 					<onleft>8201</onleft>
+					<onright>8205</onright>
 					<ondown>8300</ondown>
 					<control type="button" id="8202">
 						<width>220</width>
 						<include>VxPillButton</include>
 						<label>$LOCALIZE[31907]</label>
-						<onclick>PlayMedia($INFO[Container(61).ListItem.FileNameAndPath],noresume)</onclick>
+						<onclick>PlayMedia($VAR[VxDPlayPath],noresume)</onclick>
+						<onclick>ClearProperty(vx.choice,home)</onclick>
 						<visible>Container(61).ListItem.IsResumable</visible>
 					</control>
 					<include content="VxStateKeys">
@@ -221,7 +228,8 @@
 				</control>
 			</control>
 
-			<!-- Version, audio and subtitle panel -->
+			<!-- What will play: the version, its picture, the sound and the subtitles. A row with more
+			     than one thing to choose from opens a list, which takes the place of the rows. -->
 			<control type="group">
 				<left>1224</left>
 				<top>92</top>
@@ -231,79 +239,131 @@
 					<height>372</height>
 					<texture border="60">velnoxi/panel-44.png</texture>
 				</control>
-				<control type="label">
-					<left>30</left>
-					<top>30</top>
-					<width>96</width>
-					<height>88</height>
-					<aligny>center</aligny>
-					<font>vx_26</font>
-					<textcolor>vx_lo</textcolor>
-					<label>$LOCALIZE[31911]</label>
+				<!-- Coming from the keys, the focus goes to the first row that has a choice to offer -->
+				<control type="group" id="8205">
+					<top>22</top>
+					<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEmpty(Window(home).Property(vx.pick))">Conditional</animation>
+					<control type="group">
+						<visible>$EXP[VxDVersions]</visible>
+						<control type="button" id="8208">
+							<include content="VxDPanelKey">
+								<param name="top">4</param>
+								<param name="pick">versions</param>
+								<param name="list">62</param>
+							</include>
+							<ondown condition="$EXP[VxDAudioChoice]">8206</ondown>
+							<ondown condition="$EXP[VxDSubtitleChoice]">8207</ondown>
+							<ondown>8300</ondown>
+						</control>
+						<include content="VxDPanelRow">
+							<param name="top">0</param>
+							<param name="caption">$LOCALIZE[31932]</param>
+							<param name="value">$INFO[Container(62).ListItem.Label]</param>
+							<param name="choice">true</param>
+						</include>
+					</control>
+					<!-- A single version needs no row: the others then stand in the middle -->
+					<control type="group">
+						<top>82</top>
+						<animation effect="slide" start="0,0" end="0,-41" time="0" condition="!$EXP[VxDVersions]">Conditional</animation>
+						<include content="VxDPanelRow">
+							<param name="top">0</param>
+							<param name="caption">$LOCALIZE[31911]</param>
+							<param name="value">$VAR[VxDVideo]</param>
+							<param name="line">$EXP[VxDVersions]</param>
+						</include>
+						<control type="button" id="8206">
+							<include content="VxDPanelKey">
+								<param name="top">86</param>
+								<param name="pick">audio</param>
+								<param name="list">64</param>
+							</include>
+							<onup condition="$EXP[VxDVersions]">8208</onup>
+							<ondown condition="$EXP[VxDSubtitleChoice]">8207</ondown>
+							<ondown>8300</ondown>
+							<enable>$EXP[VxDAudioChoice]</enable>
+						</control>
+						<include content="VxDPanelRow">
+							<param name="top">82</param>
+							<param name="caption">$LOCALIZE[31912]</param>
+							<param name="value">$VAR[VxDAudio]</param>
+							<param name="choice">$EXP[VxDAudioChoice]</param>
+							<param name="line">true</param>
+						</include>
+						<control type="button" id="8207">
+							<include content="VxDPanelKey">
+								<param name="top">168</param>
+								<param name="pick">subtitles</param>
+								<param name="list">65</param>
+							</include>
+							<onup condition="$EXP[VxDAudioChoice]">8206</onup>
+							<onup condition="$EXP[VxDVersions]">8208</onup>
+							<ondown>8300</ondown>
+							<enable>$EXP[VxDSubtitleChoice]</enable>
+						</control>
+						<include content="VxDPanelRow">
+							<param name="top">164</param>
+							<param name="caption">$LOCALIZE[31913]</param>
+							<param name="value">$VAR[VxDSubtitles]</param>
+							<param name="choice">$EXP[VxDSubtitleChoice]</param>
+							<param name="line">true</param>
+						</include>
+					</control>
 				</control>
-				<control type="label">
-					<left>126</left>
-					<top>30</top>
-					<width>444</width>
-					<height>88</height>
-					<aligny>center</aligny>
-					<font>vx_26</font>
-					<textcolor>vx_hi</textcolor>
-					<label>$VAR[VxDVideo]</label>
-				</control>
-				<control type="image">
-					<left>30</left>
-					<top>130</top>
-					<width>540</width>
-					<height>2</height>
-					<texture>velnoxi/line.png</texture>
-				</control>
-				<control type="label">
-					<left>30</left>
-					<top>142</top>
-					<width>96</width>
-					<height>88</height>
-					<aligny>center</aligny>
-					<font>vx_26</font>
-					<textcolor>vx_lo</textcolor>
-					<label>$LOCALIZE[31912]</label>
-				</control>
-				<control type="label">
-					<left>126</left>
-					<top>142</top>
-					<width>444</width>
-					<height>88</height>
-					<aligny>center</aligny>
-					<font>vx_26</font>
-					<textcolor>vx_hi</textcolor>
-					<label>$VAR[VxDAudio]</label>
-				</control>
-				<control type="image">
-					<left>30</left>
-					<top>242</top>
-					<width>540</width>
-					<height>2</height>
-					<texture>velnoxi/line.png</texture>
-				</control>
-				<control type="label">
-					<left>30</left>
-					<top>254</top>
-					<width>96</width>
-					<height>88</height>
-					<aligny>center</aligny>
-					<font>vx_26</font>
-					<textcolor>vx_lo</textcolor>
-					<label>$LOCALIZE[31913]</label>
-				</control>
-				<control type="label">
-					<left>126</left>
-					<top>254</top>
-					<width>444</width>
-					<height>88</height>
-					<aligny>center</aligny>
-					<font>vx_26</font>
-					<textcolor>vx_hi</textcolor>
-					<label>$VAR[VxDSubtitles]</label>
+
+				<!-- The lists to choose from. They are always there and only reached by the rows above,
+				     so that they can take the focus the moment they show. -->
+				<control type="group">
+					<animation effect="fade" start="100" end="0" time="0" condition="String.IsEmpty(Window(home).Property(vx.pick))">Conditional</animation>
+					<control type="label">
+						<left>36</left>
+						<top>16</top>
+						<width>528</width>
+						<height>50</height>
+						<aligny>center</aligny>
+						<font>vx_22</font>
+						<textcolor>vx_lo</textcolor>
+						<label>$VAR[VxDPickTitle]</label>
+					</control>
+					<!-- Versions: the one this list rests on is the one that plays -->
+					<control type="list" id="62">
+						<include content="VxDPickBox">
+							<param name="id">62</param>
+							<param name="kind">versions</param>
+							<param name="row">8208</param>
+						</include>
+						<itemlayout width="572" height="70">
+							<include>VxDVersionRow</include>
+						</itemlayout>
+						<focusedlayout width="572" height="70">
+							<control type="image">
+								<width>572</width>
+								<height>70</height>
+								<texture border="22">velnoxi/row-sel.png</texture>
+								<visible>Control.HasFocus(62)</visible>
+							</control>
+							<include>VxDVersionRow</include>
+						</focusedlayout>
+						<onclick>ClearProperty(vx.pick,home)</onclick>
+						<onclick>SetFocus(8208)</onclick>
+						<content>$VAR[VxDVersionsPath]</content>
+					</control>
+					<include content="VxDPickList">
+						<param name="id">64</param>
+						<param name="kind">audio</param>
+						<param name="name">audio</param>
+						<param name="other">subtitle</param>
+						<param name="row">8206</param>
+						<param name="path">$VAR[VxDAudioPath]</param>
+					</include>
+					<include content="VxDPickList">
+						<param name="id">65</param>
+						<param name="kind">subtitles</param>
+						<param name="name">subtitle</param>
+						<param name="other">audio</param>
+						<param name="row">8207</param>
+						<param name="path">$VAR[VxDSubtitlesPath]</param>
+					</include>
 				</control>
 			</control>
 
@@ -407,6 +467,8 @@
 							</control>
 						</control>
 					</focusedlayout>
+					<onclick>SetFocus(62,0,absolute)</onclick>
+					<onclick>ClearProperty(vx.choice,home)</onclick>
 					<onclick>SetProperty(vx.id,$INFO[ListItem.Property(emby.id)],home)</onclick>
 					<onclick>SetFocus(8201)</onclick>
 					<content>emby://$INFO[Window(home).Property(emby.server)]/similar/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</content>

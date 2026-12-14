@@ -979,3 +979,7 @@ msgstr "加入收藏"
 msgctxt "#31931"
 msgid "Remove from favourites"
 msgstr "取消收藏"
+
+msgctxt "#31932"
+msgid "Version"
+msgstr "版本"

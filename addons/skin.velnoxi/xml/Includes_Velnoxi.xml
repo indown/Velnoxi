@@ -5,6 +5,12 @@
 	<expression name="VxHeroFromLatest">Control.HasFocus(9200) | Integer.IsEqual(Container(9100).NumItems,0)</expression>
 	<expression name="VxSignedIn">!String.IsEmpty(Window(home).Property(emby.server))</expression>
 	<expression name="VxConnected">String.IsEmpty(Window(home).Property(emby.status))</expression>
+	<!-- Film page: whether there is more than one version, sound track or way to show subtitles,
+	     and whether the sound or the subtitles chosen there are for the version that shows -->
+	<expression name="VxDVersions">Integer.IsGreater(Container(62).NumItems,1)</expression>
+	<expression name="VxDAudioChoice">Integer.IsGreater(Container(64).NumItems,1)</expression>
+	<expression name="VxDSubtitleChoice">Integer.IsGreater(Container(65).NumItems,1)</expression>
+	<expression name="VxDChosen">!String.IsEmpty(Window(home).Property(vx.choice)) + String.IsEqual(Window(home).Property(vx.choice),Container(62).ListItem.Property(emby.source))</expression>
 	<variable name="VxHeroFanart">
 		<value condition="$EXP[VxHeroFromLatest]">$INFO[Container(9200).ListItem.Art(fanart)]</value>
 		<value>$INFO[Container(9100).ListItem.Art(fanart)]</value>
@@ -293,37 +299,231 @@
 		<value>$INFO[Container(61).ListItem.Plot]</value>
 	</variable>
 	<variable name="VxDBadge1">
-		<value>$INFO[Container(61).ListItem.Property(emby.video)]</value>
+		<value>$INFO[Container(62).ListItem.Property(emby.video)]</value>
 	</variable>
 	<variable name="VxDBadge2">
-		<value>$INFO[Container(61).ListItem.Property(emby.hdr)]</value>
+		<value>$INFO[Container(62).ListItem.Property(emby.hdr)]</value>
 	</variable>
 	<variable name="VxDBadge3">
-		<value>$INFO[Container(61).ListItem.Property(emby.audio)]</value>
+		<value>$INFO[Container(62).ListItem.Property(emby.audio)]</value>
 	</variable>
 	<variable name="VxDPlay">
 		<value condition="Container(61).ListItem.IsResumable">$LOCALIZE[31916]</value>
 		<value>$LOCALIZE[208]</value>
 	</variable>
+	<!-- The version the list rests on, with the sound and the subtitles chosen for it if any -->
+	<variable name="VxDPlayPath">
+		<value condition="$EXP[VxDChosen]">$INFO[Container(62).ListItem.FileNameAndPath]$INFO[Window(home).Property(vx.audio),&amp;audio=]$INFO[Window(home).Property(vx.subtitle),&amp;subtitle=]</value>
+		<value condition="!String.IsEmpty(Container(62).ListItem.FileNameAndPath)">$INFO[Container(62).ListItem.FileNameAndPath]</value>
+		<value>$INFO[Container(61).ListItem.FileNameAndPath]</value>
+	</variable>
 	<variable name="VxDVideoCodec">
-		<value condition="String.IsEqual(Container(61).ListItem.VideoCodec,hevc)">HEVC</value>
-		<value condition="String.IsEqual(Container(61).ListItem.VideoCodec,h264)">H.264</value>
-		<value condition="String.IsEqual(Container(61).ListItem.VideoCodec,av1)">AV1</value>
-		<value condition="String.IsEqual(Container(61).ListItem.VideoCodec,vp9)">VP9</value>
-		<value condition="String.IsEqual(Container(61).ListItem.VideoCodec,mpeg2video)">MPEG-2</value>
-		<value condition="String.IsEqual(Container(61).ListItem.VideoCodec,vc1)">VC-1</value>
-		<value>$INFO[Container(61).ListItem.VideoCodec]</value>
+		<value condition="String.IsEqual(Container(62).ListItem.VideoCodec,hevc)">HEVC</value>
+		<value condition="String.IsEqual(Container(62).ListItem.VideoCodec,h264)">H.264</value>
+		<value condition="String.IsEqual(Container(62).ListItem.VideoCodec,av1)">AV1</value>
+		<value condition="String.IsEqual(Container(62).ListItem.VideoCodec,vp9)">VP9</value>
+		<value condition="String.IsEqual(Container(62).ListItem.VideoCodec,mpeg2video)">MPEG-2</value>
+		<value condition="String.IsEqual(Container(62).ListItem.VideoCodec,vc1)">VC-1</value>
+		<value>$INFO[Container(62).ListItem.VideoCodec]</value>
 	</variable>
 	<variable name="VxDVideo">
-		<value>$INFO[Container(61).ListItem.Property(emby.video)]　$VAR[VxDVideoCodec]$INFO[Container(61).ListItem.Property(emby.hdr),　]</value>
+		<value>$INFO[Container(62).ListItem.Property(emby.video)]　$VAR[VxDVideoCodec]$INFO[Container(62).ListItem.Property(emby.hdr),　]$INFO[Container(62).ListItem.Property(emby.size),　[COLOR vx_lo],[/COLOR]]</value>
 	</variable>
 	<variable name="VxDAudio">
-		<value>$INFO[Container(61).ListItem.Property(emby.audio)]$INFO[Container(61).ListItem.Property(emby.audiolanguage),　]</value>
+		<value condition="$EXP[VxDChosen] + !String.IsEmpty(Window(home).Property(vx.audio))">$INFO[Window(home).Property(vx.audioname)]$INFO[Window(home).Property(vx.audioformat),　]</value>
+		<value>$INFO[Container(62).ListItem.Property(emby.audioname)]$INFO[Container(62).ListItem.Property(emby.audio),　]</value>
 	</variable>
 	<variable name="VxDSubtitles">
-		<value condition="!String.IsEmpty(Container(61).ListItem.Property(emby.subtitles))">$INFO[Container(61).ListItem.Property(emby.subtitles)]</value>
+		<value condition="$EXP[VxDChosen] + String.IsEqual(Window(home).Property(vx.subtitle),-1)">$LOCALIZE[231]</value>
+		<value condition="$EXP[VxDChosen] + !String.IsEmpty(Window(home).Property(vx.subtitle))">$INFO[Window(home).Property(vx.subtitlename)]$INFO[Window(home).Property(vx.subtitleformat),　]</value>
+		<value condition="!String.IsEmpty(Container(62).ListItem.Property(emby.subtitlename))">$INFO[Container(62).ListItem.Property(emby.subtitlename)]$INFO[Container(62).ListItem.Property(emby.subtitleformat),　]</value>
 		<value>$LOCALIZE[231]</value>
 	</variable>
+	<!-- The versions of a film. A series has none, and a list asks for what it shows even while
+	     the group it is in is hidden. -->
+	<variable name="VxDVersionsPath">
+		<value condition="!String.IsEqual(Window(home).Property(vx.kind),series)">emby://$INFO[Window(home).Property(emby.server)]/versions/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</value>
+		<value></value>
+	</variable>
+	<!-- The sound tracks and the subtitles of the version the list rests on; nothing until it is known -->
+	<variable name="VxDAudioPath">
+		<value condition="!String.IsEmpty(Container(62).ListItem.Property(emby.source))">emby://$INFO[Window(home).Property(emby.server)]/audio/$INFO[Window(home).Property(vx.id)]/$INFO[Container(62).ListItem.Property(emby.source)]/?rev=$INFO[Window(home).Property(emby.revision)]</value>
+		<value></value>
+	</variable>
+	<variable name="VxDSubtitlesPath">
+		<value condition="!String.IsEmpty(Container(62).ListItem.Property(emby.source))">emby://$INFO[Window(home).Property(emby.server)]/subtitles/$INFO[Window(home).Property(vx.id)]/$INFO[Container(62).ListItem.Property(emby.source)]/?rev=$INFO[Window(home).Property(emby.revision)]</value>
+		<value></value>
+	</variable>
+	<variable name="VxDPickTitle">
+		<value condition="String.IsEqual(Window(home).Property(vx.pick),versions)">$LOCALIZE[31932]</value>
+		<value condition="String.IsEqual(Window(home).Property(vx.pick),audio)">$LOCALIZE[31912]</value>
+		<value>$LOCALIZE[31913]</value>
+	</variable>
+
+	<!-- What lets a line of the panel be chosen: it opens the list that belongs to the line -->
+	<include name="VxDPanelKey">
+		<left>14</left>
+		<top>$PARAM[top]</top>
+		<width>572</width>
+		<height>74</height>
+		<texturefocus border="22">velnoxi/row-sel.png</texturefocus>
+		<texturenofocus />
+		<onleft>8210</onleft>
+		<onclick>SetProperty(vx.pick,$PARAM[pick],home)</onclick>
+		<onclick>SetFocus($PARAM[list])</onclick>
+	</include>
+
+	<!-- One line of the panel that says what will play; a line that opens a list shows an arrow -->
+	<include name="VxDPanelRow">
+		<param name="choice" default="false" />
+		<param name="line" default="false" />
+		<definition>
+			<control type="group">
+				<top>$PARAM[top]</top>
+				<control type="image">
+					<left>30</left>
+					<width>540</width>
+					<height>2</height>
+					<texture>velnoxi/line.png</texture>
+					<visible>$PARAM[line]</visible>
+				</control>
+				<control type="label">
+					<left>30</left>
+					<width>96</width>
+					<height>82</height>
+					<aligny>center</aligny>
+					<font>vx_26</font>
+					<textcolor>vx_lo</textcolor>
+					<label>$PARAM[caption]</label>
+				</control>
+				<control type="label">
+					<left>126</left>
+					<width>408</width>
+					<height>82</height>
+					<aligny>center</aligny>
+					<font>vx_26</font>
+					<textcolor>vx_hi</textcolor>
+					<label>$PARAM[value]</label>
+				</control>
+				<control type="image">
+					<left>546</left>
+					<top>29</top>
+					<width>24</width>
+					<height>24</height>
+					<texture colordiffuse="vx_lo">velnoxi/icon-chev.png</texture>
+					<visible>$PARAM[choice]</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- One of the things to choose from: what it is called, what it is, and a tick on the one
+	     that will play: the one chosen, else the one the server prefers -->
+	<include name="VxDPickRow">
+		<control type="label">
+			<left>22</left>
+			<width>178</width>
+			<height>70</height>
+			<aligny>center</aligny>
+			<font>vx_26</font>
+			<textcolor>vx_hi</textcolor>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="label">
+			<left>200</left>
+			<width>308</width>
+			<height>70</height>
+			<align>right</align>
+			<aligny>center</aligny>
+			<font>vx_21</font>
+			<textcolor>vx_lo</textcolor>
+			<label>$INFO[ListItem.Property(emby.language),, · ]$INFO[ListItem.Label2]</label>
+		</control>
+		<control type="image">
+			<left>524</left>
+			<top>21</top>
+			<width>28</width>
+			<height>28</height>
+			<texture colordiffuse="vx_hi">velnoxi/icon-check.png</texture>
+			<visible>[$EXP[VxDChosen] + String.IsEqual(ListItem.Property(emby.index),Window(home).Property(vx.$PARAM[name]))] | [![$EXP[VxDChosen] + !String.IsEmpty(Window(home).Property(vx.$PARAM[name]))] + !String.IsEmpty(ListItem.Property(emby.default))]</visible>
+		</control>
+	</include>
+
+	<include name="VxDVersionRow">
+		<control type="label">
+			<left>22</left>
+			<width>200</width>
+			<height>70</height>
+			<aligny>center</aligny>
+			<font>vx_26</font>
+			<textcolor>vx_hi</textcolor>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="label">
+			<left>222</left>
+			<width>328</width>
+			<height>70</height>
+			<align>right</align>
+			<aligny>center</aligny>
+			<font>vx_21</font>
+			<textcolor>vx_lo</textcolor>
+			<label>$INFO[ListItem.Property(emby.video)]$INFO[ListItem.Property(emby.hdr), · ]$INFO[ListItem.Property(emby.size), · ]</label>
+		</control>
+	</include>
+
+	<!-- Where a list to choose from stands and how it is left: back to the row that opened it.
+	     Going back has to lead to a control, or the window takes it as its own and closes. -->
+	<include name="VxDPickBox">
+		<left>14</left>
+		<top>66</top>
+		<width>572</width>
+		<height>280</height>
+		<onup>$PARAM[id]</onup>
+		<ondown>$PARAM[id]</ondown>
+		<onleft>noop</onleft>
+		<onright>noop</onright>
+		<onback>ClearProperty(vx.pick,home)</onback>
+		<onback>$PARAM[row]</onback>
+		<scrolltime>200</scrolltime>
+		<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Window(home).Property(vx.pick),$PARAM[kind])">Conditional</animation>
+	</include>
+
+	<!-- A list to choose the sound or the subtitles from. What is chosen is kept, with the version
+	     it is for, in properties of the home window, from where the play buttons take it. -->
+	<include name="VxDPickList">
+		<control type="list" id="$PARAM[id]">
+			<include content="VxDPickBox">
+				<param name="id">$PARAM[id]</param>
+				<param name="kind">$PARAM[kind]</param>
+				<param name="row">$PARAM[row]</param>
+			</include>
+			<itemlayout width="572" height="70">
+				<include content="VxDPickRow">
+					<param name="name">$PARAM[name]</param>
+				</include>
+			</itemlayout>
+			<focusedlayout width="572" height="70">
+				<control type="image">
+					<width>572</width>
+					<height>70</height>
+					<texture border="22">velnoxi/row-sel.png</texture>
+					<visible>Control.HasFocus($PARAM[id])</visible>
+				</control>
+				<include content="VxDPickRow">
+					<param name="name">$PARAM[name]</param>
+				</include>
+			</focusedlayout>
+			<onclick condition="!$EXP[VxDChosen]">ClearProperty(vx.$PARAM[other],home)</onclick>
+			<onclick>SetProperty(vx.choice,$INFO[ListItem.Property(emby.source)],home)</onclick>
+			<onclick>SetProperty(vx.$PARAM[name],$INFO[ListItem.Property(emby.index)],home)</onclick>
+			<onclick>SetProperty(vx.$PARAM[name]name,$ESCINFO[ListItem.Label],home)</onclick>
+			<onclick>SetProperty(vx.$PARAM[name]format,$ESCINFO[ListItem.Label2],home)</onclick>
+			<onclick>ClearProperty(vx.pick,home)</onclick>
+			<onclick>SetFocus($PARAM[row])</onclick>
+			<content>$PARAM[path]</content>
+		</control>
+	</include>
+
 	<!-- A series plays the episode that is next for the user, or its first one -->
 	<variable name="VxDSeriesPlay">
 		<value condition="Integer.IsGreater(Container(63).NumItems,0) + Container(63).ListItem.IsResumable">$LOCALIZE[31916]　S$INFO[Container(63).ListItem.Season] E$INFO[Container(63).ListItem.Episode]</value>
