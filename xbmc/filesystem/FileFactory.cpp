@@ -57,6 +57,7 @@
 #include "VideoDatabaseFile.h"
 #include "PluginFile.h"
 #include "SpecialProtocolFile.h"
+#include "emby/EmbyFile.h"
 #include "MultiPathFile.h"
 #if defined(HAS_UDFREAD)
 #include "UDFFile.h"
@@ -110,6 +111,7 @@ IFile* CFileFactory::CreateLoader(const CURL& url)
   else if (url.IsProtocol("library")) return nullptr;
   else if (url.IsProtocol("pvr")) return nullptr;
   else if (url.IsProtocol("special")) return new CSpecialProtocolFile();
+  else if (url.IsProtocol("emby")) return new KODI::EMBY::CEmbyFile();
   else if (url.IsProtocol("multipath")) return new CMultiPathFile();
   else if (url.IsProtocol("image")) return new CImageFile();
 #ifdef TARGET_POSIX

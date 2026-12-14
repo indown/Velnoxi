@@ -486,6 +486,59 @@ PlaybackChoices KODI::EMBY::GetPlaybackChoices(const std::string& path)
   return choices;
 }
 
+std::string KODI::EMBY::GetSubtitlePath(const std::string& serverId,
+                                        const std::string& itemId,
+                                        const std::string& sourceId,
+                                        const CVariant& stream,
+                                        const std::string& videoName)
+{
+  std::string name{videoName};
+  const auto add = [&name](const std::string& part)
+  {
+    if (!part.empty())
+      name += "." + part;
+  };
+
+  // The language comes first: a player reads the name back to front and takes the last thing
+  // that is a language for it, and it does not look further than a title in another script.
+  add(stream["Language"].asString());
+  if (std::string title{stream["Title"].asString()};
+      !StringUtils::EqualsNoCase(title, stream["DisplayLanguage"].asString()))
+  {
+    // what would end the name of the file or begin something else in a path
+    std::ranges::replace_if(
+        title, [](char c) { return std::string_view{"/\\?#|;"}.find(c) != std::string_view::npos; },
+        ' ');
+    add(title);
+  }
+  if (stream["IsForced"].asBoolean())
+    add("forced");
+  if (stream["IsHearingImpaired"].asBoolean())
+    add("impaired");
+
+  return StringUtils::Format("emby://{}/subtitle/{}/{}/{}/{}.{}", serverId, itemId, sourceId,
+                             stream["Index"].asInteger(), name, stream["Codec"].asString());
+}
+
+bool KODI::EMBY::ParseSubtitlePath(const std::string& path,
+                                   std::string& serverId,
+                                   std::string& apiPath)
+{
+  const CURL url{path};
+  const std::vector<std::string> parts{StringUtils::Split(url.GetFileName(), '/')};
+  if (!url.IsProtocol("emby") || parts.size() != 5 || parts[0] != "subtitle")
+    return false;
+
+  const size_t dot{parts[4].rfind('.')};
+  if (dot == std::string::npos)
+    return false;
+
+  serverId = url.GetHostName();
+  apiPath = StringUtils::Format("/Videos/{}/{}/Subtitles/{}/Stream.{}", parts[1], parts[2],
+                                parts[3], parts[4].substr(dot + 1));
+  return true;
+}
+
 std::shared_ptr<CFileItem> KODI::EMBY::CreateFileItem(const CVariant& dto,
                                                       const CEmbyClient& client)
 {

@@ -39,6 +39,7 @@ class CEmbyClient;
  *     emby://<server>/audio/<item>/[<version>/]      the sound tracks of a version
  *     emby://<server>/subtitles/<item>/[<version>/]  its subtitles, after an entry for none
  *     emby://<server>/item/<item>           something playable
+ *     emby://<server>/subtitle/<item>/<version>/<index>/<name>.<format>  a subtitle file
  *
  * The path of something playable may go on with ?source=<version>&audio=<n>&subtitle=<n> to
  * say what to play it with, as the items of the three lists above do. Without that it is the

@@ -399,6 +399,36 @@ TEST_F(TestEmbyItems, ItemPathsSayWhatToPlayWith)
       GetPlaybackChoices("emby://abc/item/142?audio=&subtitle=x1").subtitleIndex.has_value());
 }
 
+TEST_F(TestEmbyItems, SubtitleFilePaths)
+{
+  const std::string path{GetSubtitlePath(
+      "abc", "142", "mediasource_7",
+      Parse(R"({"Index": 5, "Codec": "srt", "Language": "zh", "DisplayLanguage": "Chinese",
+               "Title": "简体/特效", "IsForced": true, "IsHearingImpaired": true})"),
+      "stream")};
+  EXPECT_EQ(path, "emby://abc/subtitle/142/mediasource_7/5/stream.zh.简体 特效.forced.impaired.srt");
+
+  std::string serverId;
+  std::string apiPath;
+  EXPECT_TRUE(ParseSubtitlePath(path, serverId, apiPath));
+  EXPECT_EQ(serverId, "abc");
+  EXPECT_EQ(apiPath, "/Videos/142/mediasource_7/Subtitles/5/Stream.srt");
+
+  // a title that only repeats the language adds nothing, and nothing may be known at all
+  EXPECT_EQ(GetSubtitlePath("abc", "142", "s",
+                            Parse(R"({"Index": 2, "Codec": "ass", "Language": "en",
+                                     "DisplayLanguage": "English", "Title": "english"})"),
+                            "film"),
+            "emby://abc/subtitle/142/s/2/film.en.ass");
+  EXPECT_EQ(GetSubtitlePath("abc", "142", "s", Parse(R"({"Index": 3, "Codec": "srt"})"), "film"),
+            "emby://abc/subtitle/142/s/3/film.srt");
+
+  EXPECT_FALSE(ParseSubtitlePath("emby://abc/item/142", serverId, apiPath));
+  EXPECT_FALSE(ParseSubtitlePath("emby://abc/subtitle/142/s/3/", serverId, apiPath));
+  EXPECT_FALSE(ParseSubtitlePath("emby://abc/subtitle/142/s/3/film", serverId, apiPath));
+  EXPECT_FALSE(ParseSubtitlePath("http://abc/subtitle/142/s/3/film.srt", serverId, apiPath));
+}
+
 TEST_F(TestEmbyItems, Versions)
 {
   const CVariant playbackInfo{Parse(LoadRecording("playbackinfo-versions.json"))};

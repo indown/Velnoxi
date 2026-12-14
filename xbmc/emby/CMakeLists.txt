@@ -1,6 +1,7 @@
 set(SOURCES EmbyBuiltins.cpp
             EmbyClient.cpp
             EmbyDirectory.cpp
+            EmbyFile.cpp
             EmbyItems.cpp
             EmbyPlayback.cpp
             EmbyServers.cpp
@@ -10,6 +11,7 @@ set(SOURCES EmbyBuiltins.cpp
 set(HEADERS EmbyBuiltins.h
             EmbyClient.h
             EmbyDirectory.h
+            EmbyFile.h
             EmbyItems.h
             EmbyPlayback.h
             EmbyServers.h

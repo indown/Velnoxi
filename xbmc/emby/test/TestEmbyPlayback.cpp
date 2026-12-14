@@ -83,13 +83,11 @@ TEST_F(TestEmbyPlayback, AddsExternalSubtitles)
 
   ASSERT_TRUE(PrepareForPlayback(m_client, item));
 
-  const std::string subtitles{API + "/Videos/136/mediasource_136/Subtitles/"};
-  EXPECT_EQ(item.GetProperty("subtitle:1").asString(),
-            subtitles + "2/Stream.ass?api_key=test-token");
-  EXPECT_EQ(item.GetProperty("subtitle:2").asString(),
-            subtitles + "3/Stream.srt?api_key=test-token");
-  EXPECT_EQ(item.GetProperty("subtitle:3").asString(),
-            subtitles + "4/Stream.srt?api_key=test-token");
+  // named after the video as the player knows it, so that it reads the rest as language
+  const std::string subtitles{"emby://" + SERVER.id + "/subtitle/136/mediasource_136/"};
+  EXPECT_EQ(item.GetProperty("subtitle:1").asString(), subtitles + "2/stream.zh.ass");
+  EXPECT_EQ(item.GetProperty("subtitle:2").asString(), subtitles + "3/stream.zh.srt");
+  EXPECT_EQ(item.GetProperty("subtitle:3").asString(), subtitles + "4/stream.en.srt");
   EXPECT_FALSE(item.HasProperty("subtitle:4"));
   EXPECT_TRUE(item.GetProperty("no-ext-subs-scan").asBoolean());
 }

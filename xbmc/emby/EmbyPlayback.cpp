@@ -20,6 +20,7 @@
 #include "cores/VideoSettings.h"
 #include "interfaces/AnnouncementManager.h"
 #include "utils/StringUtils.h"
+#include "utils/URIUtils.h"
 #include "utils/log.h"
 #include "video/Bookmark.h"
 #include "video/VideoInfoTag.h"
@@ -147,6 +148,8 @@ bool KODI::EMBY::PrepareForPlayback(const CEmbyClient& client, CFileItem& item)
 
   // The server knows the subtitle files next to the video; there is no folder to look in
   item.SetProperty("no-ext-subs-scan", true);
+  std::string videoName{URIUtils::GetFileName(item.GetDynPath())};
+  URIUtils::RemoveExtension(videoName);
 
   // The player numbers the streams of a kind in the order it learns of them: the subtitle files
   // it is handed come before what it then finds inside the video.
@@ -168,10 +171,7 @@ bool KODI::EMBY::PrepareForPlayback(const CEmbyClient& client, CFileItem& item)
     {
       subtitles.push_back(index);
       item.SetProperty(StringUtils::Format("subtitle:{}", subtitles.size()),
-                       client.GetUrlWithToken(
-                           StringUtils::Format("/Videos/{}/{}/Subtitles/{}/Stream.{}", itemId,
-                                               sourceId, index, stream["Codec"].asString()),
-                           {}));
+                       GetSubtitlePath(serverId, itemId, sourceId, stream, videoName));
     }
   }
   for (auto it = insideVideo.begin_array(); it != insideVideo.end_array(); ++it)

@@ -56,6 +56,26 @@ bool ParseItemPath(const std::string& path, std::string& serverId, std::string& 
 PlaybackChoices GetPlaybackChoices(const std::string& path);
 
 /*!
+ * \brief The path a subtitle file that the server keeps beside a video is read from.
+ * \param stream the subtitles as the API describes them among the streams of a version
+ * \param videoName the name of the video file as its player knows it, without extension
+ *
+ * The file is named as players expect subtitle files to be: after the video, then the language,
+ * the title and what else there is to say about it.
+ */
+std::string GetSubtitlePath(const std::string& serverId,
+                            const std::string& itemId,
+                            const std::string& sourceId,
+                            const CVariant& stream,
+                            const std::string& videoName);
+
+/*!
+ * \brief Take the path of a subtitle file apart, false for any other path.
+ * \param[out] apiPath where the API has the file
+ */
+bool ParseSubtitlePath(const std::string& path, std::string& serverId, std::string& apiPath);
+
+/*!
  * \brief Turn an item as the API describes it into a list item.
  * \return the item, null for kinds there is no use for here (music, photos, books)
  */
