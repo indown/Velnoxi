@@ -275,6 +275,9 @@ void SetUserData(const CVariant& dto, int duration, CFileItem& item, CVideoInfoT
       item.SetProperty("emby.remaining", (left + 59) / 60);
   }
 
+  if (userData["IsFavorite"].asBoolean())
+    item.SetProperty("emby.favourite", true);
+
   if (userData.isMember("UnplayedItemCount"))
   {
     const int total{dto["RecursiveItemCount"].asInteger32()};
@@ -340,6 +343,17 @@ void SetVideoInfo(const CVariant& dto, const MediaType& mediaType, CFileItem& it
   SetUserData(dto, duration, item, tag);
   SetStreamDetails(dto["MediaStreams"], duration, tag);
   SetStreamLabels(dto["MediaStreams"], item);
+}
+
+bool SetUserFlag(const CEmbyClient& client,
+                 std::string_view flag,
+                 const std::string& itemId,
+                 bool set)
+{
+  // taking a flag away is a DELETE, for which the API has this other spelling
+  return client.Post(StringUtils::Format("/Users/{}/{}/{}{}", client.GetServer().userId, flag,
+                                         itemId, set ? "" : "/Delete"),
+                     {}, CVariant{}) == HTTP_OK;
 }
 } // namespace
 
@@ -434,4 +448,14 @@ std::shared_ptr<CFileItem> KODI::EMBY::CreatePersonItem(const CVariant& person,
     item->SetArt("thumb", GetImageUrl(client, person["Id"].asString(), "Primary",
                                       person["PrimaryImageTag"].asString(), PERSON_WIDTH));
   return item;
+}
+
+bool KODI::EMBY::SetFavourite(const CEmbyClient& client, const std::string& itemId, bool favourite)
+{
+  return SetUserFlag(client, "FavoriteItems", itemId, favourite);
+}
+
+bool KODI::EMBY::SetPlayed(const CEmbyClient& client, const std::string& itemId, bool played)
+{
+  return SetUserFlag(client, "PlayedItems", itemId, played);
 }

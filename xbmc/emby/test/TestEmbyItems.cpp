@@ -283,6 +283,17 @@ TEST_F(TestEmbyItems, MinutesLeftToWatch)
   EXPECT_FALSE(untouched->HasProperty("emby.remaining"));
 }
 
+TEST_F(TestEmbyItems, Favourite)
+{
+  const std::shared_ptr<CFileItem> favourite{Create(Parse(
+      R"({"Name": "A film", "Id": "7", "Type": "Movie", "UserData": {"IsFavorite": true}})"))};
+  EXPECT_TRUE(favourite->GetProperty("emby.favourite").asBoolean());
+
+  const std::shared_ptr<CFileItem> other{Create(Parse(
+      R"({"Name": "A film", "Id": "7", "Type": "Movie", "UserData": {"IsFavorite": false}})"))};
+  EXPECT_FALSE(other->HasProperty("emby.favourite"));
+}
+
 TEST_F(TestEmbyItems, LabelsOfPictureAndSound)
 {
   const std::shared_ptr<CFileItem> uhd{Create(Find("latest.json", "奥本海默"))};
@@ -357,4 +368,25 @@ TEST_F(TestEmbyItems, ItemPaths)
   EXPECT_FALSE(ParseItemPath("emby://abc/item/", serverId, itemId));
   EXPECT_FALSE(ParseItemPath("emby://abc/", serverId, itemId));
   EXPECT_FALSE(ParseItemPath("http://abc/item/142", serverId, itemId));
+}
+
+TEST_F(TestEmbyItems, TellsTheServerWhatIsFavouriteAndWhatIsWatched)
+{
+  const std::string user{"/Users/" + SERVER.userId};
+  m_transport.Answer(user + "/FavoriteItems/7", HTTP_OK, R"({"IsFavorite": true})");
+  m_transport.Answer(user + "/FavoriteItems/7/Delete", HTTP_OK, R"({"IsFavorite": false})");
+  m_transport.Answer(user + "/PlayedItems/7", HTTP_OK, R"({"Played": true})");
+  m_transport.Answer(user + "/PlayedItems/7/Delete", HTTP_OK, R"({"Played": false})");
+
+  EXPECT_TRUE(SetFavourite(m_client, "7", true));
+  EXPECT_TRUE(SetFavourite(m_client, "7", false));
+  EXPECT_TRUE(SetPlayed(m_client, "7", true));
+  EXPECT_TRUE(SetPlayed(m_client, "7", false));
+
+  ASSERT_EQ(m_transport.m_requests.size(), 4U);
+  for (const HttpRequest& request : m_transport.m_requests)
+    EXPECT_TRUE(request.post);
+
+  // an item the server does not know
+  EXPECT_FALSE(SetPlayed(m_client, "8", true));
 }

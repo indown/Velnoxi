@@ -45,4 +45,15 @@ std::shared_ptr<CFileItem> CreateFileItem(const CVariant& dto, const CEmbyClient
 //! \brief Turn someone from the cast or crew of an item into a list item: name, role and picture.
 std::shared_ptr<CFileItem> CreatePersonItem(const CVariant& person, const CEmbyClient& client);
 
+//! \brief Tell the server whether the user counts an item among their favourites.
+bool SetFavourite(const CEmbyClient& client, const std::string& itemId, bool favourite);
+
+/*!
+ * \brief Tell the server whether the user has watched an item.
+ *
+ * A series or a season stands for all of its episodes. Where the user stopped watching is
+ * forgotten either way.
+ */
+bool SetPlayed(const CEmbyClient& client, const std::string& itemId, bool played);
+
 } // namespace KODI::EMBY

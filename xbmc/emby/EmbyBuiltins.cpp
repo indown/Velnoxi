@@ -16,6 +16,7 @@
 #include "guilib/GUIKeyboardFactory.h"
 #include "guilib/GUIWindowManager.h"
 #include "guilib/WindowIDs.h"
+#include "jobs/JobManager.h"
 #include "messaging/helpers/DialogOKHelper.h"
 #include "resources/LocalizeStrings.h"
 #include "resources/ResourcesComponent.h"
@@ -23,6 +24,7 @@
 #include "utils/StringUtils.h"
 #include "utils/Variant.h"
 
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -146,6 +148,42 @@ int SetServer(const std::vector<std::string>& params)
     ShowHome();
   return 0;
 }
+
+using SetFlag = bool (CEmbyService::*)(const std::string&, const std::string&, bool);
+
+// The screen goes on while the server is told; its lists read the outcome once it has answered
+int SetFlagOfItem(SetFlag setFlag, const std::vector<std::string>& params)
+{
+  CEmbyService& service{CServiceBroker::GetEmbyService()};
+  if (const std::optional<Server> server{service.GetActiveServer()})
+  {
+    CServiceBroker::GetJobManager()->Submit(
+        [&service, setFlag, serverId = server->id, itemId = params[0],
+         set = StringUtils::EqualsNoCase(params[1], "true")]
+        { (service.*setFlag)(serverId, itemId, set); });
+  }
+  return 0;
+}
+
+/*! \brief Mark an item of the server in use as a favourite, or no longer.
+ *  \param params The parameters.
+ *  \details params[0] = The id of the item.
+ *           params[1] = "true" to mark it, "false" to take the mark away.
+ */
+int SetFavourite(const std::vector<std::string>& params)
+{
+  return SetFlagOfItem(&CEmbyService::SetFavourite, params);
+}
+
+/*! \brief Mark an item of the server in use as watched, or as not watched.
+ *  \param params The parameters.
+ *  \details params[0] = The id of the item.
+ *           params[1] = "true" for watched, "false" for not watched.
+ */
+int SetPlayed(const std::vector<std::string>& params)
+{
+  return SetFlagOfItem(&CEmbyService::SetPlayed, params);
+}
 } // namespace
 
 // Note: For new Texts with comma add a "\" before!!! Is used for table text.
@@ -178,6 +216,22 @@ int SetServer(const std::vector<std::string>& params)
 ///     Ask the Emby server in use whether it is there\, and read its lists again.
 ///   }
 ///   \table_row2_l{
+///     <b>`Emby.SetFavourite(item\,favourite)`</b>
+///     ,
+///     Mark an item of the Emby server in use as a favourite of the user\, or
+///     take that mark away.
+///     @param[in] item                  The id of the item.
+///     @param[in] favourite             "true" or "false".
+///   }
+///   \table_row2_l{
+///     <b>`Emby.SetPlayed(item\,played)`</b>
+///     ,
+///     Mark an item of the Emby server in use as watched or as not watched. A
+///     series or a season stands for all of its episodes.
+///     @param[in] item                  The id of the item.
+///     @param[in] played                "true" or "false".
+///   }
+///   \table_row2_l{
 ///     <b>`Emby.SetServer(server)`</b>
 ///     ,
 ///     Make one of the servers the user is signed in on the one in use.
@@ -191,5 +245,7 @@ CBuiltins::CommandMap CEmbyBuiltins::GetOperations() const
   return {{"emby.login", {"Sign in on an Emby server", 0, Login}},
           {"emby.logout", {"Sign out of an Emby server", 1, Logout}},
           {"emby.refresh", {"Read the lists of the Emby server in use again", 0, Refresh}},
+          {"emby.setfavourite", {"Mark an item as a favourite or no longer", 2, SetFavourite}},
+          {"emby.setplayed", {"Mark an item as watched or not watched", 2, SetPlayed}},
           {"emby.setserver", {"Make an Emby server the one in use", 1, SetServer}}};
 }

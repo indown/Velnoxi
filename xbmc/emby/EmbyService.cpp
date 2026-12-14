@@ -8,7 +8,10 @@
 
 #include "EmbyService.h"
 
+#include "EmbyItems.h"
+#include "FileItem.h"
 #include "ServiceBroker.h"
+#include "URL.h"
 #include "guilib/GUIComponent.h"
 #include "guilib/GUIWindow.h"
 #include "guilib/GUIWindowManager.h"
@@ -46,6 +49,11 @@ std::vector<Server> CEmbyService::GetServers()
   return m_servers.GetAll();
 }
 
+std::optional<Server> CEmbyService::GetActiveServer()
+{
+  return m_servers.GetActive();
+}
+
 std::optional<CEmbyClient> CEmbyService::GetClient(const std::string& serverId)
 {
   std::optional<Server> server{m_servers.Get(serverId)};
@@ -75,6 +83,26 @@ void CEmbyService::SignOut(const std::string& serverId)
     client->Post("/Sessions/Logout", {}, CVariant{});
   m_servers.Remove(serverId);
   PublishActiveServer();
+}
+
+bool CEmbyService::SetFavourite(const std::string& serverId,
+                                const std::string& itemId,
+                                bool favourite)
+{
+  const std::optional<CEmbyClient> client{GetClient(serverId)};
+  if (!client || !KODI::EMBY::SetFavourite(*client, itemId, favourite))
+    return false;
+  NotifyChanged();
+  return true;
+}
+
+bool CEmbyService::SetPlayed(const std::string& serverId, const std::string& itemId, bool played)
+{
+  const std::optional<CEmbyClient> client{GetClient(serverId)};
+  if (!client || !KODI::EMBY::SetPlayed(*client, itemId, played))
+    return false;
+  NotifyChanged();
+  return true;
 }
 
 bool CEmbyService::SetActiveServer(const std::string& serverId)
@@ -153,4 +181,20 @@ void CEmbyService::PublishStatus(Status status)
 Device CEmbyService::GetDevice()
 {
   return {.id = m_servers.GetDeviceId(), .name = CSysInfo::GetDeviceName()};
+}
+
+bool KODI::EMBY::MarkWatched(const CFileItem& item, bool watched)
+{
+  const CURL url{item.GetPath()};
+  if (!url.IsProtocol("emby"))
+    return false;
+
+  // lists give every item its id; of something playable the path holds it as well
+  std::string serverId;
+  std::string itemId{item.GetProperty("emby.id").asString()};
+  if (itemId.empty())
+    ParseItemPath(item.GetPath(), serverId, itemId);
+  if (!itemId.empty())
+    CServiceBroker::GetEmbyService().SetPlayed(url.GetHostName(), itemId, watched);
+  return true;
 }

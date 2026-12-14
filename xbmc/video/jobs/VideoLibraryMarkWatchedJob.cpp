@@ -12,6 +12,7 @@
 #include "FileItemList.h"
 #include "ServiceBroker.h"
 #include "Util.h"
+#include "emby/EmbyService.h"
 #include "filesystem/Directory.h"
 #include "messaging/ApplicationMessenger.h"
 #ifdef HAS_UPNP
@@ -52,6 +53,9 @@ bool CVideoLibraryMarkWatchedJob::Work(CVideoDatabase &db)
 
   if (!profileManager->GetCurrentProfile().canWriteDatabases())
     return false;
+
+  if (KODI::EMBY::MarkWatched(*m_item, m_mark))
+    return true;
 
   CFileItemList items;
   items.Add(std::make_shared<CFileItem>(*m_item));

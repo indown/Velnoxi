@@ -18,6 +18,8 @@
 #include <string>
 #include <vector>
 
+class CFileItem;
+
 namespace KODI::EMBY
 {
 
@@ -35,6 +37,7 @@ public:
   CEmbyService();
 
   std::vector<Server> GetServers();
+  std::optional<Server> GetActiveServer();
   std::optional<CEmbyClient> GetClient(const std::string& serverId);
 
   //! \brief Make another of the servers the user is signed in on the one in use.
@@ -59,6 +62,12 @@ public:
   //! \brief Give the access to a server back and forget it.
   void SignOut(const std::string& serverId);
 
+  //! \brief Have a server remember whether an item is a favourite of the user.
+  bool SetFavourite(const std::string& serverId, const std::string& itemId, bool favourite);
+
+  //! \brief Have a server remember whether the user has watched an item.
+  bool SetPlayed(const std::string& serverId, const std::string& itemId, bool played);
+
   CEmbyPlaybackReporter& GetPlaybackReporter() { return m_playbackReporter; }
 
 private:
@@ -81,5 +90,11 @@ private:
   CEmbyServers m_servers;
   CEmbyPlaybackReporter m_playbackReporter;
 };
+
+/*!
+ * \brief Have the server an item comes from remember whether the user has watched it.
+ * \return false for an item that is no server's
+ */
+bool MarkWatched(const CFileItem& item, bool watched);
 
 } // namespace KODI::EMBY
