@@ -10,6 +10,7 @@
 
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <string>
 
 class CFileItem;
@@ -30,11 +31,28 @@ inline constexpr const char* ITEM_FIELDS{
     "Overview,Genres,Studios,Taglines,OfficialRating,CommunityRating,PremiereDate,ProductionYear,"
     "DateCreated,OriginalTitle,MediaStreams,RecursiveItemCount"};
 
+/*!
+ * \brief What the path of something playable may ask for besides the item.
+ *
+ * Streams are named by the index the server gives them within a version.
+ */
+struct PlaybackChoices
+{
+  std::string sourceId{}; //!< the version to play, empty for the one the server lists first
+  std::optional<int> audioIndex{std::nullopt};
+  std::optional<int> subtitleIndex{std::nullopt}; //!< -1 for no subtitles
+};
+
 //! \brief The path of something playable.
-std::string GetItemPath(const std::string& serverId, const std::string& itemId);
+std::string GetItemPath(const std::string& serverId,
+                        const std::string& itemId,
+                        const PlaybackChoices& choices = {});
 
 //! \brief Take the path of something playable apart, false for any other path.
 bool ParseItemPath(const std::string& path, std::string& serverId, std::string& itemId);
+
+//! \brief What the path of something playable asks for besides the item.
+PlaybackChoices GetPlaybackChoices(const std::string& path);
 
 /*!
  * \brief Turn an item as the API describes it into a list item.
@@ -44,6 +62,12 @@ std::shared_ptr<CFileItem> CreateFileItem(const CVariant& dto, const CEmbyClient
 
 //! \brief Turn someone from the cast or crew of an item into a list item: name, role and picture.
 std::shared_ptr<CFileItem> CreatePersonItem(const CVariant& person, const CEmbyClient& client);
+
+/*!
+ * \brief The version of that id among the MediaSources of an item, else the one listed first.
+ * \return null if there are no versions at all
+ */
+const CVariant* FindVersion(const CVariant& sources, const std::string& sourceId);
 
 //! \brief Tell the server whether the user counts an item among their favourites.
 bool SetFavourite(const CEmbyClient& client, const std::string& itemId, bool favourite);

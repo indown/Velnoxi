@@ -9,6 +9,7 @@
 #include "EmbyTestUtils.h"
 #include "FileItem.h"
 #include "URL.h"
+#include "cores/VideoSettings.h"
 #include "emby/EmbyClient.h"
 #include "emby/EmbyItems.h"
 #include "emby/EmbyPlayback.h"
@@ -32,11 +33,22 @@ class TestEmbyPlayback : public testing::Test
 {
 protected:
   //! \brief An item as a list has it: already described.
-  static CFileItem ListedItem(const std::string& itemId)
+  static CFileItem ListedItem(const std::string& itemId, const PlaybackChoices& choices = {})
   {
-    CFileItem item{GetItemPath(SERVER.id, itemId), false};
+    CFileItem item{GetItemPath(SERVER.id, itemId, choices), false};
     item.GetVideoInfoTag()->m_type = MediaTypeMovie;
     item.SetProperty("emby.id", itemId);
+    return item;
+  }
+
+  //! \brief The film with three sound tracks (1 to 3), three subtitles inside the video (4 to
+  //! 6) and one in a file beside it (7), got ready with what its path asks for.
+  CFileItem FilmWithManyStreams(const PlaybackChoices& choices = {})
+  {
+    m_transport.Answer("/Items/157/PlaybackInfo", HTTP_OK,
+                       LoadRecording("playbackinfo-streams.json"));
+    CFileItem item{ListedItem("157", choices)};
+    EXPECT_TRUE(PrepareForPlayback(m_client, item));
     return item;
   }
 
@@ -92,6 +104,126 @@ TEST_F(TestEmbyPlayback, PlaysTheFirstOfSeveralVersions)
 
   EXPECT_EQ(CURL{item.GetDynPath()}.GetOption("MediaSourceId"), "mediasource_158");
   EXPECT_FALSE(item.HasProperty("subtitle:1"));
+}
+
+TEST_F(TestEmbyPlayback, PlaysTheVersionThePathAsksFor)
+{
+  m_transport.Answer("/Items/159/PlaybackInfo", HTTP_OK,
+                     LoadRecording("playbackinfo-versions.json"));
+  CFileItem item{ListedItem("159", {.sourceId = "mediasource_159"})};
+
+  ASSERT_TRUE(PrepareForPlayback(m_client, item));
+
+  EXPECT_EQ(CURL{item.GetDynPath()}.GetOption("MediaSourceId"), "mediasource_159");
+  EXPECT_EQ(MakePlaybackReport(item, {}, "")["MediaSourceId"].asString(), "mediasource_159");
+
+  // a version that is gone
+  CFileItem other{ListedItem("159", {.sourceId = "mediasource_1"})};
+  ASSERT_TRUE(PrepareForPlayback(m_client, other));
+  EXPECT_EQ(CURL{other.GetDynPath()}.GetOption("MediaSourceId"), "mediasource_158");
+}
+
+TEST_F(TestEmbyPlayback, StartsWithWhatTheServerPrefers)
+{
+  const CFileItem item{FilmWithManyStreams()};
+  CVideoSettings settings;
+  settings.m_SubtitleOn = true;
+
+  SelectStreams(item, settings);
+
+  // the first sound track and no subtitles
+  EXPECT_EQ(settings.m_AudioStream, 0);
+  EXPECT_FALSE(settings.m_SubtitleOn);
+  EXPECT_EQ(settings.m_SubtitleStream, -1);
+  EXPECT_FALSE(settings.m_isDefaultVideoSettings.value_or(true));
+}
+
+TEST_F(TestEmbyPlayback, StartsWithWhatThePathAsksFor)
+{
+  // the player numbers the subtitle file before the subtitles inside the video
+  CVideoSettings beside;
+  SelectStreams(FilmWithManyStreams({.audioIndex = 3, .subtitleIndex = 7}), beside);
+  EXPECT_EQ(beside.m_AudioStream, 2);
+  EXPECT_TRUE(beside.m_SubtitleOn);
+  EXPECT_EQ(beside.m_SubtitleStream, 0);
+
+  CVideoSettings inside;
+  SelectStreams(FilmWithManyStreams({.subtitleIndex = 5}), inside);
+  EXPECT_EQ(inside.m_AudioStream, 0);
+  EXPECT_TRUE(inside.m_SubtitleOn);
+  EXPECT_EQ(inside.m_SubtitleStream, 2);
+
+  CVideoSettings none;
+  none.m_SubtitleOn = true;
+  SelectStreams(FilmWithManyStreams({.subtitleIndex = -1}), none);
+  EXPECT_FALSE(none.m_SubtitleOn);
+
+  // streams the version does not have
+  CVideoSettings unknown;
+  SelectStreams(FilmWithManyStreams({.audioIndex = 9, .subtitleIndex = 9}), unknown);
+  EXPECT_EQ(unknown.m_AudioStream, -1);
+  EXPECT_FALSE(unknown.m_SubtitleOn);
+}
+
+TEST_F(TestEmbyPlayback, TakesWhatWasAskedForFromThePathToPlayFrom)
+{
+  m_transport.Answer("/Items/157/PlaybackInfo", HTTP_OK,
+                     LoadRecording("playbackinfo-streams.json"));
+  CFileItem item{ListedItem("157")};
+  item.SetDynPath(GetItemPath(SERVER.id, "157", {.audioIndex = 2, .subtitleIndex = 4}));
+  ASSERT_TRUE(PrepareForPlayback(m_client, item));
+
+  CVideoSettings settings;
+  SelectStreams(item, settings);
+  EXPECT_EQ(settings.m_AudioStream, 1);
+  EXPECT_EQ(settings.m_SubtitleStream, 1);
+
+  // played again, the item comes with where it was read from last time
+  ASSERT_TRUE(PrepareForPlayback(m_client, item));
+  CVideoSettings again;
+  SelectStreams(item, again);
+  EXPECT_EQ(again.m_AudioStream, 0);
+  EXPECT_FALSE(again.m_SubtitleOn);
+}
+
+TEST_F(TestEmbyPlayback, LeavesTheStreamsOfOtherItemsAlone)
+{
+  CVideoSettings settings;
+  settings.m_AudioStream = 4;
+  settings.m_SubtitleOn = true;
+  settings.m_SubtitleStream = 2;
+
+  SelectStreams(CFileItem{"/videos/film.mkv", false}, settings);
+
+  EXPECT_EQ(settings.m_AudioStream, 4);
+  EXPECT_TRUE(settings.m_SubtitleOn);
+  EXPECT_EQ(settings.m_SubtitleStream, 2);
+  EXPECT_FALSE(settings.m_isDefaultVideoSettings.has_value());
+}
+
+TEST_F(TestEmbyPlayback, ReportsTheStreamsAsTheServerNumbersThem)
+{
+  const CFileItem item{FilmWithManyStreams()};
+
+  const CVariant playing{MakePlaybackReport(item, {.audioStream = 2, .subtitleStream = 0}, "")};
+  EXPECT_EQ(playing["AudioStreamIndex"].asInteger(), 3);
+  EXPECT_EQ(playing["SubtitleStreamIndex"].asInteger(), 7);
+
+  const CVariant inside{MakePlaybackReport(item, {.audioStream = 0, .subtitleStream = 3}, "")};
+  EXPECT_EQ(inside["AudioStreamIndex"].asInteger(), 1);
+  EXPECT_EQ(inside["SubtitleStreamIndex"].asInteger(), 6);
+
+  const CVariant hidden{MakePlaybackReport(item, {.audioStream = 0, .subtitleStream = -1}, "")};
+  EXPECT_EQ(hidden["SubtitleStreamIndex"].asInteger(), -1);
+
+  // nothing is better than something wrong: the server forgets what it is not told
+  const CVariant unknown{MakePlaybackReport(item, {.audioStream = 7, .subtitleStream = 7}, "")};
+  EXPECT_FALSE(unknown.isMember("AudioStreamIndex"));
+  EXPECT_FALSE(unknown.isMember("SubtitleStreamIndex"));
+
+  const CVariant stopped{MakePlaybackReport(item, {.seconds = 60.0}, "")};
+  EXPECT_FALSE(stopped.isMember("AudioStreamIndex"));
+  EXPECT_FALSE(stopped.isMember("SubtitleStreamIndex"));
 }
 
 TEST_F(TestEmbyPlayback, APathLearnsWhereToResume)
@@ -180,7 +312,7 @@ TEST_F(TestEmbyPlayback, ReportsWhereAndInWhichSession)
   CFileItem item{ListedItem("136")};
   ASSERT_TRUE(PrepareForPlayback(m_client, item));
 
-  const CVariant progress{MakePlaybackReport(item, 252.5, true, "Pause")};
+  const CVariant progress{MakePlaybackReport(item, {.seconds = 252.5, .paused = true}, "Pause")};
   EXPECT_EQ(progress["ItemId"].asString(), "136");
   EXPECT_EQ(progress["MediaSourceId"].asString(), "mediasource_136");
   EXPECT_EQ(progress["PlaySessionId"].asString(), PLAY_SESSION);
@@ -188,7 +320,7 @@ TEST_F(TestEmbyPlayback, ReportsWhereAndInWhichSession)
   EXPECT_TRUE(progress["IsPaused"].asBoolean());
   EXPECT_EQ(progress["EventName"].asString(), "Pause");
 
-  const CVariant stopped{MakePlaybackReport(item, 0.0, false, "")};
+  const CVariant stopped{MakePlaybackReport(item, {}, "")};
   EXPECT_EQ(stopped["PositionTicks"].asInteger(), 0);
   EXPECT_FALSE(stopped["IsPaused"].asBoolean());
   EXPECT_FALSE(stopped.isMember("EventName"));

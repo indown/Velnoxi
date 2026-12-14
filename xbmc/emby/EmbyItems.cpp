@@ -16,12 +16,14 @@
 #include "media/MediaType.h"
 #include "utils/StreamDetails.h"
 #include "utils/StringUtils.h"
+#include "utils/UrlOptions.h"
 #include "utils/Variant.h"
 #include "video/Bookmark.h"
 #include "video/VideoInfoTag.h"
 
 #include <algorithm>
 #include <array>
+#include <charconv>
 #include <functional>
 #include <map>
 #include <string_view>
@@ -357,21 +359,62 @@ bool SetUserFlag(const CEmbyClient& client,
 }
 } // namespace
 
-std::string KODI::EMBY::GetItemPath(const std::string& serverId, const std::string& itemId)
+std::string KODI::EMBY::GetItemPath(const std::string& serverId,
+                                    const std::string& itemId,
+                                    const PlaybackChoices& choices /* = {} */)
 {
-  return "emby://" + serverId + "/item/" + itemId;
+  CUrlOptions options;
+  if (!choices.sourceId.empty())
+    options.AddOption("source", choices.sourceId);
+  if (choices.audioIndex)
+    options.AddOption("audio", *choices.audioIndex);
+  if (choices.subtitleIndex)
+    options.AddOption("subtitle", *choices.subtitleIndex);
+
+  const std::string path{"emby://" + serverId + "/item/" + itemId};
+  return options.GetOptions().empty() ? path : path + "?" + options.GetOptionsString();
 }
 
 bool KODI::EMBY::ParseItemPath(const std::string& path, std::string& serverId, std::string& itemId)
 {
   const CURL url{path};
-  const std::vector<std::string> parts{StringUtils::Split(url.GetFileName(), '/')};
+  std::string fileName{url.GetFileName()};
+  fileName.erase(std::min(fileName.find('?'), fileName.size()));
+  const std::vector<std::string> parts{StringUtils::Split(fileName, '/')};
   if (!url.IsProtocol("emby") || parts.size() != 2 || parts[0] != "item" || parts[1].empty())
     return false;
 
   serverId = url.GetHostName();
   itemId = parts[1];
   return true;
+}
+
+PlaybackChoices KODI::EMBY::GetPlaybackChoices(const std::string& path)
+{
+  PlaybackChoices choices;
+  const size_t start{path.find('?')};
+  if (start == std::string::npos)
+    return choices;
+
+  const CUrlOptions options{path.substr(start)};
+  const auto getIndex = [&options](const std::string& key) -> std::optional<int>
+  {
+    CVariant value;
+    if (!options.GetOption(key, value))
+      return std::nullopt;
+    const std::string text{value.asString()};
+    int index{0};
+    const auto [end, error]{std::from_chars(text.data(), text.data() + text.size(), index)};
+    if (error != std::errc{} || end != text.data() + text.size())
+      return std::nullopt;
+    return index;
+  };
+
+  if (CVariant source; options.GetOption("source", source))
+    choices.sourceId = source.asString();
+  choices.audioIndex = getIndex("audio");
+  choices.subtitleIndex = getIndex("subtitle");
+  return choices;
 }
 
 std::shared_ptr<CFileItem> KODI::EMBY::CreateFileItem(const CVariant& dto,
@@ -448,6 +491,19 @@ std::shared_ptr<CFileItem> KODI::EMBY::CreatePersonItem(const CVariant& person,
     item->SetArt("thumb", GetImageUrl(client, person["Id"].asString(), "Primary",
                                       person["PrimaryImageTag"].asString(), PERSON_WIDTH));
   return item;
+}
+
+const CVariant* KODI::EMBY::FindVersion(const CVariant& sources, const std::string& sourceId)
+{
+  if (sources.size() == 0)
+    return nullptr;
+
+  for (auto it = sources.begin_array(); it != sources.end_array(); ++it)
+  {
+    if ((*it)["Id"].asString() == sourceId)
+      return &*it;
+  }
+  return &sources[0];
 }
 
 bool KODI::EMBY::SetFavourite(const CEmbyClient& client, const std::string& itemId, bool favourite)

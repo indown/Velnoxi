@@ -16,11 +16,13 @@
 
 #include <deque>
 #include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
 
 class CBookmark;
 class CFileItem;
+class CVideoSettings;
 
 namespace KODI::EMBY
 {
@@ -42,18 +44,34 @@ bool LoadDetails(CFileItem& item);
 /*!
  * \brief Get an item ready to be played.
  *
- * Fills in where the player reads the video from, the external subtitles, and the playback
- * session that progress is reported under. An item that is only a path is described as well.
+ * Fills in where the player reads the video from, the external subtitles, the sound and the
+ * subtitles to start with, and the playback session that progress is reported under. The
+ * version, the sound and the subtitles are those its path asks for, else those the server
+ * prefers for the user. An item that is only a path is described as well.
  */
 bool PrepareForPlayback(const CEmbyClient& client, CFileItem& item);
+
+/*!
+ * \brief Have the player start an item that PrepareForPlayback() got ready with the sound and
+ * the subtitles chosen for it. Settings of other items are left as they are.
+ */
+void SelectStreams(const CFileItem& item, CVideoSettings& settings);
+
+//! \brief How far playback has got, and with which streams as the player numbers them.
+struct PlaybackState
+{
+  double seconds{0.0};
+  bool paused{false};
+  std::optional<int> audioStream{std::nullopt};
+  std::optional<int> subtitleStream{std::nullopt}; //!< -1 while no subtitles show
+};
 
 /*!
  * \brief What a server is told about an item that PrepareForPlayback() got ready.
  * \param event why it is told now, empty at the start and at the end of playback
  */
 CVariant MakePlaybackReport(const CFileItem& item,
-                            double seconds,
-                            bool paused,
+                            const PlaybackState& state,
                             std::string_view event);
 
 /*!
@@ -87,7 +105,7 @@ private:
 
   void Process() override;
   void Queue(const CFileItem& item, const std::string& path, CVariant body);
-  void QueueProgress(std::string_view event);
+  void QueueProgress(std::string_view event, std::optional<bool> subtitlesOn = std::nullopt);
   void SendQueued();
 
   CEmbyService& m_service;

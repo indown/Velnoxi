@@ -37,6 +37,10 @@ class CEmbyClient;
  *     emby://<server>/nextup/<series>/      the episode of a series to watch next, if any
  *     emby://<server>/item/<item>           something playable
  *
+ * The path of something playable may go on with ?source=<version>&audio=<n>&subtitle=<n> to
+ * say what to play it with. Without that it is the version listed first, with what the server
+ * prefers for the user.
+ *
  * movies, tvshows, folder and favourites can be tens of thousands of items long. Their items
  * carry no more than a wall of posters shows: a name, a poster and how far the user watched.
  * The rest of an item comes with details/<item>/.

@@ -17,6 +17,7 @@
 #include "application/Application.h"
 #include "application/ApplicationComponents.h"
 #include "application/ApplicationPlayer.h"
+#include "cores/VideoSettings.h"
 #include "interfaces/AnnouncementManager.h"
 #include "utils/StringUtils.h"
 #include "utils/log.h"
@@ -42,6 +43,35 @@ constexpr const char* STOPPED_PATH{"/Sessions/Playing/Stopped"};
 // Tie a playing item to its playback session on the server
 constexpr const char* PROPERTY_PLAY_SESSION{"emby.playsessionid"};
 constexpr const char* PROPERTY_MEDIA_SOURCE{"emby.mediasourceid"};
+
+// The indexes the server gives the streams of a kind, in the order the player numbers them
+constexpr const char* PROPERTY_AUDIO_STREAMS{"emby.audiostreams"};
+constexpr const char* PROPERTY_SUBTITLE_STREAMS{"emby.subtitlestreams"};
+
+// What to start with, as the player numbers it; no subtitles is -1
+constexpr const char* PROPERTY_FIRST_AUDIO{"emby.firstaudio"};
+constexpr const char* PROPERTY_FIRST_SUBTITLE{"emby.firstsubtitle"};
+
+// Where a stream the server knows by an index is in the order the player numbers them
+std::optional<int> FindStream(const CVariant& indexes, int64_t index)
+{
+  for (unsigned int i = 0; i < indexes.size(); ++i)
+  {
+    if (indexes[i].asInteger() == index)
+      return static_cast<int>(i);
+  }
+  return std::nullopt;
+}
+
+PlaybackState GetPlaybackState(std::optional<bool> subtitlesOn = std::nullopt)
+{
+  const auto appPlayer{CServiceBroker::GetAppComponents().GetComponent<CApplicationPlayer>()};
+  return {.seconds = g_application.GetTime(),
+          .paused = appPlayer->IsPausedPlayback(),
+          .audioStream = appPlayer->GetAudioStream(),
+          .subtitleStream =
+              subtitlesOn.value_or(appPlayer->GetSubtitleVisible()) ? appPlayer->GetSubtitle() : -1};
+}
 } // namespace
 
 bool KODI::EMBY::LoadDetails(const CEmbyClient& client, CFileItem& item)
@@ -89,12 +119,20 @@ bool KODI::EMBY::PrepareForPlayback(const CEmbyClient& client, CFileItem& item)
   if (client.Post("/Items/" + itemId + "/PlaybackInfo", {{"UserId", userId}}, CVariant{}, info) !=
       HTTP_OK)
     return false;
-  if (info["MediaSources"].size() == 0)
+
+  // An item the video library has seen before can come with the path that was asked for as the
+  // one to play from, and with its own cut down to what the library knows it by.
+  std::string askedFor{item.GetDynPath()};
+  if (std::string server, id; !ParseItemPath(askedFor, server, id))
+    askedFor = item.GetPath();
+  const PlaybackChoices choices{GetPlaybackChoices(askedFor)};
+  const CVariant* version{FindVersion(info["MediaSources"], choices.sourceId)};
+  if (!version)
   {
     CLog::Log(LOGERROR, "Emby: item {} has nothing to play", itemId);
     return false;
   }
-  const CVariant& source{info["MediaSources"][0]};
+  const CVariant& source{*version};
   const std::string sourceId{source["Id"].asString()};
 
   // The static stream is the file as the server has it: nothing is converted on the way
@@ -109,26 +147,69 @@ bool KODI::EMBY::PrepareForPlayback(const CEmbyClient& client, CFileItem& item)
 
   // The server knows the subtitle files next to the video; there is no folder to look in
   item.SetProperty("no-ext-subs-scan", true);
-  int subtitles{0};
+
+  // The player numbers the streams of a kind in the order it learns of them: the subtitle files
+  // it is handed come before what it then finds inside the video.
+  CVariant audio{CVariant::VariantTypeArray};
+  CVariant subtitles{CVariant::VariantTypeArray};
+  CVariant insideVideo{CVariant::VariantTypeArray};
   const CVariant& streams{source["MediaStreams"]};
   for (auto it = streams.begin_array(); it != streams.end_array(); ++it)
   {
     const CVariant& stream{*it};
-    if (stream["Type"].asString() != "Subtitle" || !stream["IsExternal"].asBoolean())
-      continue;
-    item.SetProperty(
-        StringUtils::Format("subtitle:{}", ++subtitles),
-        client.GetUrlWithToken(StringUtils::Format("/Videos/{}/{}/Subtitles/{}/Stream.{}", itemId,
-                                                   sourceId, stream["Index"].asInteger(),
-                                                   stream["Codec"].asString()),
-                               {}));
+    const std::string type{stream["Type"].asString()};
+    const bool external{stream["IsExternal"].asBoolean()};
+    const int64_t index{stream["Index"].asInteger()};
+    if (type == "Audio" && !external)
+      audio.push_back(index);
+    else if (type == "Subtitle" && !external)
+      insideVideo.push_back(index);
+    else if (type == "Subtitle")
+    {
+      subtitles.push_back(index);
+      item.SetProperty(StringUtils::Format("subtitle:{}", subtitles.size()),
+                       client.GetUrlWithToken(
+                           StringUtils::Format("/Videos/{}/{}/Subtitles/{}/Stream.{}", itemId,
+                                               sourceId, index, stream["Codec"].asString()),
+                           {}));
+    }
   }
+  for (auto it = insideVideo.begin_array(); it != insideVideo.end_array(); ++it)
+    subtitles.push_back(*it);
+
+  const int64_t firstAudio{choices.audioIndex ? *choices.audioIndex
+                                              : source["DefaultAudioStreamIndex"].asInteger(-1)};
+  if (const std::optional<int> stream{FindStream(audio, firstAudio)})
+    item.SetProperty(PROPERTY_FIRST_AUDIO, *stream);
+  const int64_t firstSubtitle{choices.subtitleIndex
+                                  ? *choices.subtitleIndex
+                                  : source["DefaultSubtitleStreamIndex"].asInteger(-1)};
+  item.SetProperty(PROPERTY_FIRST_SUBTITLE, FindStream(subtitles, firstSubtitle).value_or(-1));
+
+  item.SetProperty(PROPERTY_AUDIO_STREAMS, audio);
+  item.SetProperty(PROPERTY_SUBTITLE_STREAMS, subtitles);
   return true;
 }
 
+void KODI::EMBY::SelectStreams(const CFileItem& item, CVideoSettings& settings)
+{
+  if (!item.HasProperty(PROPERTY_FIRST_SUBTITLE))
+    return;
+
+  if (item.HasProperty(PROPERTY_FIRST_AUDIO))
+    settings.m_AudioStream = item.GetProperty(PROPERTY_FIRST_AUDIO).asInteger32();
+
+  const int subtitle{item.GetProperty(PROPERTY_FIRST_SUBTITLE).asInteger32()};
+  settings.m_SubtitleOn = subtitle >= 0;
+  if (subtitle >= 0)
+    settings.m_SubtitleStream = subtitle;
+
+  // this is what was chosen for this video, which the player then does not second-guess
+  settings.m_isDefaultVideoSettings = false;
+}
+
 CVariant KODI::EMBY::MakePlaybackReport(const CFileItem& item,
-                                        double seconds,
-                                        bool paused,
+                                        const PlaybackState& state,
                                         std::string_view event)
 {
   std::string serverId;
@@ -139,12 +220,34 @@ CVariant KODI::EMBY::MakePlaybackReport(const CFileItem& item,
   report["ItemId"] = itemId;
   report["MediaSourceId"] = item.GetProperty(PROPERTY_MEDIA_SOURCE).asString();
   report["PlaySessionId"] = item.GetProperty(PROPERTY_PLAY_SESSION).asString();
-  report["PositionTicks"] = static_cast<int64_t>(seconds * TICKS_PER_SECOND);
-  report["IsPaused"] = paused;
+  report["PositionTicks"] = static_cast<int64_t>(state.seconds * TICKS_PER_SECOND);
+  report["IsPaused"] = state.paused;
   report["CanSeek"] = true;
   report["PlayMethod"] = "DirectStream";
   if (!event.empty())
     report["EventName"] = std::string{event};
+
+  // The server keeps these for the next time the item is played, on any device
+  const auto getIndex = [&item](const char* property, int stream) -> CVariant
+  {
+    const CVariant& indexes{item.GetProperty(property)};
+    return stream >= 0 && static_cast<unsigned int>(stream) < indexes.size() ? indexes[stream]
+                                                                              : CVariant{};
+  };
+  if (state.audioStream)
+  {
+    if (const CVariant index{getIndex(PROPERTY_AUDIO_STREAMS, *state.audioStream)};
+        !index.isNull())
+      report["AudioStreamIndex"] = index;
+  }
+  if (state.subtitleStream == -1)
+    report["SubtitleStreamIndex"] = -1;
+  else if (state.subtitleStream)
+  {
+    if (const CVariant index{getIndex(PROPERTY_SUBTITLE_STREAMS, *state.subtitleStream)};
+        !index.isNull())
+      report["SubtitleStreamIndex"] = index;
+  }
   return report;
 }
 
@@ -188,8 +291,7 @@ void CEmbyPlaybackReporter::Announce(ANNOUNCEMENT::AnnouncementFlag flag,
       std::unique_lock lock(m_lock);
       m_playing = item;
     }
-    Queue(*item, "/Sessions/Playing",
-          MakePlaybackReport(*item, g_application.GetTime(), false, ""));
+    Queue(*item, "/Sessions/Playing", MakePlaybackReport(*item, GetPlaybackState(), ""));
   }
   else if (message == "OnPause")
     QueueProgress("Pause");
@@ -197,6 +299,17 @@ void CEmbyPlaybackReporter::Announce(ANNOUNCEMENT::AnnouncementFlag flag,
     QueueProgress("Unpause");
   else if (message == "OnSeek")
     QueueProgress("TimeUpdate");
+  else if (message == "OnPropertyChanged")
+  {
+    // The player says so the moment it is asked to, before it has done it
+    const CVariant& property{data["property"]};
+    if (property.isMember("subtitleenabled"))
+      QueueProgress("SubtitleTrackChange", property["subtitleenabled"].asBoolean());
+    else if (property.isMember("currentsubtitle"))
+      QueueProgress("SubtitleTrackChange");
+    else if (property.isMember("currentaudiostream"))
+      QueueProgress("AudioTrackChange");
+  }
 }
 
 void CEmbyPlaybackReporter::OnPlaybackEnded(const CFileItem& file, double seconds)
@@ -211,7 +324,7 @@ void CEmbyPlaybackReporter::OnPlaybackEnded(const CFileItem& file, double second
       m_playing.reset();
   }
   if (started)
-    Queue(file, STOPPED_PATH, MakePlaybackReport(file, seconds, false, ""));
+    Queue(file, STOPPED_PATH, MakePlaybackReport(file, {.seconds = seconds}, ""));
 }
 
 void CEmbyPlaybackReporter::Process()
@@ -245,7 +358,8 @@ void CEmbyPlaybackReporter::Queue(const CFileItem& item, const std::string& path
   m_wake.Set();
 }
 
-void CEmbyPlaybackReporter::QueueProgress(std::string_view event)
+void CEmbyPlaybackReporter::QueueProgress(std::string_view event,
+                                          std::optional<bool> subtitlesOn /* = std::nullopt */)
 {
   std::shared_ptr<const CFileItem> playing;
   {
@@ -255,10 +369,8 @@ void CEmbyPlaybackReporter::QueueProgress(std::string_view event)
   if (!playing)
     return;
 
-  const auto appPlayer{CServiceBroker::GetAppComponents().GetComponent<CApplicationPlayer>()};
-  Queue(
-      *playing, "/Sessions/Playing/Progress",
-      MakePlaybackReport(*playing, g_application.GetTime(), appPlayer->IsPausedPlayback(), event));
+  Queue(*playing, "/Sessions/Playing/Progress",
+        MakePlaybackReport(*playing, GetPlaybackState(subtitlesOn), event));
 }
 
 void CEmbyPlaybackReporter::SendQueued()

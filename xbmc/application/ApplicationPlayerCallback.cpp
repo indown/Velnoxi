@@ -521,6 +521,7 @@ void CApplicationPlayerCallback::RequestVideoSettings(const CFileItem& fileItem)
     CVideoSettings vs;
     if (!dbs.GetVideoSettings(fileItem, vs))
       vs = CMediaSettings::GetInstance().GetDefaultVideoSettings();
+    EMBY::SelectStreams(fileItem, vs);
 
     auto& components = CServiceBroker::GetAppComponents();
     const auto appPlayer = components.GetComponent<CApplicationPlayer>();

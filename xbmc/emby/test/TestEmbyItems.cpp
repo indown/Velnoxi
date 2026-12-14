@@ -370,6 +370,34 @@ TEST_F(TestEmbyItems, ItemPaths)
   EXPECT_FALSE(ParseItemPath("http://abc/item/142", serverId, itemId));
 }
 
+TEST_F(TestEmbyItems, ItemPathsSayWhatToPlayWith)
+{
+  const std::string path{
+      GetItemPath("abc", "142", {.sourceId = "mediasource_7", .audioIndex = 2, .subtitleIndex = -1})};
+  EXPECT_EQ(path, "emby://abc/item/142?audio=2&source=mediasource_7&subtitle=-1");
+
+  std::string serverId;
+  std::string itemId;
+  EXPECT_TRUE(ParseItemPath(path, serverId, itemId));
+  EXPECT_EQ(serverId, "abc");
+  EXPECT_EQ(itemId, "142");
+
+  const PlaybackChoices choices{GetPlaybackChoices(path)};
+  EXPECT_EQ(choices.sourceId, "mediasource_7");
+  EXPECT_EQ(choices.audioIndex, 2);
+  EXPECT_EQ(choices.subtitleIndex, -1);
+
+  const PlaybackChoices none{GetPlaybackChoices("emby://abc/item/142")};
+  EXPECT_TRUE(none.sourceId.empty());
+  EXPECT_FALSE(none.audioIndex.has_value());
+  EXPECT_FALSE(none.subtitleIndex.has_value());
+
+  // what is no number asks for nothing
+  EXPECT_FALSE(GetPlaybackChoices("emby://abc/item/142?audio=&subtitle=x1").audioIndex.has_value());
+  EXPECT_FALSE(
+      GetPlaybackChoices("emby://abc/item/142?audio=&subtitle=x1").subtitleIndex.has_value());
+}
+
 TEST_F(TestEmbyItems, TellsTheServerWhatIsFavouriteAndWhatIsWatched)
 {
   const std::string user{"/Users/" + SERVER.userId};
