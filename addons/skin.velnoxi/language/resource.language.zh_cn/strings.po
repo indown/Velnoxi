@@ -971,3 +971,11 @@ msgstr "登录已过期，请重新登录"
 msgctxt "#31929"
 msgid "Try again"
 msgstr "重试"
+
+msgctxt "#31930"
+msgid "Add to favourites"
+msgstr "加入收藏"
+
+msgctxt "#31931"
+msgid "Remove from favourites"
+msgstr "取消收藏"

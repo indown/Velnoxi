@@ -171,7 +171,7 @@
 					<textwidth>150</textwidth>
 					<include>VxPillButton</include>
 					<label>$VAR[VxDPlay]</label>
-					<onright>8202</onright>
+					<onright>8210</onright>
 					<ondown>8300</ondown>
 					<onclick>PlayMedia($INFO[Container(61).ListItem.FileNameAndPath],resume)</onclick>
 				</control>
@@ -191,16 +191,33 @@
 					<texture colordiffuse="vx_hi">velnoxi/icon-play.png</texture>
 					<visible>!Control.HasFocus(8201)</visible>
 				</control>
-				<control type="button" id="8202">
+				<control type="grouplist" id="8210">
 					<left>270</left>
 					<top>618</top>
-					<width>220</width>
-					<include>VxPillButton</include>
-					<label>$LOCALIZE[31907]</label>
+					<width>830</width>
+					<height>84</height>
+					<orientation>horizontal</orientation>
+					<itemgap>20</itemgap>
 					<onleft>8201</onleft>
 					<ondown>8300</ondown>
-					<onclick>PlayMedia($INFO[Container(61).ListItem.FileNameAndPath],noresume)</onclick>
-					<visible>Container(61).ListItem.IsResumable</visible>
+					<control type="button" id="8202">
+						<width>220</width>
+						<include>VxPillButton</include>
+						<label>$LOCALIZE[31907]</label>
+						<onclick>PlayMedia($INFO[Container(61).ListItem.FileNameAndPath],noresume)</onclick>
+						<visible>Container(61).ListItem.IsResumable</visible>
+					</control>
+					<include content="VxStateKeys">
+						<param name="watched">8203</param>
+						<param name="favourite">8204</param>
+					</include>
+				</control>
+				<control type="label">
+					<left>478</left>
+					<top>618</top>
+					<include>VxStateKeyHint</include>
+					<visible>Control.HasFocus(8203) | Control.HasFocus(8204)</visible>
+					<animation effect="slide" start="0,0" end="240,0" time="0" condition="Container(61).ListItem.IsResumable">Conditional</animation>
 				</control>
 			</control>
 
@@ -455,6 +472,7 @@
 					<animation effect="zoom" start="103" end="100" center="auto" time="120" tween="cubic" easing="out">UnFocus</animation>
 					<include>VxPillButton</include>
 					<label>$VAR[VxDSeriesPlay]</label>
+					<onright>8222</onright>
 					<ondown>8230</ondown>
 					<onclick condition="Integer.IsGreater(Container(63).NumItems,0)">PlayMedia($INFO[Container(63).ListItem.FileNameAndPath],resume)</onclick>
 					<onclick condition="!Integer.IsGreater(Container(63).NumItems,0)">PlayMedia($INFO[Container(8500).ListItemAbsolute(0).FileNameAndPath],resume)</onclick>
@@ -474,6 +492,27 @@
 					<height>30</height>
 					<texture colordiffuse="vx_hi">velnoxi/icon-play.png</texture>
 					<visible>!Control.HasFocus(8221)</visible>
+				</control>
+
+				<control type="grouplist" id="8222">
+					<left>480</left>
+					<top>404</top>
+					<width>620</width>
+					<height>84</height>
+					<orientation>horizontal</orientation>
+					<itemgap>20</itemgap>
+					<onleft>8221</onleft>
+					<ondown>8230</ondown>
+					<include content="VxStateKeys">
+						<param name="watched">8223</param>
+						<param name="favourite">8224</param>
+					</include>
+				</control>
+				<control type="label">
+					<left>688</left>
+					<top>404</top>
+					<include>VxStateKeyHint</include>
+					<visible>Control.HasFocus(8223) | Control.HasFocus(8224)</visible>
 				</control>
 
 				<!-- Seasons: the one the list rests on is the one whose episodes show below -->

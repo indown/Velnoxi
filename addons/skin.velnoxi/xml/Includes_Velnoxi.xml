@@ -340,10 +340,49 @@
 		<value>$INFO[ListItem.Duration(mins),, $LOCALIZE[31920]]</value>
 	</variable>
 
-	<include name="VxRoundButton">
-		<width>84</width>
-		<include>VxPillButton</include>
+	<!-- Watched and favourite, of the item the page is about: each key shows how things are and
+	     changes it, and while it has the focus the text beside the keys says what it will do.
+	     They end a row of keys: what ends a group list is what its way out to the right goes to. -->
+	<include name="VxStateKeys">
+		<control type="togglebutton" id="$PARAM[watched]">
+			<width>84</width>
+			<height>84</height>
+			<texturefocus>velnoxi/key-84-check-focus.png</texturefocus>
+			<texturenofocus>velnoxi/key-84-check.png</texturenofocus>
+			<alttexturefocus>velnoxi/key-84-check-on-focus.png</alttexturefocus>
+			<alttexturenofocus>velnoxi/key-84-check-on.png</alttexturenofocus>
+			<usealttexture>Integer.IsGreater(Container(61).ListItem.PlayCount,0)</usealttexture>
+			<include>VxFocusZoom</include>
+			<onclick>Emby.SetPlayed($INFO[Window(home).Property(vx.id)],true)</onclick>
+			<altclick>Emby.SetPlayed($INFO[Window(home).Property(vx.id)],false)</altclick>
+		</control>
+		<control type="togglebutton" id="$PARAM[favourite]">
+			<width>84</width>
+			<height>84</height>
+			<texturefocus>velnoxi/key-84-heart-focus.png</texturefocus>
+			<texturenofocus>velnoxi/key-84-heart.png</texturenofocus>
+			<alttexturefocus>velnoxi/key-84-heart-on-focus.png</alttexturefocus>
+			<alttexturenofocus>velnoxi/key-84-heart-on.png</alttexturenofocus>
+			<usealttexture>!String.IsEmpty(Container(61).ListItem.Property(emby.favourite))</usealttexture>
+			<include>VxFocusZoom</include>
+			<onclick>Emby.SetFavourite($INFO[Window(home).Property(vx.id)],true)</onclick>
+			<altclick>Emby.SetFavourite($INFO[Window(home).Property(vx.id)],false)</altclick>
+		</control>
 	</include>
+	<include name="VxStateKeyHint">
+		<width>400</width>
+		<height>84</height>
+		<aligny>center</aligny>
+		<font>vx_24</font>
+		<textcolor>vx_mid</textcolor>
+		<label>$VAR[VxDStateKeyHint]</label>
+	</include>
+	<variable name="VxDStateKeyHint">
+		<value condition="[Control.HasFocus(8203) | Control.HasFocus(8223)] + Integer.IsGreater(Container(61).ListItem.PlayCount,0)">$LOCALIZE[16104]</value>
+		<value condition="Control.HasFocus(8203) | Control.HasFocus(8223)">$LOCALIZE[16103]</value>
+		<value condition="!String.IsEmpty(Container(61).ListItem.Property(emby.favourite))">$LOCALIZE[31931]</value>
+		<value>$LOCALIZE[31930]</value>
+	</variable>
 
 	<include name="VxPortrait">
 		<!-- The photo starts 22 above its circle and the mask hides that part: of a portrait the

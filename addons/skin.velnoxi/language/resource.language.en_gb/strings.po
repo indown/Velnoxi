@@ -1129,3 +1129,11 @@ msgstr ""
 msgctxt "#31929"
 msgid "Try again"
 msgstr ""
+
+msgctxt "#31930"
+msgid "Add to favourites"
+msgstr ""
+
+msgctxt "#31931"
+msgid "Remove from favourites"
+msgstr ""
