@@ -961,6 +961,8 @@ void CCurlFile::ParseAndCorrectUrl(CURL &url2)
           m_failOnError = value == "true";
         else if (name == "redirect-limit")
           m_redirectlimit = strtol(value.c_str(), NULL, 10);
+        else if (name == "reuse-redirect")
+          m_reuseRedirect = value != "false";
         else if (name == "postdata")
         {
           m_postdata = Base64::Decode(value);
@@ -1242,7 +1244,10 @@ bool CCurlFile::Open(const CURL& url)
       CLog::Log(LOGDEBUG, "CCurlFile::{} - <{}> Effective URL is {}", __FUNCTION__, redactPath,
                 redactEfpath);
     }
-    m_url = efurl;
+    // Where a redirect led may only be good for a while. Asked not to reuse it, a later request
+    // after a seek starts from the given URL again.
+    if (m_reuseRedirect)
+      m_url = efurl;
   }
 
   return true;
