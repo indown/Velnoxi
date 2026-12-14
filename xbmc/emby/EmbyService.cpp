@@ -119,6 +119,12 @@ void CEmbyService::NotifyChanged()
     home->SetProperty("emby.revision", ++m_revision);
 }
 
+void CEmbyService::Publish(const std::string& property, const std::string& value)
+{
+  if (CGUIWindow * home{GetHomeWindow()})
+    home->SetProperty(property, value);
+}
+
 void CEmbyService::Refresh()
 {
   // any answer will do: it is the observer of the transport that draws the conclusion

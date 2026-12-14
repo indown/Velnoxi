@@ -149,6 +149,16 @@ int SetServer(const std::vector<std::string>& params)
   return 0;
 }
 
+/*! \brief Leave the marked part of what is being played: an intro for where it ends, the
+ *         credits of an episode for the next episode.
+ *  \param params (ignored)
+ */
+int SkipSegment(const std::vector<std::string>& params)
+{
+  CServiceBroker::GetEmbyService().GetPlaybackReporter().SkipSegment();
+  return 0;
+}
+
 using SetFlag = bool (CEmbyService::*)(const std::string&, const std::string&, bool);
 
 // The screen goes on while the server is told; its lists read the outcome once it has answered
@@ -232,6 +242,13 @@ int SetPlayed(const std::vector<std::string>& params)
 ///     @param[in] played                "true" or "false".
 ///   }
 ///   \table_row2_l{
+///     <b>`Emby.SkipSegment`</b>
+///     ,
+///     Leave the part of what is being played that the Emby server has marked:
+///     an intro for where it ends\, the credits of an episode for the next
+///     episode. Does nothing outside of such a part.
+///   }
+///   \table_row2_l{
 ///     <b>`Emby.SetServer(server)`</b>
 ///     ,
 ///     Make one of the servers the user is signed in on the one in use.
@@ -247,5 +264,6 @@ CBuiltins::CommandMap CEmbyBuiltins::GetOperations() const
           {"emby.refresh", {"Read the lists of the Emby server in use again", 0, Refresh}},
           {"emby.setfavourite", {"Mark an item as a favourite or no longer", 2, SetFavourite}},
           {"emby.setplayed", {"Mark an item as watched or not watched", 2, SetPlayed}},
-          {"emby.setserver", {"Make an Emby server the one in use", 1, SetServer}}};
+          {"emby.setserver", {"Make an Emby server the one in use", 1, SetServer}},
+          {"emby.skipsegment", {"Leave the marked part of what is being played", 0, SkipSegment}}};
 }

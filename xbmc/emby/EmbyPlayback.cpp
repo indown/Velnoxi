@@ -12,13 +12,19 @@
 #include "EmbyItems.h"
 #include "EmbyService.h"
 #include "FileItem.h"
+#include "FileItemList.h"
+#include "PlayListPlayer.h"
 #include "ServiceBroker.h"
 #include "URL.h"
 #include "application/Application.h"
 #include "application/ApplicationComponents.h"
 #include "application/ApplicationPlayer.h"
 #include "cores/VideoSettings.h"
+#include "input/actions/ActionIDs.h"
 #include "interfaces/AnnouncementManager.h"
+#include "media/MediaType.h"
+#include "messaging/ApplicationMessenger.h"
+#include "playlists/PlayList.h"
 #include "utils/StringUtils.h"
 #include "utils/URIUtils.h"
 #include "utils/log.h"
@@ -39,6 +45,12 @@ namespace
 constexpr std::chrono::milliseconds PROGRESS_INTERVAL{10s};
 constexpr std::chrono::milliseconds FOREVER{-1};
 
+// How often the position is compared with the marked parts of what plays
+constexpr std::chrono::milliseconds WATCH_INTERVAL{500ms};
+
+// How long skipping an intro is on offer: after that the key it takes is free again
+constexpr std::chrono::seconds INTRO_OFFER{10};
+
 constexpr const char* STOPPED_PATH{"/Sessions/Playing/Stopped"};
 
 // Tie a playing item to its playback session on the server
@@ -52,6 +64,11 @@ constexpr const char* PROPERTY_SUBTITLE_STREAMS{"emby.subtitlestreams"};
 // What to start with, as the player numbers it; no subtitles is -1
 constexpr const char* PROPERTY_FIRST_AUDIO{"emby.firstaudio"};
 constexpr const char* PROPERTY_FIRST_SUBTITLE{"emby.firstsubtitle"};
+
+// The marked parts, in seconds
+constexpr const char* PROPERTY_INTRO_START{"emby.introstart"};
+constexpr const char* PROPERTY_INTRO_END{"emby.introend"};
+constexpr const char* PROPERTY_CREDITS_START{"emby.creditsstart"};
 
 // Where a stream the server knows by an index is in the order the player numbers them
 std::optional<int> FindStream(const CVariant& indexes, int64_t index)
@@ -188,7 +205,80 @@ bool KODI::EMBY::PrepareForPlayback(const CEmbyClient& client, CFileItem& item)
 
   item.SetProperty(PROPERTY_AUDIO_STREAMS, audio);
   item.SetProperty(PROPERTY_SUBTITLE_STREAMS, subtitles);
+
+  const Segments segments{GetSegments(source["Chapters"])};
+  item.SetProperty(PROPERTY_INTRO_START, segments.introStart);
+  item.SetProperty(PROPERTY_INTRO_END, segments.introEnd);
+  item.SetProperty(PROPERTY_CREDITS_START, segments.creditsStart);
   return true;
+}
+
+Segments KODI::EMBY::GetPlaybackSegments(const CFileItem& item)
+{
+  return {.introStart = item.GetProperty(PROPERTY_INTRO_START).asDouble(-1.0),
+          .introEnd = item.GetProperty(PROPERTY_INTRO_END).asDouble(-1.0),
+          .creditsStart = item.GetProperty(PROPERTY_CREDITS_START).asDouble(-1.0)};
+}
+
+PlaybackPreferences KODI::EMBY::GetPlaybackPreferences(const CEmbyClient& client)
+{
+  PlaybackPreferences preferences;
+  CVariant user;
+  if (client.Get("/Users/" + client.GetServer().userId, {}, user) != HTTP_OK)
+    return preferences;
+
+  const CVariant& configuration{user["Configuration"]};
+  const std::string introSkip{configuration["IntroSkipMode"].asString()};
+  if (introSkip == "AutoSkip")
+    preferences.introSkip = PlaybackPreferences::IntroSkip::AUTOMATIC;
+  else if (introSkip == "None")
+    preferences.introSkip = PlaybackPreferences::IntroSkip::NEVER;
+  preferences.playNextEpisode = configuration["EnableNextEpisodeAutoPlay"].asBoolean(true);
+  return preferences;
+}
+
+std::shared_ptr<CFileItem> KODI::EMBY::GetNextEpisode(const CEmbyClient& client,
+                                                      const CFileItem& episode)
+{
+  std::string serverId;
+  std::string itemId;
+  const std::string seriesId{episode.GetProperty("emby.seriesid").asString()};
+  if (seriesId.empty() || !ParseItemPath(episode.GetPath(), serverId, itemId))
+    return nullptr;
+
+  CVariant result;
+  if (client.Get("/Shows/" + seriesId + "/Episodes",
+                 {{"UserId", client.GetServer().userId},
+                  {"StartItemId", itemId},
+                  {"Limit", "2"},
+                  {"Fields", ITEM_FIELDS},
+                  {"EnableImageTypes", "Primary,Backdrop,Thumb,Logo,Banner"},
+                  {"ImageTypeLimit", "1"}},
+                 result) != HTTP_OK)
+    return nullptr;
+
+  // the episodes of the series from this one on
+  const CVariant& episodes{result["Items"]};
+  if (episodes.size() < 2 || episodes[0]["Id"].asString() != itemId)
+    return nullptr;
+  return CreateFileItem(episodes[1], client);
+}
+
+bool KODI::EMBY::OnFullScreenVideoAction(int actionId)
+{
+  CEmbyPlaybackReporter& reporter{CServiceBroker::GetEmbyService().GetPlaybackReporter()};
+  switch (actionId)
+  {
+    case ACTION_SHOW_OSD:
+    case ACTION_SELECT_ITEM:
+      return reporter.TakeOffer();
+    case ACTION_SHOW_GUI:
+    case ACTION_NAV_BACK:
+    case ACTION_PREVIOUS_MENU:
+      return reporter.DismissOffer();
+    default:
+      return false;
+  }
 }
 
 void KODI::EMBY::SelectStreams(const CFileItem& item, CVideoSettings& settings)
@@ -290,6 +380,12 @@ void CEmbyPlaybackReporter::Announce(ANNOUNCEMENT::AnnouncementFlag flag,
     {
       std::unique_lock lock(m_lock);
       m_playing = item;
+      m_lookAhead = true;
+      m_segments = GetPlaybackSegments(*item);
+      m_preferences = {};
+      m_introSkipped = false;
+      m_segment = Segment::NONE;
+      m_offer = Offer::NONE;
     }
     Queue(*item, "/Sessions/Playing", MakePlaybackReport(*item, GetPlaybackState(), ""));
   }
@@ -321,28 +417,222 @@ void CEmbyPlaybackReporter::OnPlaybackEnded(const CFileItem& file, double second
     started = m_playing && m_playing->GetProperty(PROPERTY_PLAY_SESSION).asString() ==
                                file.GetProperty(PROPERTY_PLAY_SESSION).asString();
     if (started)
+    {
       m_playing.reset();
+      m_segment = Segment::NONE;
+      m_offer = Offer::NONE;
+    }
   }
   if (started)
+  {
+    PublishOffer();
     Queue(file, STOPPED_PATH, MakePlaybackReport(file, {.seconds = seconds}, ""));
+  }
+}
+
+bool CEmbyPlaybackReporter::TakeOffer()
+{
+  Segment segment;
+  {
+    std::unique_lock lock(m_lock);
+    if (m_offer == Offer::NONE)
+      return false;
+    segment = m_segment;
+  }
+  return Leave(segment);
+}
+
+bool CEmbyPlaybackReporter::DismissOffer()
+{
+  {
+    std::unique_lock lock(m_lock);
+    if (m_offer == Offer::NONE)
+      return false;
+    m_offer = Offer::NONE;
+  }
+  PublishOffer();
+  return true;
+}
+
+bool CEmbyPlaybackReporter::SkipSegment()
+{
+  Segment segment;
+  {
+    std::unique_lock lock(m_lock);
+    segment = m_segment;
+  }
+  return Leave(segment);
+}
+
+bool CEmbyPlaybackReporter::Leave(Segment segment)
+{
+  double introEnd;
+  {
+    std::unique_lock lock(m_lock);
+    m_offer = Offer::NONE;
+    introEnd = m_segments.introEnd;
+  }
+  PublishOffer();
+
+  if (segment == Segment::INTRO)
+    CServiceBroker::GetAppMessenger()->PostMsg(TMSG_MEDIA_SEEK_TIME,
+                                               static_cast<int64_t>(introEnd * 1000.0));
+  else if (segment == Segment::CREDITS)
+    CServiceBroker::GetAppMessenger()->PostMsg(TMSG_PLAYLISTPLAYER_NEXT);
+  return segment != Segment::NONE;
 }
 
 void CEmbyPlaybackReporter::Process()
 {
+  auto lastProgress{std::chrono::steady_clock::now()};
   while (!m_bStop)
   {
-    bool playing;
+    std::shared_ptr<const CFileItem> playing;
     {
       std::unique_lock lock(m_lock);
-      playing = m_playing != nullptr;
+      playing = m_playing;
     }
-    if (AbortableWait(m_wake, playing ? PROGRESS_INTERVAL : FOREVER) == WAIT_TIMEDOUT)
-      QueueProgress("TimeUpdate");
+    AbortableWait(m_wake, playing ? WATCH_INTERVAL : FOREVER);
     SendQueued();
+
+    bool lookAhead;
+    {
+      std::unique_lock lock(m_lock);
+      playing = m_playing;
+      lookAhead = std::exchange(m_lookAhead, false);
+    }
+    if (!playing)
+      continue;
+
+    const auto now{std::chrono::steady_clock::now()};
+    if (lookAhead)
+    {
+      LookAhead(playing);
+      lastProgress = now;
+    }
+    UpdateOffer();
+    if (now - lastProgress >= PROGRESS_INTERVAL)
+    {
+      lastProgress = now;
+      QueueProgress("TimeUpdate");
+      SendQueued();
+    }
   }
 
   // where playback ended must reach the server even when the application is closing
   SendQueued();
+}
+
+void CEmbyPlaybackReporter::LookAhead(const std::shared_ptr<const CFileItem>& playing)
+{
+  const std::string serverId{CURL{playing->GetPath()}.GetHostName()};
+  const std::optional<CEmbyClient> client{m_service.GetClient(serverId)};
+  if (!client)
+    return;
+
+  const PlaybackPreferences preferences{GetPlaybackPreferences(*client)};
+  {
+    std::unique_lock lock(m_lock);
+    if (m_playing != playing)
+      return;
+    m_preferences = preferences;
+  }
+
+  // Only what plays as the last of the queue is followed by something that was not asked for
+  const PLAYLIST::CPlayListPlayer& queue{CServiceBroker::GetPlaylistPlayer()};
+  if (!preferences.playNextEpisode || queue.GetCurrentPlaylist() != PLAYLIST::Id::TYPE_VIDEO ||
+      queue.GetCurrentItemIdx() + 1 != queue.GetPlaylist(PLAYLIST::Id::TYPE_VIDEO).size())
+    return;
+
+  const std::shared_ptr<CFileItem> next{GetNextEpisode(*client, *playing)};
+  {
+    std::unique_lock lock(m_lock);
+    if (!next || m_playing != playing)
+      return;
+  }
+  auto* items{new CFileItemList};
+  items->Add(next);
+  CServiceBroker::GetAppMessenger()->PostMsg(TMSG_PLAYLISTPLAYER_ADD,
+                                             static_cast<int>(PLAYLIST::Id::TYPE_VIDEO), -1, items);
+}
+
+void CEmbyPlaybackReporter::UpdateOffer()
+{
+  const double position{g_application.GetTime()};
+  const double duration{g_application.GetTotalTime()};
+
+  // Credits are of interest for what comes after them: the next episode, once it is queued
+  const PLAYLIST::CPlayListPlayer& queue{CServiceBroker::GetPlaylistPlayer()};
+  const bool hasNext{queue.GetCurrentPlaylist() == PLAYLIST::Id::TYPE_VIDEO &&
+                     queue.GetCurrentItemIdx() + 1 <
+                         queue.GetPlaylist(PLAYLIST::Id::TYPE_VIDEO).size()};
+
+  std::optional<double> skipTo;
+  bool changed;
+  {
+    std::unique_lock lock(m_lock);
+    if (!m_playing)
+      return;
+    const Segment segmentBefore{m_segment};
+    const Offer offerBefore{m_offer};
+
+    Segment segment{FindSegment(m_segments, position, duration)};
+    if (segment == Segment::INTRO &&
+        m_preferences.introSkip == PlaybackPreferences::IntroSkip::NEVER)
+      segment = Segment::NONE;
+    if (segment == Segment::CREDITS &&
+        (!hasNext || !m_playing->HasVideoInfoTag() ||
+         m_playing->GetVideoInfoTag()->m_type != MediaTypeEpisode))
+      segment = Segment::NONE;
+
+    const auto now{std::chrono::steady_clock::now()};
+    if (segment != m_segment)
+    {
+      m_segment = segment;
+      m_offer = Offer::NONE;
+      if (segment == Segment::CREDITS)
+        m_offer = Offer::NEXT;
+      else if (segment == Segment::INTRO)
+      {
+        // an intro is skipped unasked once; who then goes back into it wants to see it
+        if (m_preferences.introSkip == PlaybackPreferences::IntroSkip::AUTOMATIC &&
+            !m_introSkipped)
+          skipTo = m_segments.introEnd;
+        else
+        {
+          m_offer = Offer::INTRO;
+          m_offerEnd = now + INTRO_OFFER;
+        }
+        m_introSkipped = true;
+      }
+    }
+    else if (m_offer == Offer::INTRO && now >= m_offerEnd)
+      m_offer = Offer::NONE;
+    changed = m_segment != segmentBefore || m_offer != offerBefore;
+  }
+
+  if (changed)
+    PublishOffer();
+  if (skipTo)
+    CServiceBroker::GetAppMessenger()->PostMsg(TMSG_MEDIA_SEEK_TIME,
+                                               static_cast<int64_t>(*skipTo * 1000.0));
+}
+
+void CEmbyPlaybackReporter::PublishOffer()
+{
+  Segment segment;
+  Offer offer;
+  {
+    std::unique_lock lock(m_lock);
+    segment = m_segment;
+    offer = m_offer;
+  }
+  m_service.Publish("emby.segment", segment == Segment::INTRO     ? "intro"
+                                    : segment == Segment::CREDITS ? "credits"
+                                                                  : "");
+  m_service.Publish("emby.offer", offer == Offer::INTRO  ? "intro"
+                                  : offer == Offer::NEXT ? "next"
+                                                         : "");
 }
 
 void CEmbyPlaybackReporter::Queue(const CFileItem& item, const std::string& path, CVariant body)

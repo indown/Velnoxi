@@ -46,6 +46,9 @@ public:
   //! \brief Let lists that show what is on the server read it again.
   void NotifyChanged();
 
+  //! \brief Tell skins something through a property of the home window.
+  void Publish(const std::string& property, const std::string& value);
+
   //! \brief Find out whether the server in use answers, then have the lists read again.
   void Refresh();
 

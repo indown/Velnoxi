@@ -16,6 +16,7 @@ xbmc/emby/test/data/movies.json
 xbmc/emby/test/data/nextup-series.json
 xbmc/emby/test/data/nextup.json
 xbmc/emby/test/data/people.json
+xbmc/emby/test/data/playbackinfo-segments.json
 xbmc/emby/test/data/playbackinfo-streams.json
 xbmc/emby/test/data/playbackinfo-subtitles.json
 xbmc/emby/test/data/playbackinfo-versions.json

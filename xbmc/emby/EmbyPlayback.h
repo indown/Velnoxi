@@ -8,12 +8,14 @@
 
 #pragma once
 
+#include "EmbySegments.h"
 #include "interfaces/IAnnouncer.h"
 #include "threads/CriticalSection.h"
 #include "threads/Event.h"
 #include "threads/Thread.h"
 #include "utils/Variant.h"
 
+#include <chrono>
 #include <deque>
 #include <memory>
 #include <optional>
@@ -74,6 +76,38 @@ CVariant MakePlaybackReport(const CFileItem& item,
                             const PlaybackState& state,
                             std::string_view event);
 
+//! \brief The marked parts of an item that PrepareForPlayback() got ready.
+Segments GetPlaybackSegments(const CFileItem& item);
+
+//! \brief How the user has the server remember that playback should go on by itself.
+struct PlaybackPreferences
+{
+  enum class IntroSkip
+  {
+    BUTTON, //!< offer to skip an intro
+    AUTOMATIC, //!< skip it without asking
+    NEVER,
+  };
+
+  IntroSkip introSkip{IntroSkip::BUTTON};
+  bool playNextEpisode{true};
+};
+
+//! \brief Ask the server for them; what it does not say is as it has it for a new user.
+PlaybackPreferences GetPlaybackPreferences(const CEmbyClient& client);
+
+/*!
+ * \brief The episode that follows an episode in its series.
+ * \return null after the last one, and for what is no episode of a series
+ */
+std::shared_ptr<CFileItem> GetNextEpisode(const CEmbyClient& client, const CFileItem& episode);
+
+/*!
+ * \brief Let what is on offer while an item plays have a key pressed in the full-screen video.
+ * \return true if that used the key up: it took the offer or put it away
+ */
+bool OnFullScreenVideoAction(int actionId);
+
 /*!
  * \brief Tell the server where playback of one of its items ended.
  * \return true if the item is a server's: where it stopped is kept there and nowhere else, so
@@ -81,7 +115,17 @@ CVariant MakePlaybackReport(const CFileItem& item,
  */
 bool OnPlayerCloseFile(const CFileItem& file, const CBookmark& bookmark);
 
-//! \brief Keeps servers up to date on what is played and how far it got.
+/*!
+ * \brief Keeps servers up to date on what is played and how far it got, and watches for what
+ * the server knows about the item being played.
+ *
+ * An episode that plays last in the queue is followed by the next one of its series, if the
+ * user has the server play on. When playback gets into a marked intro, skipping it is on offer
+ * for a while, and during the credits of an episode going on to the next one is. Skins learn
+ * of this from two properties of the home window: emby.segment is "intro" or "credits" while
+ * playback is in such a part and else empty, emby.offer is "intro" or "next" while something is
+ * on offer.
+ */
 class CEmbyPlaybackReporter : public ANNOUNCEMENT::IAnnouncer, private CThread
 {
 public:
@@ -95,6 +139,18 @@ public:
 
   void OnPlaybackEnded(const CFileItem& file, double seconds);
 
+  /*!
+   * \brief Do what is on offer: skip the intro, or go on to the next episode.
+   * \return false if nothing is on offer
+   */
+  bool TakeOffer();
+
+  //! \brief Put what is on offer away until playback gets into such a part again.
+  bool DismissOffer();
+
+  //! \brief Leave the marked part that playback is in, whether that is on offer or not.
+  bool SkipSegment();
+
 private:
   struct Report
   {
@@ -103,16 +159,36 @@ private:
     CVariant body;
   };
 
+  enum class Offer
+  {
+    NONE,
+    INTRO,
+    NEXT,
+  };
+
   void Process() override;
   void Queue(const CFileItem& item, const std::string& path, CVariant body);
   void QueueProgress(std::string_view event, std::optional<bool> subtitlesOn = std::nullopt);
   void SendQueued();
+  void LookAhead(const std::shared_ptr<const CFileItem>& playing);
+  void UpdateOffer();
+  void PublishOffer();
+  bool Leave(Segment segment);
 
   CEmbyService& m_service;
   CCriticalSection m_lock;
   CEvent m_wake;
   std::deque<Report> m_queue;
   std::shared_ptr<const CFileItem> m_playing;
+
+  // What there is to the item being played, and what of it shows right now
+  bool m_lookAhead{false};
+  Segments m_segments;
+  PlaybackPreferences m_preferences;
+  bool m_introSkipped{false};
+  Segment m_segment{Segment::NONE};
+  Offer m_offer{Offer::NONE};
+  std::chrono::steady_clock::time_point m_offerEnd;
 };
 
 } // namespace KODI::EMBY

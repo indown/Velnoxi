@@ -224,6 +224,92 @@ TEST_F(TestEmbyPlayback, ReportsTheStreamsAsTheServerNumbersThem)
   EXPECT_FALSE(stopped.isMember("SubtitleStreamIndex"));
 }
 
+TEST_F(TestEmbyPlayback, KnowsTheMarkedPartsOfWhatItPlays)
+{
+  m_transport.Answer("/Items/1447/PlaybackInfo", HTTP_OK,
+                     LoadRecording("playbackinfo-segments.json"));
+  CFileItem episode{ListedItem("1447")};
+  ASSERT_TRUE(PrepareForPlayback(m_client, episode));
+
+  const Segments marked{GetPlaybackSegments(episode)};
+  EXPECT_DOUBLE_EQ(marked.introStart, 35.0);
+  EXPECT_DOUBLE_EQ(marked.introEnd, 80.0);
+  EXPECT_DOUBLE_EQ(marked.creditsStart, 440.0);
+
+  // a film with chapters and nothing else
+  const Segments plain{GetPlaybackSegments(FilmWithManyStreams())};
+  EXPECT_LT(plain.introStart, 0.0);
+  EXPECT_LT(plain.introEnd, 0.0);
+  EXPECT_LT(plain.creditsStart, 0.0);
+
+  // and something that was never got ready
+  EXPECT_LT(GetPlaybackSegments(ListedItem("7")).introEnd, 0.0);
+}
+
+TEST_F(TestEmbyPlayback, PreferencesOfTheUser)
+{
+  const std::string user{"/Users/" + SERVER.userId};
+
+  // the server does not answer: as it has them for a new user
+  PlaybackPreferences preferences{GetPlaybackPreferences(m_client)};
+  EXPECT_EQ(preferences.introSkip, PlaybackPreferences::IntroSkip::BUTTON);
+  EXPECT_TRUE(preferences.playNextEpisode);
+
+  m_transport.Answer(user, HTTP_OK,
+                     R"({"Configuration": {"IntroSkipMode": "AutoSkip",
+                                           "EnableNextEpisodeAutoPlay": false}})");
+  preferences = GetPlaybackPreferences(m_client);
+  EXPECT_EQ(preferences.introSkip, PlaybackPreferences::IntroSkip::AUTOMATIC);
+  EXPECT_FALSE(preferences.playNextEpisode);
+
+  m_transport.Answer(user, HTTP_OK,
+                     R"({"Configuration": {"IntroSkipMode": "None",
+                                           "EnableNextEpisodeAutoPlay": true}})");
+  preferences = GetPlaybackPreferences(m_client);
+  EXPECT_EQ(preferences.introSkip, PlaybackPreferences::IntroSkip::NEVER);
+  EXPECT_TRUE(preferences.playNextEpisode);
+
+  m_transport.Answer(user, HTTP_OK, R"({"Configuration": {"IntroSkipMode": "ShowButton"}})");
+  EXPECT_EQ(GetPlaybackPreferences(m_client).introSkip, PlaybackPreferences::IntroSkip::BUTTON);
+}
+
+TEST_F(TestEmbyPlayback, FindsTheEpisodeThatFollows)
+{
+  // the recording is of a season: it starts with its first episode, as the answer to the
+  // question for the episodes from that one on does
+  m_transport.Answer("/Shows/1112/Episodes", HTTP_OK, LoadRecording("episodes.json"));
+  CFileItem first{ListedItem("1129")};
+  first.SetProperty("emby.seriesid", "1112");
+
+  const std::shared_ptr<CFileItem> next{GetNextEpisode(m_client, first)};
+
+  ASSERT_NE(next, nullptr);
+  EXPECT_EQ(next->GetPath(), GetItemPath(SERVER.id, "1128"));
+  EXPECT_EQ(next->GetVideoInfoTag()->m_iEpisode, 2);
+  ASSERT_EQ(m_transport.m_requests.size(), 1U);
+  const CURL request{m_transport.m_requests[0].url};
+  EXPECT_EQ(request.GetOption("StartItemId"), "1129");
+  EXPECT_EQ(request.GetOption("Limit"), "2");
+  EXPECT_EQ(request.GetOption("UserId"), SERVER.userId);
+}
+
+TEST_F(TestEmbyPlayback, NothingFollowsTheLastEpisodeOrAFilm)
+{
+  m_transport.Answer("/Shows/1112/Episodes", HTTP_OK,
+                     R"({"Items": [{"Name": "The end", "Id": "9", "Type": "Episode"}]})");
+  CFileItem last{ListedItem("9")};
+  last.SetProperty("emby.seriesid", "1112");
+  EXPECT_EQ(GetNextEpisode(m_client, last), nullptr);
+
+  // an answer that is about something else
+  m_transport.Answer("/Shows/1112/Episodes", HTTP_OK, LoadRecording("episodes.json"));
+  EXPECT_EQ(GetNextEpisode(m_client, last), nullptr);
+
+  const size_t requests{m_transport.m_requests.size()};
+  EXPECT_EQ(GetNextEpisode(m_client, ListedItem("136")), nullptr);
+  EXPECT_EQ(m_transport.m_requests.size(), requests);
+}
+
 TEST_F(TestEmbyPlayback, APathLearnsWhereToResume)
 {
   m_transport.Answer("/Users/" + SERVER.userId + "/Items/7", HTTP_OK,

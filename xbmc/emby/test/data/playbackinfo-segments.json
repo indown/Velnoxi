@@ -1,0 +1,122 @@
+{
+ "MediaSources": [
+  {
+   "AddApiKeyToDirectStreamUrl": false,
+   "Bitrate": 350580,
+   "Chapters": [
+    {
+     "ChapterIndex": 0,
+     "MarkerType": "Chapter",
+     "Name": "Chapter 1",
+     "StartPositionTicks": 0
+    },
+    {
+     "ChapterIndex": 1,
+     "MarkerType": "IntroStart",
+     "StartPositionTicks": 350000000
+    },
+    {
+     "ChapterIndex": 2,
+     "MarkerType": "IntroEnd",
+     "StartPositionTicks": 800000000
+    },
+    {
+     "ChapterIndex": 3,
+     "MarkerType": "Chapter",
+     "Name": "Chapter 2",
+     "StartPositionTicks": 3000000000
+    },
+    {
+     "ChapterIndex": 4,
+     "MarkerType": "CreditsStart",
+     "StartPositionTicks": 4400000000
+    }
+   ],
+   "Container": "mkv",
+   "DefaultAudioStreamIndex": 1,
+   "Formats": [],
+   "HasMixedProtocols": false,
+   "Id": "mediasource_1447",
+   "IsInfiniteStream": false,
+   "IsRemote": false,
+   "ItemId": "1447",
+   "MediaStreams": [
+    {
+     "AspectRatio": "427:240",
+     "AttachmentSize": 0,
+     "AverageFrameRate": 24,
+     "BitDepth": 8,
+     "BitRate": 350580,
+     "Codec": "h264",
+     "DisplayTitle": "480p H264",
+     "ExtendedVideoSubType": "None",
+     "ExtendedVideoSubTypeDescription": "None",
+     "ExtendedVideoType": "None",
+     "Height": 480,
+     "Index": 0,
+     "IsAnamorphic": false,
+     "IsDefault": false,
+     "IsExternal": false,
+     "IsForced": false,
+     "IsHearingImpaired": false,
+     "IsInterlaced": false,
+     "IsTextSubtitleStream": false,
+     "Level": 31,
+     "NalLengthSize": "4",
+     "PixelFormat": "yuv420p",
+     "Profile": "High",
+     "Protocol": "File",
+     "RealFrameRate": 24,
+     "RefFrames": 1,
+     "SupportsExternalStream": false,
+     "TimeBase": "1/1000",
+     "Type": "Video",
+     "VideoRange": "SDR",
+     "Width": 854
+    },
+    {
+     "AttachmentSize": 0,
+     "BitRate": 192000,
+     "ChannelLayout": "stereo",
+     "Channels": 2,
+     "Codec": "aac",
+     "DisplayLanguage": "English",
+     "DisplayTitle": "English AAC stereo",
+     "ExtendedVideoSubType": "None",
+     "ExtendedVideoSubTypeDescription": "None",
+     "ExtendedVideoType": "None",
+     "Index": 1,
+     "IsDefault": false,
+     "IsExternal": false,
+     "IsForced": false,
+     "IsHearingImpaired": false,
+     "IsInterlaced": false,
+     "IsTextSubtitleStream": false,
+     "Language": "eng",
+     "Profile": "LC",
+     "Protocol": "File",
+     "SampleRate": 44100,
+     "SupportsExternalStream": false,
+     "TimeBase": "1/1000",
+     "Type": "Audio"
+    }
+   ],
+   "Name": "Signal - S01E02",
+   "Path": "/mnt/media/tv/Signal (2024)/Season 01/Signal - S01E02.mkv",
+   "Protocol": "File",
+   "ReadAtNativeFramerate": false,
+   "RequiredHttpHeaders": {},
+   "RequiresClosing": false,
+   "RequiresLooping": false,
+   "RequiresOpening": false,
+   "RunTimeTicks": 4800230000,
+   "Size": 21035818,
+   "SupportsDirectPlay": true,
+   "SupportsDirectStream": true,
+   "SupportsProbing": true,
+   "SupportsTranscoding": true,
+   "Type": "Default"
+  }
+ ],
+ "PlaySessionId": "00000000000000000000000000000001"
+}

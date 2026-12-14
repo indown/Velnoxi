@@ -2,6 +2,7 @@ set(SOURCES TestEmbyClient.cpp
             TestEmbyDirectory.cpp
             TestEmbyItems.cpp
             TestEmbyPlayback.cpp
+            TestEmbySegments.cpp
             TestEmbyServers.cpp)
 
 set(HEADERS EmbyTestUtils.h)
