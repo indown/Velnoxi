@@ -67,12 +67,45 @@ TEST_F(TestEmbyPlayback, PlaysTheFileAsTheServerHasIt)
 
   EXPECT_EQ(item.GetPath(), GetItemPath(SERVER.id, "136"));
   EXPECT_EQ(item.GetDynPath(), API + "/Videos/136/stream.mkv?static=true"
-                                     "&MediaSourceId=mediasource_136&api_key=test-token");
+                                     "&MediaSourceId=mediasource_136&api_key=test-token"
+                                     "|reuse-redirect=false");
 
   ASSERT_EQ(m_transport.m_requests.size(), 1U);
   const HttpRequest& request{m_transport.m_requests[0]};
   EXPECT_TRUE(request.post);
   EXPECT_EQ(CURL{request.url}.GetOption("UserId"), SERVER.userId);
+}
+
+TEST_F(TestEmbyPlayback, ReadsAVersionThatIsElsewhereFromThere)
+{
+  m_transport.Answer("/Items/1468/PlaybackInfo", HTTP_OK,
+                     LoadRecording("playbackinfo-remote.json"));
+  CFileItem item{ListedItem("1468")};
+
+  ASSERT_TRUE(PrepareForPlayback(m_client, item));
+
+  EXPECT_EQ(item.GetDynPath(), "http://files.test:8096/emby/Videos/142/stream.mkv?static=true"
+                               "&api_key=test-token|reuse-redirect=false");
+  EXPECT_EQ(MakePlaybackReport(item, {}, "")["PlayMethod"].asString(), "DirectPlay");
+}
+
+TEST_F(TestEmbyPlayback, SendsTheHeadersAnAddressElsewhereAsksFor)
+{
+  m_transport.Answer(
+      "/Items/9/PlaybackInfo", HTTP_OK,
+      R"({"PlaySessionId": "1",
+          "MediaSources": [{"Id": "s", "Protocol": "Http", "IsRemote": true,
+                            "Path": "https://files.test/film.mkv?sign=abc",
+                            "RequiredHttpHeaders": {"User-Agent": "Emby"}}]})");
+  CFileItem item{ListedItem("9")};
+
+  ASSERT_TRUE(PrepareForPlayback(m_client, item));
+
+  const CURL stream{item.GetDynPath()};
+  EXPECT_EQ(stream.GetWithoutOptions(), "https://files.test/film.mkv");
+  EXPECT_EQ(stream.GetOption("sign"), "abc");
+  EXPECT_EQ(stream.GetProtocolOption("User-Agent"), "Emby");
+  EXPECT_EQ(stream.GetProtocolOption("reuse-redirect"), "false");
 }
 
 TEST_F(TestEmbyPlayback, AddsExternalSubtitles)
@@ -400,6 +433,7 @@ TEST_F(TestEmbyPlayback, ReportsWhereAndInWhichSession)
   EXPECT_EQ(progress["ItemId"].asString(), "136");
   EXPECT_EQ(progress["MediaSourceId"].asString(), "mediasource_136");
   EXPECT_EQ(progress["PlaySessionId"].asString(), PLAY_SESSION);
+  EXPECT_EQ(progress["PlayMethod"].asString(), "DirectStream");
   EXPECT_EQ(progress["PositionTicks"].asInteger(), 2525000000);
   EXPECT_TRUE(progress["IsPaused"].asBoolean());
   EXPECT_EQ(progress["EventName"].asString(), "Pause");

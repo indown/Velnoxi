@@ -1,0 +1,132 @@
+{
+ "MediaSources": [
+  {
+   "AddApiKeyToDirectStreamUrl": false,
+   "Bitrate": 353168,
+   "Chapters": [
+    {
+     "ChapterIndex": 0,
+     "MarkerType": "Chapter",
+     "Name": "第 1 章",
+     "StartPositionTicks": 0
+    },
+    {
+     "ChapterIndex": 1,
+     "MarkerType": "Chapter",
+     "Name": "第 2 章",
+     "StartPositionTicks": 1200000000
+    },
+    {
+     "ChapterIndex": 2,
+     "MarkerType": "Chapter",
+     "Name": "第 3 章",
+     "StartPositionTicks": 2400000000
+    },
+    {
+     "ChapterIndex": 3,
+     "MarkerType": "Chapter",
+     "Name": "第 4 章",
+     "StartPositionTicks": 3600000000
+    },
+    {
+     "ChapterIndex": 4,
+     "MarkerType": "Chapter",
+     "Name": "第 5 章",
+     "StartPositionTicks": 4800000000
+    },
+    {
+     "ChapterIndex": 5,
+     "MarkerType": "Chapter",
+     "Name": "第 6 章",
+     "StartPositionTicks": 6000000000
+    }
+   ],
+   "Container": "mkv",
+   "DefaultAudioStreamIndex": 1,
+   "Formats": [],
+   "HasMixedProtocols": false,
+   "Id": "mediasource_1468",
+   "IsInfiniteStream": false,
+   "IsRemote": true,
+   "ItemId": "1468",
+   "MediaStreams": [
+    {
+     "AspectRatio": "427:240",
+     "AttachmentSize": 0,
+     "AverageFrameRate": 24,
+     "BitDepth": 8,
+     "BitRate": 353168,
+     "Codec": "h264",
+     "DisplayTitle": "480p H264",
+     "ExtendedVideoSubType": "None",
+     "ExtendedVideoSubTypeDescription": "None",
+     "ExtendedVideoType": "None",
+     "Height": 480,
+     "Index": 0,
+     "IsAnamorphic": false,
+     "IsDefault": false,
+     "IsExternal": false,
+     "IsForced": false,
+     "IsHearingImpaired": false,
+     "IsInterlaced": false,
+     "IsTextSubtitleStream": false,
+     "Level": 31,
+     "NalLengthSize": "4",
+     "PixelFormat": "yuv420p",
+     "Profile": "High",
+     "Protocol": "File",
+     "RealFrameRate": 24,
+     "RefFrames": 1,
+     "SupportsExternalStream": false,
+     "TimeBase": "1/1000",
+     "Type": "Video",
+     "VideoRange": "SDR",
+     "Width": 854
+    },
+    {
+     "AttachmentSize": 0,
+     "BitRate": 192000,
+     "ChannelLayout": "stereo",
+     "Channels": 2,
+     "Codec": "aac",
+     "DisplayLanguage": "English",
+     "DisplayTitle": "English AAC stereo",
+     "ExtendedVideoSubType": "None",
+     "ExtendedVideoSubTypeDescription": "None",
+     "ExtendedVideoType": "None",
+     "Index": 1,
+     "IsDefault": false,
+     "IsExternal": false,
+     "IsForced": false,
+     "IsHearingImpaired": false,
+     "IsInterlaced": false,
+     "IsTextSubtitleStream": false,
+     "Language": "eng",
+     "Profile": "LC",
+     "Protocol": "File",
+     "SampleRate": 48000,
+     "SupportsExternalStream": false,
+     "TimeBase": "1/1000",
+     "Title": "English Stereo",
+     "Type": "Audio"
+    }
+   ],
+   "Name": "信条",
+   "Path": "http://files.test:8096/emby/Videos/142/stream.mkv?static=true&api_key=test-token",
+   "Protocol": "Http",
+   "ReadAtNativeFramerate": false,
+   "RequiredHttpHeaders": {},
+   "RequiresClosing": false,
+   "RequiresLooping": false,
+   "RequiresOpening": false,
+   "RunTimeTicks": 7200210000,
+   "Size": 31786137,
+   "SupportsDirectPlay": true,
+   "SupportsDirectStream": true,
+   "SupportsProbing": true,
+   "SupportsTranscoding": true,
+   "Type": "Default"
+  }
+ ],
+ "PlaySessionId": "00000000000000000000000000000001"
+}

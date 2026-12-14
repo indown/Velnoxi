@@ -57,6 +57,11 @@ constexpr const char* STOPPED_PATH{"/Sessions/Playing/Stopped"};
 constexpr const char* PROPERTY_PLAY_SESSION{"emby.playsessionid"};
 constexpr const char* PROPERTY_MEDIA_SOURCE{"emby.mediasourceid"};
 
+// How the video gets here, in the words of the API: from the server, or past it
+constexpr const char* PROPERTY_PLAY_METHOD{"emby.playmethod"};
+constexpr const char* FROM_SERVER{"DirectStream"};
+constexpr const char* FROM_ELSEWHERE{"DirectPlay"};
+
 // The indexes the server gives the streams of a kind, in the order the player numbers them
 constexpr const char* PROPERTY_AUDIO_STREAMS{"emby.audiostreams"};
 constexpr const char* PROPERTY_SUBTITLE_STREAMS{"emby.subtitlestreams"};
@@ -156,9 +161,25 @@ bool KODI::EMBY::PrepareForPlayback(const CEmbyClient& client, CFileItem& item)
   // The static stream is the file as the server has it: nothing is converted on the way
   std::string container{source["Container"].asString()};
   container.erase(std::min(container.find(','), container.size()));
-  item.SetDynPath(client.GetUrlWithToken(
+  CURL stream{client.GetUrlWithToken(
       StringUtils::Format("/Videos/{}/stream{}{}", itemId, container.empty() ? "" : ".", container),
-      {{"static", "true"}, {"MediaSourceId", sourceId}}));
+      {{"static", "true"}, {"MediaSourceId", sourceId}})};
+  item.SetProperty(PROPERTY_PLAY_METHOD, FROM_SERVER);
+
+  // A version that is an address elsewhere is read from there: the server would only pass it on
+  if (source["Protocol"].asString() == "Http" && source["IsRemote"].asBoolean())
+  {
+    stream = CURL{source["Path"].asString()};
+    const CVariant& headers{source["RequiredHttpHeaders"]};
+    for (auto it = headers.begin_map(); it != headers.end_map(); ++it)
+      stream.SetProtocolOption(it->first, it->second.asString());
+    item.SetProperty(PROPERTY_PLAY_METHOD, FROM_ELSEWHERE);
+  }
+
+  // What stands in front of a server may answer with a redirect to where the file really is,
+  // which is often an address that stops working while the video is still being watched
+  stream.SetProtocolOption("reuse-redirect", "false");
+  item.SetDynPath(stream.Get());
 
   item.SetProperty(PROPERTY_PLAY_SESSION, info["PlaySessionId"].asString());
   item.SetProperty(PROPERTY_MEDIA_SOURCE, sourceId);
@@ -313,7 +334,7 @@ CVariant KODI::EMBY::MakePlaybackReport(const CFileItem& item,
   report["PositionTicks"] = static_cast<int64_t>(state.seconds * TICKS_PER_SECOND);
   report["IsPaused"] = state.paused;
   report["CanSeek"] = true;
-  report["PlayMethod"] = "DirectStream";
+  report["PlayMethod"] = item.GetProperty(PROPERTY_PLAY_METHOD).asString(FROM_SERVER);
   if (!event.empty())
     report["EventName"] = std::string{event};
 
