@@ -36,6 +36,7 @@ protected:
   {
     CFileItem item{GetItemPath(SERVER.id, itemId), false};
     item.GetVideoInfoTag()->m_type = MediaTypeMovie;
+    item.SetProperty("emby.id", itemId);
     return item;
   }
 
@@ -106,6 +107,18 @@ TEST_F(TestEmbyPlayback, APathLearnsWhereToResume)
   EXPECT_DOUBLE_EQ(item.GetVideoInfoTag()->GetResumePoint().timeInSeconds, 120.0);
 }
 
+TEST_F(TestEmbyPlayback, APathLearnsWhichSeriesItsEpisodeIsOf)
+{
+  m_transport.Answer("/Users/" + SERVER.userId + "/Items/9", HTTP_OK,
+                     R"({"Name": "An episode", "Id": "9", "Type": "Episode", "SeriesId": "1112",
+                         "SeasonId": "1122"})");
+  CFileItem item{GetItemPath(SERVER.id, "9"), false};
+
+  ASSERT_TRUE(LoadDetails(m_client, item));
+
+  EXPECT_EQ(item.GetProperty("emby.seriesid").asString(), "1112");
+}
+
 TEST_F(TestEmbyPlayback, DescribesAnItemThatIsOnlyAPath)
 {
   m_transport.Answer("/Users/" + SERVER.userId + "/Items/136", HTTP_OK, LoadRecording("item.json"));
@@ -123,6 +136,20 @@ TEST_F(TestEmbyPlayback, DescribesAnItemThatIsOnlyAPath)
   EXPECT_EQ(item.GetVideoInfoTag()->GetDuration(), 720U);
   EXPECT_FALSE(item.GetArt("poster").empty());
   EXPECT_FALSE(item.GetDynPath().empty());
+}
+
+TEST_F(TestEmbyPlayback, DescribesAnItemTheVideoLibraryOnlyKnowsTheFileOf)
+{
+  m_transport.Answer("/Users/" + SERVER.userId + "/Items/136", HTTP_OK, LoadRecording("item.json"));
+  m_transport.Answer("/Items/136/PlaybackInfo", HTTP_OK,
+                     LoadRecording("playbackinfo-subtitles.json"));
+  CFileItem item{GetItemPath(SERVER.id, "136"), false};
+  item.GetVideoInfoTag()->SetPlayCount(3);
+
+  ASSERT_TRUE(PrepareForPlayback(m_client, item));
+
+  EXPECT_EQ(item.GetVideoInfoTag()->m_strTitle, "寻龙记");
+  EXPECT_EQ(item.GetProperty("emby.id").asString(), "136");
 }
 
 TEST_F(TestEmbyPlayback, FailsWithoutAnythingToPlay)

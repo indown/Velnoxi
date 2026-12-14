@@ -60,6 +60,7 @@ bool KODI::EMBY::LoadDetails(const CEmbyClient& client, CFileItem& item)
     return false;
   item.SetLabel(described->GetLabel());
   item.SetArt(described->GetArt());
+  item.AppendProperties(*described);
   *item.GetVideoInfoTag() = *described->GetVideoInfoTag();
   return true;
 }
@@ -79,7 +80,9 @@ bool KODI::EMBY::PrepareForPlayback(const CEmbyClient& client, CFileItem& item)
     return false;
   const std::string& userId{client.GetServer().userId};
 
-  if (!item.HasVideoInfoTag() && !LoadDetails(client, item))
+  // What a list of the server made is described. Anything else is not, not even when the video
+  // library has seen the file before and says the little it knows about it.
+  if (!item.HasProperty("emby.id") && !LoadDetails(client, item))
     return false;
 
   CVariant info;
