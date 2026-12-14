@@ -9,6 +9,19 @@
 			<animation effect="slide" start="0,0" end="0,240" time="200" tween="cubic" easing="in">WindowClose</animation>
 			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(1110) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(osdcmssettings)]</visible>
 
+			<!-- While playback is in a part the server has marked: leave it -->
+			<control type="button" id="9310">
+				<left>1530</left>
+				<top>770</top>
+				<width>280</width>
+				<texturenofocus border="36">velnoxi/k-soft.png</texturenofocus>
+				<include>VxKey</include>
+				<label>$VAR[VxSegmentLabel]</label>
+				<ondown>9308</ondown>
+				<onclick>Dialog.Close(videoosd)</onclick>
+				<onclick>Emby.SkipSegment</onclick>
+				<visible>!String.IsEmpty(Window(home).Property(emby.segment))</visible>
+			</control>
 			<control type="button" id="9300">
 				<left>104</left>
 				<width>72</width>
@@ -131,6 +144,7 @@
 				<label>$LOCALIZE[31913]</label>
 				<onleft>9304</onleft>
 				<onright>9306</onright>
+				<onup>9310</onup>
 				<onclick>Action(DialogSelectSubtitle)</onclick>
 			</control>
 			<control type="image">
@@ -160,6 +174,7 @@
 				<label>$LOCALIZE[31912]</label>
 				<onleft>9305</onleft>
 				<onright>9307</onright>
+				<onup>9310</onup>
 				<onclick>Action(DialogSelectAudio)</onclick>
 			</control>
 			<control type="image">
@@ -189,6 +204,7 @@
 				<label>$INFO[Player.PlaySpeed,,×]</label>
 				<onleft>9306</onleft>
 				<onright>9308</onright>
+				<onup>9310</onup>
 				<onclick>ActivateWindow(1110)</onclick>
 			</control>
 			<control type="image">
@@ -217,6 +233,7 @@
 				<include>VxKey</include>
 				<label>$LOCALIZE[31915]</label>
 				<onleft>9307</onleft>
+				<onup>9310</onup>
 				<onclick>ActivateWindow(osdvideosettings)</onclick>
 			</control>
 			<control type="image">

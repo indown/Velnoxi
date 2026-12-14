@@ -679,6 +679,13 @@
 		<value>$INFO[VideoPlayer.Year]</value>
 	</variable>
 
+	<!-- What leaving the marked part that is being played leads to -->
+	<variable name="VxSegmentLabel">
+		<value condition="String.IsEqual(Window(home).Property(emby.segment),intro)">$LOCALIZE[31914]</value>
+		<value condition="!String.IsEmpty(VideoPlayer.offset(1).Title)">$LOCALIZE[31900]　$INFO[VideoPlayer.offset(1).Episode,,. ]$INFO[VideoPlayer.offset(1).Title]</value>
+		<value>$LOCALIZE[31900]</value>
+	</variable>
+
 	<!-- A round or capsule key of the player bar; white under focus -->
 	<include name="VxKey">
 		<top>942</top>
