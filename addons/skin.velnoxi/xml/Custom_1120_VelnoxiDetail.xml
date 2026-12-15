@@ -175,7 +175,9 @@
 					<textwidth>150</textwidth>
 					<include>VxPillButton</include>
 					<label>$VAR[VxDPlay]</label>
-					<onright>8210</onright>
+					<!-- to the key beside it; the group would send the focus to where it was last time -->
+					<onright condition="Container(61).ListItem.IsResumable">8202</onright>
+					<onright>8203</onright>
 					<ondown>8300</ondown>
 					<onclick>PlayMedia($VAR[VxDPlayPath],resume)</onclick>
 					<onclick>ClearProperty(vx.choice,home)</onclick>
@@ -534,7 +536,7 @@
 					<animation effect="zoom" start="103" end="100" center="auto" time="120" tween="cubic" easing="out">UnFocus</animation>
 					<include>VxPillButton</include>
 					<label>$VAR[VxDSeriesPlay]</label>
-					<onright>8222</onright>
+					<onright>8223</onright>
 					<ondown>8230</ondown>
 					<onclick condition="Integer.IsGreater(Container(63).NumItems,0)">PlayMedia($INFO[Container(63).ListItem.FileNameAndPath],resume)</onclick>
 					<onclick condition="!Integer.IsGreater(Container(63).NumItems,0)">PlayMedia($INFO[Container(8500).ListItemAbsolute(0).FileNameAndPath],resume)</onclick>
