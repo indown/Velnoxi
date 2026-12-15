@@ -1,0 +1,140 @@
+/*
+ *  Copyright (C) 2026 Velnoxi contributors
+ *  This file is part of Velnoxi, a fork of Kodi - https://kodi.tv
+ *
+ *  SPDX-License-Identifier: GPL-2.0-or-later
+ *  See LICENSES/README.md for more information.
+ */
+
+package @APP_PACKAGE@.emby;
+
+import android.content.Context;
+import android.net.Uri;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+
+import @APP_PACKAGE@.XBMCProperties;
+
+/**
+ * The Emby server in use, asked directly: the home screen and the search of the TV want to know
+ * what is on it while the player is not running. Signing in is left to the player, which keeps
+ * its servers in emby.json (see xbmc/emby/EmbyServers.h).
+ */
+final class EmbyServer
+{
+  private static final int TIMEOUT_MS = 10000;
+
+  private final String mId;
+  private final String mAddress;
+  private final String mUserId;
+  private final String mAccessToken;
+
+  private EmbyServer(JsonObject entry)
+  {
+    mId = getString(entry, "id");
+    mAddress = getString(entry, "address");
+    mUserId = getString(entry, "userId");
+    mAccessToken = getString(entry, "accessToken");
+  }
+
+  /**
+   * @return null if the user is not signed in anywhere
+   * @throws IOException if there is no telling
+   */
+  static EmbyServer getInUse(Context context) throws IOException
+  {
+    XBMCProperties.initialize(context);
+    String data = XBMCProperties.getStringProperty("xbmc.data", "");
+    File home = data.isEmpty() ? context.getExternalFilesDir("") : new File(data);
+    JsonObject root = parse(new FileInputStream(new File(home, ".@APP_NAME_LC@/userdata/emby.json")));
+
+    EmbyServer inUse = null;
+    for (JsonElement element : root.getAsJsonArray("servers"))
+    {
+      EmbyServer server = new EmbyServer(element.getAsJsonObject());
+      if (inUse == null || server.mId.equals(getString(root, "active")))
+        inUse = server;
+    }
+    return inUse;
+  }
+
+  String getId()
+  {
+    return mId;
+  }
+
+  /** The films and episodes to go on with: what was stopped halfway, and what comes next. */
+  JsonArray getResumeItems(int limit) throws IOException
+  {
+    return getItems("Items/Resume", "MediaTypes", "Video", "Limit", String.valueOf(limit),
+                    "Fields", "Overview,UserDataLastPlayedDate");
+  }
+
+  private JsonArray getItems(String list, String... parameters) throws IOException
+  {
+    Uri.Builder url = Uri.parse(mAddress + "/emby/Users/" + mUserId + "/" + list).buildUpon();
+    url.appendQueryParameter("Recursive", "true");
+    for (int i = 0; i < parameters.length; i += 2)
+      url.appendQueryParameter(parameters[i], parameters[i + 1]);
+
+    HttpURLConnection connection = (HttpURLConnection) new URL(url.toString()).openConnection();
+    connection.setConnectTimeout(TIMEOUT_MS);
+    connection.setReadTimeout(TIMEOUT_MS);
+    connection.setRequestProperty("X-Emby-Token", mAccessToken);
+    try
+    {
+      return parse(connection.getInputStream()).getAsJsonArray("Items");
+    }
+    finally
+    {
+      connection.disconnect();
+    }
+  }
+
+  /**
+   * The address of a picture.
+   *
+   * @param tag the version of the picture, so that a changed one is not taken from a cache
+   */
+  Uri getImage(String itemId, String type, String tag, int width)
+  {
+    return Uri.parse(mAddress + "/emby/Items/" + itemId + "/Images/" + type).buildUpon()
+        .appendQueryParameter("tag", tag)
+        .appendQueryParameter("maxWidth", String.valueOf(width))
+        .build();
+  }
+
+  static String getString(JsonObject object, String key)
+  {
+    return object.has(key) ? object.get(key).getAsString() : "";
+  }
+
+  static long getLong(JsonObject object, String key)
+  {
+    return object.has(key) ? object.get(key).getAsLong() : 0;
+  }
+
+  private static JsonObject parse(InputStream input) throws IOException
+  {
+    try (InputStreamReader reader = new InputStreamReader(input, StandardCharsets.UTF_8))
+    {
+      return JsonParser.parseReader(reader).getAsJsonObject();
+    }
+    catch (RuntimeException e)
+    {
+      throw new IOException("Not what was expected", e);
+    }
+  }
+}

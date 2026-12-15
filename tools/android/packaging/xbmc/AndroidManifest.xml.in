@@ -49,6 +49,7 @@
         android:label="@string/app_name"
         android:logo="@mipmap/banner"
         android:requestLegacyExternalStorage="true"
+        android:usesCleartextTraffic="true"
         android:enableOnBackInvokedCallback="false">
         <activity
             android:name=".Splash"
@@ -186,6 +187,10 @@
 
        <service
            android:name=".channels.SyncProgramsJobService"
+           android:exported="false"
+           android:permission="android.permission.BIND_JOB_SERVICE" />
+       <service
+           android:name=".emby.WatchNextJobService"
            android:exported="false"
            android:permission="android.permission.BIND_JOB_SERVICE" />
 

@@ -1,6 +1,7 @@
 package @APP_PACKAGE@;
 
 import @APP_PACKAGE@.channels.util.TvUtil;
+import @APP_PACKAGE@.emby.WatchNextJobService;
 
 import static android.content.pm.PackageManager.FEATURE_LEANBACK;
 
@@ -290,6 +291,7 @@ public class Main extends NativeActivity implements Choreographer.FrameCallback
         && mRecommendedLaunchers.contains(getLauncherName())) {
       TvUtil.scheduleSyncingChannel(this);
     }
+    WatchNextJobService.schedule(this);
 
     mPaused = true;
   }
@@ -315,6 +317,7 @@ public class Main extends NativeActivity implements Choreographer.FrameCallback
     beginShutdown();
 
     TvUtil.cancelAllScheduledJobs(this);
+    WatchNextJobService.schedule(this);
 
     // unregister the InputDeviceListener implementation
     InputManager manager = (InputManager) getSystemService(INPUT_SERVICE);

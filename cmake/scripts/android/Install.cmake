@@ -76,6 +76,8 @@ set(package_files strings.xml
                   src/model/Song.java
                   src/model/MusicVideo.java
                   src/model/Media.java
+                  src/emby/EmbyServer.java
+                  src/emby/WatchNextJobService.java
                   src/content/XBMCFileContentProvider.java
                   src/content/XBMCFileProvider.java
                   src/content/XBMCMediaContentProvider.java
