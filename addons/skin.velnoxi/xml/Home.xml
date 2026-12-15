@@ -27,6 +27,17 @@
 			<aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
 			<fadetime>450</fadetime>
 			<texture diffuse="velnoxi/glass-home.png" background="true">$VAR[VxHeroFanartBlur]</texture>
+			<visible>!$EXP[VxCanListen]</visible>
+		</control>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
+			<fadetime>450</fadetime>
+			<texture diffuse="velnoxi/glass-home-voice.png" background="true">$VAR[VxHeroFanartBlur]</texture>
+			<visible>$EXP[VxCanListen]</visible>
 		</control>
 		<control type="image">
 			<left>0</left>
@@ -46,6 +57,37 @@
 		<!-- Top navigation -->
 		<control type="group" id="7000">
 			<visible>$EXP[VxSignedIn]</visible>
+			<control type="group">
+				<visible>$EXP[VxCanListen]</visible>
+				<control type="button" id="7010">
+					<left>556</left>
+					<top>46</top>
+					<width>80</width>
+					<height>80</height>
+					<texturefocus border="40">velnoxi/focus-80.png</texturefocus>
+					<texturenofocus border="40">velnoxi/pill-80.png</texturenofocus>
+					<include>VxFocusZoom</include>
+					<onright>7001</onright>
+					<ondown>8001</ondown>
+					<onclick>Emby.VoiceSearch</onclick>
+				</control>
+				<control type="image">
+					<left>580</left>
+					<top>70</top>
+					<width>32</width>
+					<height>32</height>
+					<texture colordiffuse="vx_hi">velnoxi/icon-mic.png</texture>
+					<visible>!Control.HasFocus(7010)</visible>
+				</control>
+				<control type="image">
+					<left>580</left>
+					<top>70</top>
+					<width>32</width>
+					<height>32</height>
+					<texture colordiffuse="vx_ink">velnoxi/icon-mic.png</texture>
+					<visible>Control.HasFocus(7010)</visible>
+				</control>
+			</control>
 			<control type="button" id="7001">
 				<left>654</left>
 				<top>46</top>
@@ -54,6 +96,7 @@
 				<texturefocus border="40">velnoxi/focus-80.png</texturefocus>
 				<texturenofocus border="40">velnoxi/pill-80.png</texturenofocus>
 				<include>VxFocusZoom</include>
+				<onleft condition="$EXP[VxCanListen]">7010</onleft>
 				<onright>7002</onright>
 				<ondown>8001</ondown>
 				<onclick>Skin.SetString(vx.search)</onclick>

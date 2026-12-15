@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Over everything else while the user may say what to search for -->
+<window type="dialog" id="1123">
+	<visible>String.IsEqual(Window(home).Property(emby.listening),true)</visible>
+	<zorder>20</zorder>
+	<controls>
+		<control type="group">
+			<left>760</left>
+			<top>820</top>
+			<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<control type="image">
+				<width>400</width>
+				<height>140</height>
+				<texture border="46">velnoxi/tint-46.png</texture>
+			</control>
+			<control type="image">
+				<left>36</left>
+				<top>30</top>
+				<width>80</width>
+				<height>80</height>
+				<texture border="40">velnoxi/focus-80.png</texture>
+				<animation effect="zoom" start="100" end="150" center="auto" time="1200" loop="true" condition="true">Conditional</animation>
+				<animation effect="fade" start="45" end="0" time="1200" loop="true" condition="true">Conditional</animation>
+			</control>
+			<control type="image">
+				<left>36</left>
+				<top>30</top>
+				<width>80</width>
+				<height>80</height>
+				<texture border="40">velnoxi/focus-80.png</texture>
+			</control>
+			<control type="image">
+				<left>58</left>
+				<top>52</top>
+				<width>36</width>
+				<height>36</height>
+				<texture colordiffuse="vx_ink">velnoxi/icon-mic.png</texture>
+			</control>
+			<control type="label">
+				<left>150</left>
+				<top>0</top>
+				<width>230</width>
+				<height>140</height>
+				<aligny>center</aligny>
+				<font>vx_30m</font>
+				<textcolor>vx_hi</textcolor>
+				<label>$LOCALIZE[31933]</label>
+			</control>
+		</control>
+	</controls>
+</window>

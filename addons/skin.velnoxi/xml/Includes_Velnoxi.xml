@@ -5,6 +5,7 @@
 	<expression name="VxHeroFromLatest">Control.HasFocus(9200) | Integer.IsEqual(Container(9100).NumItems,0)</expression>
 	<expression name="VxSignedIn">!String.IsEmpty(Window(home).Property(emby.server))</expression>
 	<expression name="VxConnected">String.IsEmpty(Window(home).Property(emby.status))</expression>
+	<expression name="VxCanListen">String.IsEqual(Window(home).Property(emby.voice),true)</expression>
 	<!-- Film page: whether there is more than one version, sound track or way to show subtitles,
 	     and whether the sound or the subtitles chosen there are for the version that shows -->
 	<expression name="VxDVersions">Integer.IsGreater(Container(62).NumItems,1)</expression>

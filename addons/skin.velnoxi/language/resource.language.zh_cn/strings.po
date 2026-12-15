@@ -983,3 +983,7 @@ msgstr "取消收藏"
 msgctxt "#31932"
 msgid "Version"
 msgstr "版本"
+
+msgctxt "#31933"
+msgid "Say a title"
+msgstr "请说出片名"
