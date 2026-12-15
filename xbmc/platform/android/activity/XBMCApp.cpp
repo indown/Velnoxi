@@ -793,6 +793,20 @@ int CXBMCApp::GetDPI() const
   return dpi;
 }
 
+std::string CXBMCApp::GetDeviceLanguage() const
+{
+  if (m_activity->assetManager == nullptr)
+    return {};
+
+  char code[2]{};
+  AConfiguration* config = AConfiguration_new();
+  AConfiguration_fromAssetManager(config, m_activity->assetManager);
+  AConfiguration_getLanguage(config, code);
+  AConfiguration_delete(config);
+
+  return code[0] ? std::string(code, sizeof(code)) : std::string();
+}
+
 CRect CXBMCApp::MapRenderToDroid(const CRect& srcRect)
 {
   float scaleX = 1.0;

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Defaults for a device that is set to Chinese -->
+<settings version="1">
+  <section id="interface">
+    <category id="regional">
+      <group id="1">
+        <setting id="locale.language">
+          <default>resource.language.zh_cn</default>
+        </setting>
+        <!-- of a list, this joins what settings.xml has -->
+        <setting id="locale.keyboardlayouts">
+          <default>Chinese BasePY</default>
+        </setting>
+      </group>
+      <group id="2">
+        <setting id="locale.country">
+          <default>Beijing (24h)</default>
+        </setting>
+      </group>
+    </category>
+  </section>
+</settings>

@@ -172,6 +172,10 @@ public:
 
   void SetDisplayMode(int mode, float rate);
   int GetDPI() const;
+
+  //! \brief The two-letter code of the language the device is set to, empty if unknown
+  std::string GetDeviceLanguage() const;
+
   void SetVideoLayoutBackgroundColor(const int color);
 
   CRect MapRenderToDroid(const CRect& srcRect);
