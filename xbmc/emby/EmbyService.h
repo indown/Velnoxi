@@ -29,8 +29,9 @@ namespace KODI::EMBY
  *
  * Skins learn about the server in use from properties of the home window: emby.server (its id,
  * empty when signed out), emby.servername, emby.username, emby.revision, which changes whenever
- * lists read from the server may have become stale, and emby.status, which is "offline" while
- * the server does not answer, "expired" once it no longer accepts the sign-in, and else empty.
+ * lists read from the server may have become stale, emby.status, which is "offline" while the
+ * server does not answer, "expired" once it no longer accepts the sign-in, and else empty, and
+ * emby.voice, which is "true" where the user can search by voice.
  */
 class CEmbyService
 {

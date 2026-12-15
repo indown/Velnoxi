@@ -130,7 +130,7 @@
       <browser_forward/>
       <browser_refresh/>
       <browser_stop/>
-      <browser_search/>
+      <browser_search>Emby.VoiceSearch</browser_search>
       <browser_favorites>ActivateWindow(FavouritesBrowser)</browser_favorites>
       <favorites>ActivateWindow(FavouritesBrowser)</favorites>
       <config>ActivateWindow(Settings)</config>

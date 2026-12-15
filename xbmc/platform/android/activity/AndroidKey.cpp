@@ -10,6 +10,7 @@
 
 #include "ServiceBroker.h"
 #include "XBMCApp.h"
+#include "emby/EmbyVoiceSearch.h"
 #include "input/keyboard/XBMC_keysym.h"
 #include "windowing/android/WinSystemAndroid.h"
 
@@ -223,7 +224,8 @@ bool CAndroidKey::onKeyboardEvent(AInputEvent *event)
     }
   }
 
-  if (sym == XBMCK_UNKNOWN && m_handleSearchKeys)
+  if (sym == XBMCK_UNKNOWN &&
+      (m_handleSearchKeys || KODI::EMBY::IsVoiceSearchAvailable()))
   {
     for (unsigned int index = 0; index < sizeof(SearchkeyMap) / sizeof(KeyMap); index++)
     {

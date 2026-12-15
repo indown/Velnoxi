@@ -9,7 +9,8 @@ set(SOURCES EmbyBuiltins.cpp
             EmbyServers.cpp
             EmbyService.cpp
             EmbySocket.cpp
-            EmbyTransport.cpp)
+            EmbyTransport.cpp
+            EmbyVoiceSearch.cpp)
 
 set(HEADERS EmbyBuiltins.h
             EmbyClient.h
@@ -22,6 +23,7 @@ set(HEADERS EmbyBuiltins.h
             EmbyServers.h
             EmbyService.h
             EmbySocket.h
-            EmbyTransport.h)
+            EmbyTransport.h
+            EmbyVoiceSearch.h)
 
 core_add_library(emby)

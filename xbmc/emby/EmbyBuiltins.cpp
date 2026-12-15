@@ -9,6 +9,7 @@
 #include "EmbyBuiltins.h"
 
 #include "EmbyService.h"
+#include "EmbyVoiceSearch.h"
 #include "ServiceBroker.h"
 #include "URL.h"
 #include "dialogs/GUIDialogBusy.h"
@@ -212,6 +213,15 @@ int SkipSegment(const std::vector<std::string>& params)
   return 0;
 }
 
+/*! \brief Search the server in use for what the user says.
+ *  \param params (ignored)
+ */
+int VoiceSearch(const std::vector<std::string>& params)
+{
+  StartVoiceSearch();
+  return 0;
+}
+
 using SetFlag = bool (CEmbyService::*)(const std::string&, const std::string&, bool);
 
 // The screen goes on while the server is told; its lists read the outcome once it has answered
@@ -317,6 +327,13 @@ int SetPlayed(const std::vector<std::string>& params)
 ///     Make one of the servers the user is signed in on the one in use.
 ///     @param[in] server                The id of the server\, as in emby://id/.
 ///   }
+///   \table_row2_l{
+///     <b>`Emby.VoiceSearch`</b>
+///     ,
+///     Listen to the user and show what the Emby server in use has for what was
+///     said. Property emby.voice of the home window is "true" where this works\,
+///     property emby.listening while the user may speak.
+///   }
 /// \table_end
 ///
 
@@ -329,5 +346,6 @@ CBuiltins::CommandMap CEmbyBuiltins::GetOperations() const
           {"emby.setfavourite", {"Mark an item as a favourite or no longer", 2, SetFavourite}},
           {"emby.setplayed", {"Mark an item as watched or not watched", 2, SetPlayed}},
           {"emby.setserver", {"Make an Emby server the one in use", 1, SetServer}},
-          {"emby.skipsegment", {"Leave the marked part of what is being played", 0, SkipSegment}}};
+          {"emby.skipsegment", {"Leave the marked part of what is being played", 0, SkipSegment}},
+          {"emby.voicesearch", {"Search an Emby server for what the user says", 0, VoiceSearch}}};
 }

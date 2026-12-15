@@ -9,6 +9,7 @@
 #include "EmbyService.h"
 
 #include "EmbyItems.h"
+#include "EmbyVoiceSearch.h"
 #include "FileItem.h"
 #include "ServiceBroker.h"
 #include "URL.h"
@@ -152,6 +153,7 @@ void CEmbyService::PublishActiveServer()
   home->SetProperty("emby.server", server.id);
   home->SetProperty("emby.servername", server.name);
   home->SetProperty("emby.username", server.userName);
+  home->SetProperty("emby.voice", IsVoiceSearchAvailable());
   m_status = Status::OK;
   home->SetProperty("emby.status", "");
   NotifyChanged();
