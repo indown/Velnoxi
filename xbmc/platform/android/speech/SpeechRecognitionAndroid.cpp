@@ -78,6 +78,7 @@ void CSpeechRecognitionAndroid::RegisterSpeechRecognitionListener(void* thiz)
       CJNISpeechRecognizer::createSpeechRecognizer(sra->m_context);
 
   std::unique_lock lock(sra->m_speechRecognitionListenersMutex);
+  sra->m_speechRecognitionListeners.back()->SetRecognizer(speechRecognizer);
   speechRecognizer.setRecognitionListener(*(sra->m_speechRecognitionListeners.back()));
   lock.unlock();
 

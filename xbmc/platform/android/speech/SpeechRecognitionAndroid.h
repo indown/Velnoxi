@@ -16,6 +16,7 @@
 #include <vector>
 
 class CJNIContext;
+class CSpeechRecognitionListenerAndroid;
 
 namespace jni
 {
@@ -43,5 +44,5 @@ private:
 
   const CJNIContext& m_context;
   CCriticalSection m_speechRecognitionListenersMutex;
-  std::vector<std::unique_ptr<jni::CJNIXBMCSpeechRecognitionListener>> m_speechRecognitionListeners;
+  std::vector<std::unique_ptr<CSpeechRecognitionListenerAndroid>> m_speechRecognitionListeners;
 };

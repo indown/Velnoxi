@@ -17,6 +17,7 @@
 #include <androidjni/ArrayList.h>
 #include <androidjni/Bundle.h>
 #include <androidjni/SpeechRecognizer.h>
+#include <androidjni/jutils-details.hpp>
 
 CSpeechRecognitionListenerAndroid::CSpeechRecognitionListenerAndroid(
     const std::shared_ptr<speech::ISpeechRecognitionListener>& listener,
@@ -27,6 +28,15 @@ CSpeechRecognitionListenerAndroid::CSpeechRecognitionListenerAndroid(
 
 CSpeechRecognitionListenerAndroid::~CSpeechRecognitionListenerAndroid()
 {
+  // Until it is destroyed a recognizer stays connected to the recognition service, and the system
+  // of Android 14 crashes when that service goes away with more than one of them connected
+  if (m_recognizer)
+    jni::call_method<void>(m_recognizer, "destroy", "()V");
+}
+
+void CSpeechRecognitionListenerAndroid::SetRecognizer(const CJNISpeechRecognizer& recognizer)
+{
+  m_recognizer = recognizer.get_raw();
 }
 
 void CSpeechRecognitionListenerAndroid::onReadyForSpeech(CJNIBundle bundle)

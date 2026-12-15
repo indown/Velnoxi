@@ -17,6 +17,7 @@ namespace speech
 class ISpeechRecognitionListener;
 }
 
+class CJNISpeechRecognizer;
 class ISpeechRecognitionCallback;
 
 class CSpeechRecognitionListenerAndroid : public jni::CJNIXBMCSpeechRecognitionListener
@@ -31,9 +32,13 @@ public:
   void onError(int error) override;
   void onResults(CJNIBundle bundle) override;
 
+  //! \brief Let go of the recognizer, too, once the listener has done its work
+  void SetRecognizer(const CJNISpeechRecognizer& recognizer);
+
 private:
   CSpeechRecognitionListenerAndroid() = delete;
 
   std::shared_ptr<speech::ISpeechRecognitionListener> m_listener;
   ISpeechRecognitionCallback& m_callback;
+  jni::jhobject m_recognizer;
 };
