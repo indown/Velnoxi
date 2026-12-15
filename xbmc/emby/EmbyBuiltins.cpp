@@ -10,12 +10,14 @@
 
 #include "EmbyService.h"
 #include "ServiceBroker.h"
+#include "URL.h"
 #include "dialogs/GUIDialogBusy.h"
 #include "dialogs/GUIDialogKaiToast.h"
 #include "guilib/GUIComponent.h"
 #include "guilib/GUIKeyboardFactory.h"
 #include "guilib/GUIWindowManager.h"
 #include "guilib/WindowIDs.h"
+#include "interfaces/builtins/Builtins.h"
 #include "jobs/JobManager.h"
 #include "messaging/helpers/DialogOKHelper.h"
 #include "resources/LocalizeStrings.h"
@@ -46,6 +48,18 @@ constexpr int HTTP_UNAUTHORIZED{401};
 void ShowHome()
 {
   CServiceBroker::GetGUI()->GetWindowManager().ActivateWindow(WINDOW_HOME, {}, true);
+}
+
+// The pages the Velnoxi skin has for what is on a server. They are told what to show through
+// properties of the home window, and Back leads home from them whatever was on screen before.
+constexpr auto PAGE_DETAILS{"1120"};
+constexpr auto PAGE_LIBRARY{"1121"};
+
+void ShowPage(const std::string& page)
+{
+  if (CServiceBroker::GetGUI()->GetWindowManager().GetActiveWindow() != WINDOW_HOME)
+    ShowHome();
+  CBuiltins::GetInstance().Execute("ActivateWindow(" + page + ")");
 }
 
 class CSignIn : public IRunnable
@@ -116,6 +130,45 @@ int Logout(const std::vector<std::string>& params)
 {
   CServiceBroker::GetEmbyService().SignOut(params[0]);
   ShowHome();
+  return 0;
+}
+
+/*! \brief Play or show what something outside of the interface asks for.
+ *  \param params The parameters.
+ *  \details params[0] = The path: item/<id> is played from where the user left it, details/<id>
+ *                       and series/<id> open the page of a film or a series, search/<text> the
+ *                       results of a search.
+ */
+int Open(const std::vector<std::string>& params)
+{
+  const CURL url{params[0]};
+  CEmbyService& service{CServiceBroker::GetEmbyService()};
+  const std::optional<Server> active{service.GetActiveServer()};
+  if (!active || (active->id != url.GetHostName() && !service.SetActiveServer(url.GetHostName())))
+  {
+    ShowHome();
+    return 0;
+  }
+
+  const std::vector<std::string> parts{StringUtils::Split(url.GetFileName(), '/', 2)};
+  const std::string& node{parts[0]};
+  const std::string what{parts.size() > 1 ? CURL::Decode(parts[1]) : ""};
+  if (node == "item")
+  {
+    CBuiltins::GetInstance().Execute("PlayMedia(" + StringUtils::Paramify(params[0]) + ",resume)");
+  }
+  else if (node == "details" || node == "series")
+  {
+    service.Publish("vx.id", what);
+    service.Publish("vx.kind", node == "series" ? "series" : "movie");
+    ShowPage(PAGE_DETAILS);
+  }
+  else if (node == "search")
+  {
+    CBuiltins::GetInstance().Execute("Skin.SetString(vx.search," + StringUtils::Paramify(what) + ")");
+    service.Publish("vx.library", "search");
+    ShowPage(PAGE_LIBRARY);
+  }
   return 0;
 }
 
@@ -221,6 +274,16 @@ int SetPlayed(const std::vector<std::string>& params)
 ///     @param[in] server                The id of the server\, as in emby://id/.
 ///   }
 ///   \table_row2_l{
+///     <b>`Emby.Open(path)`</b>
+///     ,
+///     Play or show what something outside of the interface asks for\, like the
+///     home screen of a TV: emby://server/item/id is played from where the user
+///     left it\, emby://server/details/id and emby://server/series/id open the
+///     page of a film or a series\, emby://server/search/text the results of a
+///     search.
+///     @param[in] path                  The path.
+///   }
+///   \table_row2_l{
 ///     <b>`Emby.Refresh`</b>
 ///     ,
 ///     Ask the Emby server in use whether it is there\, and read its lists again.
@@ -261,6 +324,7 @@ CBuiltins::CommandMap CEmbyBuiltins::GetOperations() const
 {
   return {{"emby.login", {"Sign in on an Emby server", 0, Login}},
           {"emby.logout", {"Sign out of an Emby server", 1, Logout}},
+          {"emby.open", {"Play or show what is below an emby:// path", 1, Open}},
           {"emby.refresh", {"Read the lists of the Emby server in use again", 0, Refresh}},
           {"emby.setfavourite", {"Mark an item as a favourite or no longer", 2, SetFavourite}},
           {"emby.setplayed", {"Mark an item as watched or not watched", 2, SetPlayed}},

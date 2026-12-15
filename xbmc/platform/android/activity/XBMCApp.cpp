@@ -1389,6 +1389,14 @@ void CXBMCApp::onNewIntent(CJNIIntent intent)
     CLog::Log(LOGDEBUG, "-- targetFile: {}", targetFile);
 
     CURL targeturl(targetFile);
+    if (targeturl.IsProtocol("emby"))
+    {
+      CServiceBroker::GetAppMessenger()->PostMsg(
+          TMSG_EXECUTE_BUILT_IN, -1, -1, nullptr,
+          "Emby.Open(" + StringUtils::Paramify(targetFile) + ")");
+      return;
+    }
+
     std::string value;
     if (action == CJNIIntent::ACTION_GET_CONTENT ||
         (targeturl.GetOption("showinfo", value) && value == "true"))
