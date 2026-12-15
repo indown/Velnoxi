@@ -64,10 +64,9 @@ python: | xbmc/assets
 	cd xbmc/assets/python@PYTHON_VERSION@/lib/python@PYTHON_VERSION@/; rm -rf test config config-@PYTHON_VERSION@ lib-dynload ; find . -name "*.so" -exec rm -f {} \;
 
 res:
-	mkdir -p xbmc/res xbmc/res/values xbmc/res/xml
+	mkdir -p xbmc/res xbmc/res/values xbmc/res/xml xbmc/res/drawable-nodpi
 	cp -rfp media/mipmap-* xbmc/res/
-	cp -fp $(CMAKE_SOURCE_DIR)/media/applaunch_screen.png xbmc/res/drawable/
-	cp -fp $(CMAKE_SOURCE_DIR)/media/applaunch_screen.png xbmc/res/drawable-xxxhdpi/
+	cp -fp $(CMAKE_SOURCE_DIR)/media/applaunch_screen.png xbmc/res/drawable-nodpi/
 	cp xbmc/strings.xml xbmc/res/values/
 	cp xbmc/colors.xml xbmc/res/values/
 	cp xbmc/searchable.xml xbmc/res/xml/
@@ -111,8 +110,7 @@ apk-clean:
 	rm -rf xbmc/obj
 	rm -rf xbmc/res/values
 	rm -rf xbmc/res/mipmap-*
-	rm -f xbmc/res/drawable/applaunch_screen.png
-	rm -f xbmc/res/drawable-xxxhdpi/applaunch_screen.png
+	rm -rf xbmc/res/drawable-nodpi
 	rm -rf assets
 
 .PHONY: force libs assets python sharedapk res package

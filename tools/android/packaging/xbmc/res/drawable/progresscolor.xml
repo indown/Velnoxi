@@ -5,11 +5,7 @@
         <shape>
             <corners android:radius="5dip" />
 
-            <gradient
-                android:angle="270"
-                android:endColor="#0E5A91"
-                android:startColor="@color/principal_color"
-                />
+            <solid android:color="#24FFFFFF" />
         </shape>
     </item>
     <item android:id="@android:id/progress">
@@ -18,9 +14,9 @@
                 <corners android:radius="5dip" />
 
                 <gradient
-                    android:angle="270"
-                    android:endColor="@color/principal_color"
-                    android:startColor="#E5F7FF" />
+                    android:angle="0"
+                    android:endColor="#9E73FF"
+                    android:startColor="#5CDBFF" />
             </shape>
         </clip>
     </item>

@@ -8,14 +8,17 @@
       android:pathData="M0,0h256v256h-256z"
       android:strokeWidth="0">
     <aapt:attr name="android:fillColor">
-      <gradient 
+      <gradient
           android:startX="128"
-          android:startY="0"
+          android:startY="42"
           android:endX="128"
-          android:endY="256"
+          android:endY="214"
           android:type="linear">
-        <item android:offset="0.1" android:color="#FFFFFFFF"/>
-        <item android:offset="0.9" android:color="#FFDEDEDE"/>
+        <item android:offset="0" android:color="#FF424D75"/>
+        <item android:offset="0.1125" android:color="#FF333D65"/>
+        <item android:offset="0.225" android:color="#FF282F54"/>
+        <item android:offset="0.45" android:color="#FF1B223F"/>
+        <item android:offset="1" android:color="#FF0A0D1C"/>
       </gradient>
     </aapt:attr>
   </path>
