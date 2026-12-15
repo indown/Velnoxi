@@ -7,6 +7,7 @@ import android.net.Uri;
 import android.util.Log;
 
 import @APP_PACKAGE@.XBMCJsonRPC;
+import @APP_PACKAGE@.emby.EmbySearch;
 
 public class XBMCMediaContentProvider extends XBMCContentProvider
 {
@@ -48,7 +49,8 @@ public class XBMCMediaContentProvider extends XBMCContentProvider
       try {
         limit = Integer.parseInt(uri.getQueryParameter("limit"));
       } catch (Exception e) {}
-      return mJsonRPC.getSuggestions(query, limit);
+      Cursor found = EmbySearch.suggest(getContext(), query, limit);
+      return found != null ? found : mJsonRPC.getSuggestions(query, limit);
 
     default:
       throw new IllegalArgumentException("Unknown Uri: " + uri);

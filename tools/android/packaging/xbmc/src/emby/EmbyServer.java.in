@@ -82,6 +82,13 @@ final class EmbyServer
                     "Fields", "Overview,UserDataLastPlayedDate");
   }
 
+  /** The films and series a search finds. */
+  JsonArray search(String term, int limit) throws IOException
+  {
+    return getItems("Items", "SearchTerm", term, "IncludeItemTypes", "Movie,Series",
+                    "Limit", String.valueOf(limit), "Fields", "ProductionYear");
+  }
+
   private JsonArray getItems(String list, String... parameters) throws IOException
   {
     Uri.Builder url = Uri.parse(mAddress + "/emby/Users/" + mUserId + "/" + list).buildUpon();

@@ -1,0 +1,95 @@
+/*
+ *  Copyright (C) 2026 Velnoxi contributors
+ *  This file is part of Velnoxi, a fork of Kodi - https://kodi.tv
+ *
+ *  SPDX-License-Identifier: GPL-2.0-or-later
+ *  See LICENSES/README.md for more information.
+ */
+
+package @APP_PACKAGE@.emby;
+
+import android.app.SearchManager;
+import android.content.Context;
+import android.content.Intent;
+import android.database.Cursor;
+import android.database.MatrixCursor;
+import android.net.Uri;
+import android.provider.BaseColumns;
+import android.util.Log;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+
+import java.io.IOException;
+
+/** Lets the search of the TV look through the Emby server in use. */
+public final class EmbySearch
+{
+  private static final String TAG = "@APP_NAME@";
+
+  private static final int IMAGE_WIDTH = 400;
+  private static final long TICKS_PER_MS = 10000;
+
+  private static final String[] COLUMNS = {BaseColumns._ID,
+                                           SearchManager.SUGGEST_COLUMN_TEXT_1,
+                                           SearchManager.SUGGEST_COLUMN_RESULT_CARD_IMAGE,
+                                           SearchManager.SUGGEST_COLUMN_PRODUCTION_YEAR,
+                                           SearchManager.SUGGEST_COLUMN_DURATION,
+                                           SearchManager.SUGGEST_COLUMN_INTENT_ACTION,
+                                           SearchManager.SUGGEST_COLUMN_INTENT_DATA};
+
+  private EmbySearch() {}
+
+  /** @return the films and series found, null if no server could be asked */
+  public static Cursor suggest(Context context, String term, int limit)
+  {
+    try
+    {
+      EmbyServer server = EmbyServer.getInUse(context);
+      if (server == null)
+        return null;
+
+      MatrixCursor found = new MatrixCursor(COLUMNS);
+      for (JsonElement element : server.search(term, limit))
+      {
+        JsonObject item = element.getAsJsonObject();
+        String id = EmbyServer.getString(item, "Id");
+        boolean series = EmbyServer.getString(item, "Type").equals("Series");
+        String poster = EmbyServer.getString(item.getAsJsonObject("ImageTags"), "Primary");
+        found.addRow(new Object[] {id,
+                                   EmbyServer.getString(item, "Name"),
+                                   server.getImage(id, "Primary", poster, IMAGE_WIDTH),
+                                   EmbyServer.getLong(item, "ProductionYear"),
+                                   EmbyServer.getLong(item, "RunTimeTicks") / TICKS_PER_MS,
+                                   Intent.ACTION_VIEW,
+                                   getPage(server, series ? "series" : "details", id)});
+      }
+      return found;
+    }
+    catch (IOException | RuntimeException e)
+    {
+      Log.w(TAG, "EmbySearch: No answer: " + e);
+      return null;
+    }
+  }
+
+  /** @return the page that shows everything a search finds, null if there is no server to ask */
+  public static Uri getResultsPage(Context context, String term)
+  {
+    try
+    {
+      EmbyServer server = EmbyServer.getInUse(context);
+      return server == null || term == null ? null : getPage(server, "search", term);
+    }
+    catch (IOException e)
+    {
+      return null;
+    }
+  }
+
+  private static Uri getPage(EmbyServer server, String list, String what)
+  {
+    return new Uri.Builder().scheme("emby").authority(server.getId())
+        .appendPath(list).appendPath(what).build();
+  }
+}
