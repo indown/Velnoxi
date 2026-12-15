@@ -339,19 +339,35 @@
 		<value condition="!String.IsEmpty(Container(62).ListItem.Property(emby.subtitlename))">$INFO[Container(62).ListItem.Property(emby.subtitlename)]$INFO[Container(62).ListItem.Property(emby.subtitleformat),　]</value>
 		<value>$LOCALIZE[231]</value>
 	</variable>
-	<!-- The versions of a film. A series has none, and a list asks for what it shows even while
-	     the group it is in is hidden. -->
+	<!-- What only a film or only a series has. A list asks for its content even while the group it
+	     is in is hidden, so it is given none on the page of the other kind. -->
 	<variable name="VxDVersionsPath">
 		<value condition="!String.IsEqual(Window(home).Property(vx.kind),series)">emby://$INFO[Window(home).Property(emby.server)]/versions/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</value>
 		<value></value>
 	</variable>
+	<variable name="VxDPeoplePath">
+		<value condition="!String.IsEqual(Window(home).Property(vx.kind),series)">emby://$INFO[Window(home).Property(emby.server)]/people/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</value>
+		<value></value>
+	</variable>
+	<variable name="VxDSimilarPath">
+		<value condition="!String.IsEqual(Window(home).Property(vx.kind),series)">emby://$INFO[Window(home).Property(emby.server)]/similar/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</value>
+		<value></value>
+	</variable>
+	<variable name="VxDNextUpPath">
+		<value condition="String.IsEqual(Window(home).Property(vx.kind),series)">emby://$INFO[Window(home).Property(emby.server)]/nextup/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</value>
+		<value></value>
+	</variable>
+	<variable name="VxDSeasonsPath">
+		<value condition="String.IsEqual(Window(home).Property(vx.kind),series)">emby://$INFO[Window(home).Property(emby.server)]/series/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</value>
+		<value></value>
+	</variable>
 	<!-- The sound tracks and the subtitles of the version the list rests on; nothing until it is known -->
 	<variable name="VxDAudioPath">
-		<value condition="!String.IsEmpty(Container(62).ListItem.Property(emby.source))">emby://$INFO[Window(home).Property(emby.server)]/audio/$INFO[Window(home).Property(vx.id)]/$INFO[Container(62).ListItem.Property(emby.source)]/?rev=$INFO[Window(home).Property(emby.revision)]</value>
+		<value condition="!String.IsEqual(Window(home).Property(vx.kind),series) + !String.IsEmpty(Container(62).ListItem.Property(emby.source))">emby://$INFO[Window(home).Property(emby.server)]/audio/$INFO[Window(home).Property(vx.id)]/$INFO[Container(62).ListItem.Property(emby.source)]/?rev=$INFO[Window(home).Property(emby.revision)]</value>
 		<value></value>
 	</variable>
 	<variable name="VxDSubtitlesPath">
-		<value condition="!String.IsEmpty(Container(62).ListItem.Property(emby.source))">emby://$INFO[Window(home).Property(emby.server)]/subtitles/$INFO[Window(home).Property(vx.id)]/$INFO[Container(62).ListItem.Property(emby.source)]/?rev=$INFO[Window(home).Property(emby.revision)]</value>
+		<value condition="!String.IsEqual(Window(home).Property(vx.kind),series) + !String.IsEmpty(Container(62).ListItem.Property(emby.source))">emby://$INFO[Window(home).Property(emby.server)]/subtitles/$INFO[Window(home).Property(vx.id)]/$INFO[Container(62).ListItem.Property(emby.source)]/?rev=$INFO[Window(home).Property(emby.revision)]</value>
 		<value></value>
 	</variable>
 	<variable name="VxDPickTitle">
@@ -532,7 +548,7 @@
 	</variable>
 	<!-- The episodes of the season the season list rests on; nothing until there is one -->
 	<variable name="VxDEpisodesPath">
-		<value condition="!String.IsEmpty(Container(8230).ListItem.FolderPath)">$INFO[Container(8230).ListItem.FolderPath]?rev=$INFO[Window(home).Property(emby.revision)]</value>
+		<value condition="String.IsEqual(Window(home).Property(vx.kind),series) + !String.IsEmpty(Container(8230).ListItem.FolderPath)">$INFO[Container(8230).ListItem.FolderPath]?rev=$INFO[Window(home).Property(emby.revision)]</value>
 		<value></value>
 	</variable>
 	<variable name="VxEpisodeSubtitle">

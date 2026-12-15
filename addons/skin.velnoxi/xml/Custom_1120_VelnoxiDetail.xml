@@ -84,7 +84,7 @@
 			<height>100</height>
 			<itemlayout width="100" height="100" />
 			<focusedlayout width="100" height="100" />
-			<content>emby://$INFO[Window(home).Property(emby.server)]/nextup/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</content>
+			<content>$VAR[VxDNextUpPath]</content>
 			<visible>String.IsEqual(Window(home).Property(vx.kind),series)</visible>
 		</control>
 		<control type="label" id="8291">
@@ -423,7 +423,7 @@
 						</control>
 					</focusedlayout>
 					<onclick>noop</onclick>
-					<content>emby://$INFO[Window(home).Property(emby.server)]/people/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</content>
+					<content>$VAR[VxDPeoplePath]</content>
 				</control>
 				<control type="label">
 					<left>96</left>
@@ -471,7 +471,7 @@
 					<onclick>ClearProperty(vx.choice,home)</onclick>
 					<onclick>SetProperty(vx.id,$INFO[ListItem.Property(emby.id)],home)</onclick>
 					<onclick>SetFocus(8201)</onclick>
-					<content>emby://$INFO[Window(home).Property(emby.server)]/similar/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</content>
+					<content>$VAR[VxDSimilarPath]</content>
 				</control>
 			</control>
 		</control>
@@ -637,7 +637,7 @@
 							<visible>Control.HasFocus(8230)</visible>
 						</control>
 					</focusedlayout>
-					<content>emby://$INFO[Window(home).Property(emby.server)]/series/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</content>
+					<content>$VAR[VxDSeasonsPath]</content>
 				</control>
 			</control>
 
