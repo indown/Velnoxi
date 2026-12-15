@@ -9,6 +9,7 @@
 #pragma once
 
 #include "EmbyClient.h"
+#include "EmbyLiveUpdates.h"
 #include "EmbyPlayback.h"
 #include "EmbyServers.h"
 #include "EmbyTransport.h"
@@ -43,8 +44,11 @@ public:
   //! \brief Make another of the servers the user is signed in on the one in use.
   bool SetActiveServer(const std::string& serverId);
 
-  //! \brief Let lists that show what is on the server read it again.
-  void NotifyChanged();
+  /*!
+   * \brief Let lists that show what is on the server read it again.
+   * \param ownItemId the item, if it was changed from here
+   */
+  void NotifyChanged(const std::string& ownItemId = "");
 
   //! \brief Tell skins something through a property of the home window.
   void Publish(const std::string& property, const std::string& value);
@@ -91,6 +95,7 @@ private:
   CCurlTransport m_curl;
   CObservedTransport m_transport;
   CEmbyServers m_servers;
+  CEmbyLiveUpdates m_liveUpdates;
   CEmbyPlaybackReporter m_playbackReporter;
 };
 

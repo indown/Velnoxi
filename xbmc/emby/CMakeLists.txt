@@ -3,10 +3,12 @@ set(SOURCES EmbyBuiltins.cpp
             EmbyDirectory.cpp
             EmbyFile.cpp
             EmbyItems.cpp
+            EmbyLiveUpdates.cpp
             EmbyPlayback.cpp
             EmbySegments.cpp
             EmbyServers.cpp
             EmbyService.cpp
+            EmbySocket.cpp
             EmbyTransport.cpp)
 
 set(HEADERS EmbyBuiltins.h
@@ -14,10 +16,12 @@ set(HEADERS EmbyBuiltins.h
             EmbyDirectory.h
             EmbyFile.h
             EmbyItems.h
+            EmbyLiveUpdates.h
             EmbyPlayback.h
             EmbySegments.h
             EmbyServers.h
             EmbyService.h
+            EmbySocket.h
             EmbyTransport.h)
 
 core_add_library(emby)

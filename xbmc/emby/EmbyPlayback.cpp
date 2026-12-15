@@ -701,6 +701,6 @@ void CEmbyPlaybackReporter::SendQueued()
 
     // only now does the server know the new resume point
     if (report.path == STOPPED_PATH)
-      m_service.NotifyChanged();
+      m_service.NotifyChanged(report.body["ItemId"].asString());
   }
 }

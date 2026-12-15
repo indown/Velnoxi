@@ -39,6 +39,7 @@ CGUIWindow* GetHomeWindow()
 CEmbyService::CEmbyService()
   : m_transport(m_curl, [this](const std::string& url, int status) { OnAnswer(url, status); }),
     m_servers("special://profile/emby.json"),
+    m_liveUpdates(*this),
     m_playbackReporter(*this)
 {
   PublishActiveServer();
@@ -92,7 +93,7 @@ bool CEmbyService::SetFavourite(const std::string& serverId,
   const std::optional<CEmbyClient> client{GetClient(serverId)};
   if (!client || !KODI::EMBY::SetFavourite(*client, itemId, favourite))
     return false;
-  NotifyChanged();
+  NotifyChanged(itemId);
   return true;
 }
 
@@ -101,7 +102,7 @@ bool CEmbyService::SetPlayed(const std::string& serverId, const std::string& ite
   const std::optional<CEmbyClient> client{GetClient(serverId)};
   if (!client || !KODI::EMBY::SetPlayed(*client, itemId, played))
     return false;
-  NotifyChanged();
+  NotifyChanged(itemId);
   return true;
 }
 
@@ -113,8 +114,10 @@ bool CEmbyService::SetActiveServer(const std::string& serverId)
   return true;
 }
 
-void CEmbyService::NotifyChanged()
+void CEmbyService::NotifyChanged(const std::string& ownItemId /* = "" */)
 {
+  if (!ownItemId.empty())
+    m_liveUpdates.ExpectOwnChange(ownItemId);
   if (CGUIWindow * home{GetHomeWindow()})
     home->SetProperty("emby.revision", ++m_revision);
 }
@@ -138,11 +141,14 @@ void CEmbyService::Refresh()
 
 void CEmbyService::PublishActiveServer()
 {
+  const std::optional<Server> active{m_servers.GetActive()};
+  m_liveUpdates.Follow(active ? GetLiveUrl(*active, GetDevice()) : "");
+
   CGUIWindow* home{GetHomeWindow()};
   if (!home)
     return;
 
-  const Server server{m_servers.GetActive().value_or(Server{})};
+  const Server server{active.value_or(Server{})};
   home->SetProperty("emby.server", server.id);
   home->SetProperty("emby.servername", server.name);
   home->SetProperty("emby.username", server.userName);
