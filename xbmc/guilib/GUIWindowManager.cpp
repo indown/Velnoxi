@@ -151,6 +151,8 @@ constexpr int MAX_BUFFER_AGE = 10;
 #include "peripherals/dialogs/GUIDialogPeripherals.h"
 #include "peripherals/dialogs/GUIDialogPeripheralSettings.h"
 
+#include "emby/GUIDialogEmbyLogin.h"
+
 /* Game related include files */
 #include "cores/RetroPlayer/guiwindows/GameWindowFullScreen.h"
 #include "games/agents/windows/GUIAgentWindow.h"
@@ -371,6 +373,7 @@ void CGUIWindowManager::CreateWindows()
   Add(new GAME::CDialogGameLeaderboardEntries);
   Add(new GAME::CDialogGameIndicators);
   Add(new GAME::CDialogGameCheats);
+  Add(new EMBY::CGUIDialogEmbyLogin);
   Add(new RETRO::CGameWindowFullScreen);
 }
 
@@ -503,6 +506,7 @@ bool CGUIWindowManager::DestroyWindows()
     DestroyWindow(WINDOW_DIALOG_GAME_INDICATORS);
     DestroyWindow(WINDOW_DIALOG_GAME_ACHIEVEMENTS);
     DestroyWindow(WINDOW_DIALOG_GAME_CHEATS);
+    DestroyWindow(WINDOW_DIALOG_EMBY_LOGIN);
     DestroyWindow(WINDOW_FULLSCREEN_GAME);
 
     Remove(WINDOW_SETTINGS_SERVICE);

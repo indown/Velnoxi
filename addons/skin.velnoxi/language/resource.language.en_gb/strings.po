@@ -1145,3 +1145,23 @@ msgstr ""
 msgctxt "#31933"
 msgid "Say a title"
 msgstr ""
+
+msgctxt "#31934"
+msgid "192.168.1.10:8096 or https://…"
+msgstr ""
+
+msgctxt "#31935"
+msgid "Enter the address of the server first"
+msgstr ""
+
+msgctxt "#31936"
+msgid "Enter your username first"
+msgstr ""
+
+msgctxt "#31937"
+msgid "Nothing answers at this address. Check it, and that the server is running."
+msgstr ""
+
+msgctxt "#31938"
+msgid "The username or the password is wrong"
+msgstr ""

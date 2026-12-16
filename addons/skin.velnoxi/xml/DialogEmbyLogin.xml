@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Signing in on a server -->
+<window type="dialog" id="10900">
+	<defaultcontrol always="true">2</defaultcontrol>
+	<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="vx_night">colors/white.png</texture>
+		</control>
+		<control type="image">
+			<left>800</left>
+			<top>188</top>
+			<width>320</width>
+			<height>88</height>
+			<aspectratio>keep</aspectratio>
+			<texture>special://xbmc/media/vendor_logo.png</texture>
+		</control>
+		<control type="label">
+			<top>306</top>
+			<width>1920</width>
+			<height>40</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<font>vx_27</font>
+			<textcolor>vx_mid</textcolor>
+			<label>$VAR[VxLoginTitle]</label>
+		</control>
+		<include content="VxLoginField">
+			<param name="id" value="2"/>
+			<param name="top" value="394"/>
+			<param name="label" value="$LOCALIZE[1009]"/>
+			<param name="example" value="$LOCALIZE[31934]"/>
+			<param name="up" value="6"/>
+			<param name="down" value="3"/>
+		</include>
+		<include content="VxLoginField">
+			<param name="id" value="3"/>
+			<param name="top" value="494"/>
+			<param name="label" value="$LOCALIZE[20142]"/>
+			<param name="up" value="2"/>
+			<param name="down" value="4"/>
+		</include>
+		<include content="VxLoginField">
+			<param name="id" value="4"/>
+			<param name="top" value="594"/>
+			<param name="label" value="$LOCALIZE[733]"/>
+			<param name="up" value="3"/>
+			<param name="down" value="5"/>
+			<param name="password" value="true"/>
+		</include>
+		<control type="label">
+			<top>694</top>
+			<width>1920</width>
+			<height>40</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<font>vx_24</font>
+			<textcolor>vx_gold</textcolor>
+			<label>$VAR[VxLoginError]</label>
+		</control>
+		<control type="button" id="5">
+			<left>820</left>
+			<top>754</top>
+			<width>280</width>
+			<include>VxPillButton</include>
+			<label>$LOCALIZE[31923]</label>
+			<onup>4</onup>
+		</control>
+
+		<!-- the way to the settings, as long as there is no home screen to take it from -->
+		<control type="button" id="6">
+			<left>1684</left>
+			<top>46</top>
+			<width>140</width>
+			<height>64</height>
+			<texturefocus border="32">velnoxi/focus-64.png</texturefocus>
+			<texturenofocus />
+			<font>vx_27m</font>
+			<textcolor>vx_mid</textcolor>
+			<focusedcolor>vx_ink</focusedcolor>
+			<align>center</align>
+			<aligny>center</aligny>
+			<label>$LOCALIZE[5]</label>
+			<ondown>2</ondown>
+			<onclick>Dialog.Close(embylogin,true)</onclick>
+			<onclick>ActivateWindow(Settings)</onclick>
+		</control>
+	</controls>
+</window>

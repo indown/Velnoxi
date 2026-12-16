@@ -987,3 +987,23 @@ msgstr "版本"
 msgctxt "#31933"
 msgid "Say a title"
 msgstr "请说出片名"
+
+msgctxt "#31934"
+msgid "192.168.1.10:8096 or https://…"
+msgstr "192.168.1.10:8096 或 https://…"
+
+msgctxt "#31935"
+msgid "Enter the address of the server first"
+msgstr "请先填写服务器地址"
+
+msgctxt "#31936"
+msgid "Enter your username first"
+msgstr "请先填写用户名"
+
+msgctxt "#31937"
+msgid "Nothing answers at this address. Check it, and that the server is running."
+msgstr "这个地址连不上，请检查有没有填错、服务器是否已经打开"
+
+msgctxt "#31938"
+msgid "The username or the password is wrong"
+msgstr "用户名或密码不对"

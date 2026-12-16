@@ -72,6 +72,96 @@
 		<value>$LOCALIZE[31929]</value>
 	</variable>
 
+	<variable name="VxLoginTitle">
+		<value condition="String.IsEqual(Window(home).Property(emby.status),expired)">$LOCALIZE[31928]</value>
+		<value>$LOCALIZE[31922]</value>
+	</variable>
+	<variable name="VxLoginError">
+		<value condition="String.IsEqual(Window.Property(error),address)">$LOCALIZE[31935]</value>
+		<value condition="String.IsEqual(Window.Property(error),user)">$LOCALIZE[31936]</value>
+		<value condition="String.IsEqual(Window.Property(error),unreachable)">$LOCALIZE[31937]</value>
+		<value condition="String.IsEqual(Window.Property(error),denied)">$LOCALIZE[31938]</value>
+		<value></value>
+	</variable>
+	<!-- A line to type in, with its name in front; white under focus like a button -->
+	<include name="VxLoginField">
+		<param name="password">false</param>
+		<param name="example"></param>
+		<definition>
+			<control type="group">
+				<left>530</left>
+				<top>$PARAM[top]</top>
+				<control type="image">
+					<width>860</width>
+					<height>84</height>
+					<texture border="42">velnoxi/btn-84.png</texture>
+					<visible>!Control.HasFocus($PARAM[id])</visible>
+				</control>
+				<control type="image">
+					<width>860</width>
+					<height>84</height>
+					<texture border="42">velnoxi/btn-84-focus.png</texture>
+					<visible>Control.HasFocus($PARAM[id])</visible>
+				</control>
+				<control type="label">
+					<left>42</left>
+					<width>210</width>
+					<height>84</height>
+					<aligny>center</aligny>
+					<font>vx_27</font>
+					<textcolor>vx_lo</textcolor>
+					<label>$PARAM[label]</label>
+					<visible>!Control.HasFocus($PARAM[id])</visible>
+				</control>
+				<control type="label">
+					<left>42</left>
+					<width>210</width>
+					<height>84</height>
+					<aligny>center</aligny>
+					<font>vx_27</font>
+					<textcolor>990A0D16</textcolor>
+					<label>$PARAM[label]</label>
+					<visible>Control.HasFocus($PARAM[id])</visible>
+				</control>
+				<control type="label">
+					<left>268</left>
+					<width>552</width>
+					<height>84</height>
+					<aligny>center</aligny>
+					<font>vx_27</font>
+					<textcolor>3DFFFFFF</textcolor>
+					<label>$PARAM[example]</label>
+					<visible>!Control.HasFocus($PARAM[id]) + String.IsEmpty(Control.GetLabel($PARAM[id]).index(1))</visible>
+				</control>
+				<control type="label">
+					<left>268</left>
+					<width>552</width>
+					<height>84</height>
+					<aligny>center</aligny>
+					<font>vx_27</font>
+					<textcolor>660A0D16</textcolor>
+					<label>$PARAM[example]</label>
+					<visible>Control.HasFocus($PARAM[id]) + String.IsEmpty(Control.GetLabel($PARAM[id]).index(1))</visible>
+				</control>
+				<control type="edit" id="$PARAM[id]">
+					<left>260</left>
+					<width>560</width>
+					<height>84</height>
+					<texturefocus />
+					<texturenofocus />
+					<font>vx_28m</font>
+					<textcolor>vx_hi</textcolor>
+					<focusedcolor>vx_ink</focusedcolor>
+					<aligny>center</aligny>
+					<label></label>
+					<password>$PARAM[password]</password>
+					<onup>$PARAM[up]</onup>
+					<ondown>$PARAM[down]</ondown>
+				</control>
+			</control>
+		</definition>
+	</include>
+
 	<!-- What a list of server items does on a click: show the item, an episode within its series. -->
 	<include name="VxOpenDetail">
 		<onclick condition="String.IsEqual(ListItem.DBTYPE,episode)">SetProperty(vx.id,$INFO[ListItem.Property(emby.seriesid)],home)</onclick>

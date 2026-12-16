@@ -13,19 +13,14 @@
 #include "ServiceBroker.h"
 #include "URL.h"
 #include "dialogs/GUIDialogBusy.h"
-#include "dialogs/GUIDialogKaiToast.h"
 #include "guilib/GUIComponent.h"
-#include "guilib/GUIKeyboardFactory.h"
 #include "guilib/GUIWindowManager.h"
 #include "guilib/WindowIDs.h"
 #include "interfaces/builtins/Builtins.h"
 #include "jobs/JobManager.h"
-#include "messaging/helpers/DialogOKHelper.h"
-#include "resources/LocalizeStrings.h"
-#include "resources/ResourcesComponent.h"
+#include "messaging/ApplicationMessenger.h"
 #include "threads/IRunnable.h"
 #include "utils/StringUtils.h"
-#include "utils/Variant.h"
 
 #include <optional>
 #include <string>
@@ -36,15 +31,6 @@ using namespace KODI::EMBY;
 
 namespace
 {
-constexpr int LABEL_SERVER_ADDRESS{1009};
-constexpr int LABEL_USERNAME{20142};
-constexpr int LABEL_PASSWORD{733};
-constexpr int LABEL_UNABLE_TO_CONNECT{1001};
-constexpr int LABEL_INCORRECT_USER_PASSWORD{35265};
-constexpr int LABEL_LOGGED_IN_AS{35295};
-
-constexpr int HTTP_UNAUTHORIZED{401};
-
 // Everything on screen belongs to the server that was in use: start over from the home window
 void ShowHome()
 {
@@ -63,63 +49,15 @@ void ShowPage(const std::string& page)
   CBuiltins::GetInstance().Execute("ActivateWindow(" + page + ")");
 }
 
-class CSignIn : public IRunnable
-{
-public:
-  CSignIn(const std::string& address, const std::string& userName, const std::string& password)
-    : m_address(address),
-      m_userName(userName),
-      m_password(password)
-  {
-  }
-
-  void Run() override
-  {
-    m_status = CServiceBroker::GetEmbyService().SignIn(m_address, m_userName, m_password, m_server);
-  }
-
-  int m_status{0};
-  Server m_server;
-
-private:
-  const std::string& m_address;
-  const std::string& m_userName;
-  const std::string& m_password;
-};
-
-/*! \brief Ask for a server, a user and a password, and sign in.
- *  \param params (ignored)
+/*! \brief Open the page for signing in on a server.
+ *  \param params The parameters.
+ *  \details params[0] = The id of a server the user is to sign in on again (optional).
  */
 int Login(const std::vector<std::string>& params)
 {
-  std::string address;
-  std::string userName;
-  std::string password;
-  if (!CGUIKeyboardFactory::ShowAndGetInput(address, CVariant{LABEL_SERVER_ADDRESS}, false) ||
-      !CGUIKeyboardFactory::ShowAndGetInput(userName, CVariant{LABEL_USERNAME}, false) ||
-      !CGUIKeyboardFactory::ShowAndGetInput(password, CVariant{LABEL_PASSWORD}, true, true))
-    return 0;
-
-  // the server may take its time to answer, which must not freeze the screen
-  CSignIn signIn{address, userName, password};
-  CGUIDialogBusy::Wait(&signIn, 100, false);
-
-  if (signIn.m_status == HTTP_OK)
-  {
-    const std::string& loggedInAs{
-        CServiceBroker::GetResourcesComponent().GetLocalizeStrings().Get(LABEL_LOGGED_IN_AS)};
-    CGUIDialogKaiToast::QueueNotification(
-        CGUIDialogKaiToast::Info, signIn.m_server.name,
-        StringUtils::Format(loggedInAs, signIn.m_server.userName));
-    ShowHome();
-  }
-  else
-  {
-    MESSAGING::HELPERS::ShowOKDialogText(CVariant{"Emby"},
-                                         CVariant{signIn.m_status == HTTP_UNAUTHORIZED
-                                                      ? LABEL_INCORRECT_USER_PASSWORD
-                                                      : LABEL_UNABLE_TO_CONNECT});
-  }
+  // not at once, because the home window asks for it while it is being opened itself
+  CServiceBroker::GetAppMessenger()->PostMsg(TMSG_GUI_ACTIVATE_WINDOW, WINDOW_DIALOG_EMBY_LOGIN, 0,
+                                             nullptr, "", params);
   return 0;
 }
 
@@ -271,11 +209,12 @@ int SetPlayed(const std::vector<std::string>& params)
 ///     Function,
 ///     Description }
 ///   \table_row2_l{
-///     <b>`Emby.Login`</b>
+///     <b>`Emby.Login([server])`</b>
 ///     ,
-///     Ask for the address of an Emby server\, a user name and a password\, and
-///     sign in. The server then shows up below emby:// and the home window
-///     opens afresh\, as it does after the two commands below.
+///     Open the page for signing in on an Emby server. The server then shows up
+///     below emby:// and the home window opens afresh\, as it does after the two
+///     commands below.
+///     @param[in] server                The id of a server to sign in on again (optional).
 ///   }
 ///   \table_row2_l{
 ///     <b>`Emby.Logout(server)`</b>

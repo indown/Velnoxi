@@ -3,6 +3,7 @@
 	<defaultcontrol>8001</defaultcontrol>
 	<!-- the focus a window remembers may be on what the other state hides -->
 	<onload condition="!$EXP[VxSignedIn]">SetFocus(8901)</onload>
+	<onload condition="!$EXP[VxSignedIn]">Emby.Login</onload>
 	<onload condition="$EXP[VxSignedIn] + !$EXP[VxConnected]">SetFocus(8951)</onload>
 	<onload condition="$EXP[VxSignedIn] + $EXP[VxConnected] + [Control.HasFocus(8901) | Control.HasFocus(8951)]">SetFocus(8001)</onload>
 	<backgroundcolor>vx_night</backgroundcolor>
@@ -470,7 +471,7 @@
 				<include>VxPillButton</include>
 				<label>$VAR[VxStatusAction]</label>
 				<onup>7002</onup>
-				<onclick condition="String.IsEqual(Window(home).Property(emby.status),expired)">Emby.Login</onclick>
+				<onclick condition="String.IsEqual(Window(home).Property(emby.status),expired)">Emby.Login($INFO[Window(home).Property(emby.server)])</onclick>
 				<onclick condition="!String.IsEqual(Window(home).Property(emby.status),expired)">Emby.Refresh</onclick>
 			</control>
 		</control>
