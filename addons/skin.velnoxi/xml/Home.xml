@@ -100,9 +100,7 @@
 				<onleft condition="$EXP[VxCanListen]">7010</onleft>
 				<onright>7002</onright>
 				<ondown>8001</ondown>
-				<onclick>Skin.SetString(vx.search)</onclick>
-				<onclick>SetProperty(vx.library,search,home)</onclick>
-				<onclick>ActivateWindow(1121)</onclick>
+				<onclick>Emby.Search</onclick>
 			</control>
 			<control type="image">
 				<left>678</left>

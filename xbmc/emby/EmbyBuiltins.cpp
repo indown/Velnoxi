@@ -14,13 +14,16 @@
 #include "URL.h"
 #include "dialogs/GUIDialogBusy.h"
 #include "guilib/GUIComponent.h"
+#include "guilib/GUIKeyboardFactory.h"
 #include "guilib/GUIWindowManager.h"
 #include "guilib/WindowIDs.h"
 #include "interfaces/builtins/Builtins.h"
 #include "jobs/JobManager.h"
 #include "messaging/ApplicationMessenger.h"
+#include "textinput/GUIDialogTextInput.h"
 #include "threads/IRunnable.h"
 #include "utils/StringUtils.h"
+#include "utils/Variant.h"
 
 #include <optional>
 #include <string>
@@ -41,6 +44,8 @@ void ShowHome()
 // properties of the home window, and Back leads home from them whatever was on screen before.
 constexpr auto PAGE_DETAILS{"1120"};
 constexpr auto PAGE_LIBRARY{"1121"};
+
+constexpr int LABEL_SEARCH{137};
 
 void ShowPage(const std::string& page)
 {
@@ -127,6 +132,22 @@ int Refresh(const std::vector<std::string>& params)
   // the home window may have another state to show now
   if (CServiceBroker::GetGUI()->GetWindowManager().GetActiveWindow() == WINDOW_HOME)
     ShowHome();
+  return 0;
+}
+
+/*! \brief Ask for a text and show what the server in use has for it.
+ *  \param params (ignored)
+ */
+int Search(const std::vector<std::string>& params)
+{
+  const std::optional<Server> server{CServiceBroker::GetEmbyService().GetActiveServer()};
+  if (!server)
+    return 0;
+
+  std::string text;
+  TEXTINPUT::CGUIDialogTextInput::Expect(TEXTINPUT::TextKind::SEARCH);
+  if (CGUIKeyboardFactory::ShowAndGetInput(text, CVariant{LABEL_SEARCH}, false))
+    Open({"emby://" + server->id + "/search/" + CURL::Encode(text)});
   return 0;
 }
 
@@ -238,6 +259,11 @@ int SetPlayed(const std::vector<std::string>& params)
 ///     Ask the Emby server in use whether it is there\, and read its lists again.
 ///   }
 ///   \table_row2_l{
+///     <b>`Emby.Search`</b>
+///     ,
+///     Ask for a text and show what the Emby server in use has for it.
+///   }
+///   \table_row2_l{
 ///     <b>`Emby.SetFavourite(item\,favourite)`</b>
 ///     ,
 ///     Mark an item of the Emby server in use as a favourite of the user\, or
@@ -282,6 +308,7 @@ CBuiltins::CommandMap CEmbyBuiltins::GetOperations() const
           {"emby.logout", {"Sign out of an Emby server", 1, Logout}},
           {"emby.open", {"Play or show what is below an emby:// path", 1, Open}},
           {"emby.refresh", {"Read the lists of the Emby server in use again", 0, Refresh}},
+          {"emby.search", {"Search an Emby server for what the user types", 0, Search}},
           {"emby.setfavourite", {"Mark an item as a favourite or no longer", 2, SetFavourite}},
           {"emby.setplayed", {"Mark an item as watched or not watched", 2, SetPlayed}},
           {"emby.setserver", {"Make an Emby server the one in use", 1, SetServer}},
