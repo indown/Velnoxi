@@ -1,5 +1,6 @@
 set(SOURCES EmbyBuiltins.cpp
             EmbyClient.cpp
+            EmbyContextMenu.cpp
             EmbyDirectory.cpp
             EmbyFile.cpp
             EmbyItems.cpp
@@ -15,6 +16,7 @@ set(SOURCES EmbyBuiltins.cpp
 
 set(HEADERS EmbyBuiltins.h
             EmbyClient.h
+            EmbyContextMenu.h
             EmbyDirectory.h
             EmbyFile.h
             EmbyItems.h

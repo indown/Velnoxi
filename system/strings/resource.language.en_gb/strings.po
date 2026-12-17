@@ -49,3 +49,21 @@ msgstr ""
 msgctxt "#38907"
 msgid "Sign in on your Emby server"
 msgstr ""
+
+#. Entry of a menu that marks a film or a series as a favourite on an Emby server
+#: xbmc/emby/EmbyContextMenu.cpp
+msgctxt "#38908"
+msgid "Add to favourites"
+msgstr ""
+
+#. Entry of a menu that takes that mark away
+#: xbmc/emby/EmbyContextMenu.cpp
+msgctxt "#38909"
+msgid "Remove from favourites"
+msgstr ""
+
+#. Entry of a menu that takes a film or an episode out of the list of what to go on watching
+#: xbmc/emby/EmbyContextMenu.cpp
+msgctxt "#38910"
+msgid "Remove from “Continue watching”"
+msgstr ""

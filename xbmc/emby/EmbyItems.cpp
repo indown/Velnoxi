@@ -714,6 +714,13 @@ bool KODI::EMBY::SetFavourite(const CEmbyClient& client, const std::string& item
   return SetUserFlag(client, "FavoriteItems", itemId, favourite);
 }
 
+bool KODI::EMBY::HideFromResume(const CEmbyClient& client, const std::string& itemId)
+{
+  return client.Post(StringUtils::Format("/Users/{}/Items/{}/HideFromResume",
+                                         client.GetServer().userId, itemId),
+                     {{"Hide", "true"}}, CVariant{}) == HTTP_OK;
+}
+
 bool KODI::EMBY::SetPlayed(const CEmbyClient& client, const std::string& itemId, bool played)
 {
   return SetUserFlag(client, "PlayedItems", itemId, played);

@@ -49,3 +49,21 @@ msgstr "这个页面已经关闭，请重新扫描电视上的二维码"
 msgctxt "#38907"
 msgid "Sign in on your Emby server"
 msgstr "登录你的 Emby 服务器"
+
+#. Entry of a menu that marks a film or a series as a favourite on an Emby server
+#: xbmc/emby/EmbyContextMenu.cpp
+msgctxt "#38908"
+msgid "Add to favourites"
+msgstr "加入收藏"
+
+#. Entry of a menu that takes that mark away
+#: xbmc/emby/EmbyContextMenu.cpp
+msgctxt "#38909"
+msgid "Remove from favourites"
+msgstr "取消收藏"
+
+#. Entry of a menu that takes a film or an episode out of the list of what to go on watching
+#: xbmc/emby/EmbyContextMenu.cpp
+msgctxt "#38910"
+msgid "Remove from “Continue watching”"
+msgstr "从“继续观看”中移除"

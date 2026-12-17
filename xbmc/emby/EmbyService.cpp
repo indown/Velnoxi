@@ -98,6 +98,15 @@ bool CEmbyService::SetFavourite(const std::string& serverId,
   return true;
 }
 
+bool CEmbyService::HideFromResume(const std::string& serverId, const std::string& itemId)
+{
+  const std::optional<CEmbyClient> client{GetClient(serverId)};
+  if (!client || !KODI::EMBY::HideFromResume(*client, itemId))
+    return false;
+  NotifyChanged(itemId);
+  return true;
+}
+
 bool CEmbyService::SetPlayed(const std::string& serverId, const std::string& itemId, bool played)
 {
   const std::optional<CEmbyClient> client{GetClient(serverId)};

@@ -73,6 +73,9 @@ public:
   //! \brief Have a server remember whether an item is a favourite of the user.
   bool SetFavourite(const std::string& serverId, const std::string& itemId, bool favourite);
 
+  //! \brief Have a server leave an item out of what to go on watching, until it is played again.
+  bool HideFromResume(const std::string& serverId, const std::string& itemId);
+
   //! \brief Have a server remember whether the user has watched an item.
   bool SetPlayed(const std::string& serverId, const std::string& itemId, bool played);
 

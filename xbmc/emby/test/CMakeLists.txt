@@ -1,4 +1,5 @@
 set(SOURCES TestEmbyClient.cpp
+            TestEmbyContextMenu.cpp
             TestEmbyDirectory.cpp
             TestEmbyItems.cpp
             TestEmbyLiveUpdates.cpp

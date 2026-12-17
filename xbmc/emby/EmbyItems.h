@@ -127,6 +127,9 @@ void AddStreamItems(const CVariant& source,
 //! \brief Tell the server whether the user counts an item among their favourites.
 bool SetFavourite(const CEmbyClient& client, const std::string& itemId, bool favourite);
 
+//! \brief Have the server leave an item out of what to go on watching, until it is played again.
+bool HideFromResume(const CEmbyClient& client, const std::string& itemId);
+
 /*!
  * \brief Tell the server whether the user has watched an item.
  *

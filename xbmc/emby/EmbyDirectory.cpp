@@ -263,6 +263,13 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
       add(*it);
   }
 
+  // for the menu of such an item, which can take it out of this list
+  if (node == "resume")
+  {
+    for (const auto& item : items)
+      item->SetProperty("emby.resume", true);
+  }
+
   // the answer is as fresh as it gets and already in the order the server means it to have
   items.SetCacheToDisc(CFileItemList::CacheType::NEVER);
   items.SetContent(content);

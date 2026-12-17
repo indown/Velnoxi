@@ -20,6 +20,7 @@
 #include "addons/IAddon.h"
 #include "addons/addoninfo/AddonType.h"
 #include "dialogs/GUIDialogContextMenu.h"
+#include "emby/EmbyContextMenu.h"
 #include "favourites/ContextMenus.h"
 #include "guilib/GUIComponent.h"
 #include "guilib/GUIWindowManager.h"
@@ -237,6 +238,9 @@ ContextMenuView CContextMenuManager::GetItems(const CFileItem& fileItem,
   //! @todo implement group support
   if (&root == &CContextMenuManager::MAIN)
   {
+    if (KODI::EMBY::HasOwnContextMenu(fileItem))
+      return KODI::EMBY::GetContextMenu(fileItem);
+
     std::unique_lock lock(m_criticalSection);
     std::ranges::copy_if(m_items, std::back_inserter(result),
                          [&](const std::shared_ptr<IContextMenuItem>& menu)
