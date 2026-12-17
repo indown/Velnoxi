@@ -162,6 +162,19 @@
 		</definition>
 	</include>
 
+	<include name="VxMenuTitle">
+		<control type="label">
+			<left>26</left>
+			<top>10</top>
+			<width>496</width>
+			<height>44</height>
+			<aligny>center</aligny>
+			<font>vx_30m</font>
+			<textcolor>vx_hi</textcolor>
+			<label>$INFO[Window.Property(title)]</label>
+		</control>
+	</include>
+
 	<!-- The QR code of a page for typing on a phone, on a card that gives it the white margin it needs;
 	     away from the edges, which some TVs cut off -->
 	<include name="VxPhoneCode">

@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- What can be done with the item that has the focus. The core puts a copy of the button 1000 in
+     its place for every entry, makes the picture 999 as much lower as the list 996 is, and places
+     it over the middle of what has the focus, as far as the screen allows. Where the menu is for
+     an item, the properties title and subtitle say for which. -->
 <window>
 	<defaultcontrol>996</defaultcontrol>
-	<include>Animation_DialogPopupOpenClose</include>
+	<animation effect="fade" start="0" end="100" time="160">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="120">WindowClose</animation>
 	<coordinates>
 		<left>0</left>
 		<top>0</top>
@@ -12,10 +17,9 @@
 			<top>-1080</top>
 			<width>5760</width>
 			<height>3240</height>
-			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
-			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
-			<texture colordiffuse="B0FFFFFF">colors/black.png</texture>
+			<texture colordiffuse="A6070A12">colors/white.png</texture>
 		</control>
+		<!-- a click beside the menu closes it -->
 		<control type="button">
 			<left>-1920</left>
 			<top>-1080</top>
@@ -25,40 +29,47 @@
 			<texturenofocus />
 			<onclick>Action(close)</onclick>
 		</control>
-		<control type="group">
-			<animation effect="slide" end="0,175" time="0" condition="Window.IsActive(home)">conditional</animation>
-			<control type="image" id="999">
-				<description>background image</description>
-				<left>0</left>
-				<top>0</top>
-				<width>450</width>
-				<height>780</height>
-				<texture colordiffuse="dialog_tint">colors/white.png</texture>
-			</control>
-			<control type="grouplist" id="996">
-				<description>grouplist for context buttons</description>
-				<left>0</left>
-				<top>0</top>
-				<width>450</width>
-				<height max="780">auto</height>
-				<usecontrolcoords>true</usecontrolcoords>
-			</control>
-			<include content="UpDownArrows">
-				<param name="container_id" value="996" />
-				<param name="posx" value="201" />
-				<param name="up_posy" value="-40" />
-				<param name="down_posy" value="798" />
-			</include>
+		<control type="image" id="999">
+			<width>688</width>
+			<height>1080</height>
+			<texture border="114">velnoxi/panel-menu.png</texture>
 		</control>
-		<control type="button" id="1000">
-			<description>button template</description>
-			<left>0</left>
-			<top></top>
-			<width>450</width>
-			<height>65</height>
-			<align>center</align>
-			<texturefocus colordiffuse="button_focus">lists/focus.png</texturefocus>
-			<texturenofocus />
+		<control type="grouplist" id="996">
+			<left>70</left>
+			<top>74</top>
+			<width>548</width>
+			<height max="932">auto</height>
+			<control type="group">
+				<height>84</height>
+				<visible>!String.IsEmpty(Window.Property(title)) + String.IsEmpty(Window.Property(subtitle))</visible>
+				<include>VxMenuTitle</include>
+			</control>
+			<control type="group">
+				<height>118</height>
+				<visible>!String.IsEmpty(Window.Property(title)) + !String.IsEmpty(Window.Property(subtitle))</visible>
+				<include>VxMenuTitle</include>
+				<control type="label">
+					<left>26</left>
+					<top>54</top>
+					<width>496</width>
+					<height>34</height>
+					<aligny>center</aligny>
+					<font>vx_22</font>
+					<textcolor>vx_lo</textcolor>
+					<label>$INFO[Window.Property(subtitle)]</label>
+				</control>
+			</control>
+			<control type="button" id="1000">
+				<width>548</width>
+				<height>76</height>
+				<texturefocus border="22">velnoxi/key-focus.png</texturefocus>
+				<texturenofocus />
+				<font>vx_27</font>
+				<textcolor>vx_hi</textcolor>
+				<focusedcolor>vx_ink</focusedcolor>
+				<textoffsetx>26</textoffsetx>
+				<aligny>center</aligny>
+			</control>
 		</control>
 	</controls>
 </window>

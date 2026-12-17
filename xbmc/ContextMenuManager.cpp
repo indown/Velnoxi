@@ -21,12 +21,17 @@
 #include "addons/addoninfo/AddonType.h"
 #include "dialogs/GUIDialogContextMenu.h"
 #include "favourites/ContextMenus.h"
+#include "guilib/GUIComponent.h"
+#include "guilib/GUIWindowManager.h"
+#include "guilib/WindowIDs.h"
+#include "media/MediaType.h"
 #include "messaging/ApplicationMessenger.h"
 #include "music/ContextMenus.h"
 #include "pvr/PVRContextMenus.h"
 #include "utils/StringUtils.h"
 #include "utils/log.h"
 #include "video/ContextMenus.h"
+#include "video/VideoInfoTag.h"
 
 #include <algorithm>
 #include <iterator>
@@ -285,6 +290,31 @@ bool CONTEXTMENU::HasAnyMenuItemsFor(const std::shared_ptr<CFileItem>& fileItem,
           contextMenuManager.HasAddonItems(*fileItem, root));
 }
 
+namespace
+{
+// The window of the menu cannot read the item from the list it was opened on
+void SayWhatMenuIsFor(const CFileItem& item)
+{
+  CGUIWindow* menu{
+      CServiceBroker::GetGUI()->GetWindowManager().GetWindow(WINDOW_DIALOG_CONTEXT_MENU)};
+  if (!menu)
+    return;
+
+  std::string title{item.GetLabel()};
+  std::string subtitle;
+  if (const CVideoInfoTag* tag{item.GetVideoInfoTag()};
+      tag && (tag->m_type == MediaTypeEpisode || tag->m_type == MediaTypeSeason))
+  {
+    subtitle = tag->m_type == MediaTypeEpisode
+                   ? StringUtils::Format("S{} E{}　{}", tag->m_iSeason, tag->m_iEpisode, title)
+                   : title;
+    title = tag->m_strShowTitle;
+  }
+  menu->SetProperty("title", title);
+  menu->SetProperty("subtitle", subtitle);
+}
+} // namespace
+
 bool CONTEXTMENU::ShowFor(const std::shared_ptr<CFileItem>& fileItem, const CContextMenuItem& root)
 {
   if (!fileItem)
@@ -319,7 +349,9 @@ bool CONTEXTMENU::ShowFor(const std::shared_ptr<CFileItem>& fileItem, const CCon
   for (size_t i = 0; i < menuItems.size(); ++i)
     buttons.Add(i, menuItems[i]->GetLabel(*fileItem));
 
+  SayWhatMenuIsFor(*fileItem);
   int selected = CGUIDialogContextMenu::Show(buttons);
+  SayWhatMenuIsFor(CFileItem{});
   if (selected < 0 || selected >= static_cast<int>(buttons.size()))
     return false;
 
