@@ -162,6 +162,61 @@
 		</definition>
 	</include>
 
+	<!-- Keyboard: which columns of keys the layout fills, and a key with a letter, a sign or a word -->
+	<expression name="VxKeyColumn11">Control.IsVisible(110) | Control.IsVisible(130) | Control.IsVisible(150) | Control.IsVisible(170)</expression>
+	<expression name="VxKeyColumn12">Control.IsVisible(111) | Control.IsVisible(131) | Control.IsVisible(151) | Control.IsVisible(171)</expression>
+	<expression name="VxKeyColumn13">Control.IsVisible(112) | Control.IsVisible(132) | Control.IsVisible(152) | Control.IsVisible(172)</expression>
+	<include name="VxKeyLook">
+		<height>80</height>
+		<texturefocus border="22">velnoxi/key-focus.png</texturefocus>
+		<texturenofocus border="22">velnoxi/row-sel.png</texturenofocus>
+		<textcolor>vx_hi</textcolor>
+		<focusedcolor>vx_ink</focusedcolor>
+		<align>center</align>
+		<aligny>center</aligny>
+	</include>
+	<include name="VxKey">
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>80</width>
+				<include>VxKeyLook</include>
+				<font>vx_30m</font>
+				<onup>$PARAM[up]</onup>
+				<ondown>$PARAM[down]</ondown>
+			</control>
+		</definition>
+	</include>
+	<include name="VxSignKey">
+		<param name="width">80</param>
+		<definition>
+			<control type="radiobutton" id="$PARAM[id]">
+				<width>$PARAM[width]</width>
+				<include>VxKeyLook</include>
+				<textureradioonfocus colordiffuse="vx_ink">$PARAM[on]</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="vx_gold">$PARAM[on]</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="vx_ink">$PARAM[off]</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="vx_hi">$PARAM[off]</textureradiooffnofocus>
+				<radioposx>$PARAM[x]</radioposx>
+				<radioposy>$PARAM[y]</radioposy>
+				<radiowidth>$PARAM[w]</radiowidth>
+				<radioheight>$PARAM[h]</radioheight>
+				<onup>$PARAM[up]</onup>
+				<ondown>$PARAM[down]</ondown>
+			</control>
+		</definition>
+	</include>
+	<include name="VxWordKey">
+		<param name="label"></param>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>260</width>
+				<include>VxKeyLook</include>
+				<font>vx_26m</font>
+				<label>$PARAM[label]</label>
+			</control>
+		</definition>
+	</include>
+
 	<!-- What a list of server items does on a click: show the item, an episode within its series. -->
 	<include name="VxOpenDetail">
 		<onclick condition="String.IsEqual(ListItem.DBTYPE,episode)">SetProperty(vx.id,$INFO[ListItem.Property(emby.seriesid)],home)</onclick>
