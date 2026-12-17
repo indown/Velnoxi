@@ -122,22 +122,24 @@ public class WatchNextJobService extends JobService
       }
     }
 
-    // When each item was last watched, as of the last update. What was put on the row then and is
-    // gone was taken off by the user, and only comes back when it was watched again.
+    // When each item was last watched, as of the last update, or 0 if never, like the next episode
+    // of a series. What was put on the row then and is gone was taken off by the user, and only
+    // comes back when it was watched again.
     SharedPreferences published =
         context.getSharedPreferences("watch_next", Context.MODE_PRIVATE);
     SharedPreferences.Editor publishing = published.edit().clear();
 
     // the home screen sorts by this time; an item the server does not know it of stays behind the
     // one before it in the server's list
-    long watchedAt = System.currentTimeMillis();
+    long sortedBy = System.currentTimeMillis();
     for (JsonElement item : items)
     {
       String lastPlayed =
           EmbyServer.getString(item.getAsJsonObject().getAsJsonObject("UserData"), "LastPlayedDate");
-      watchedAt = lastPlayed.isEmpty() ? watchedAt - 1 : Instant.parse(lastPlayed).toEpochMilli();
+      long watchedAt = lastPlayed.isEmpty() ? 0 : Instant.parse(lastPlayed).toEpochMilli();
+      sortedBy = lastPlayed.isEmpty() ? sortedBy - 1 : watchedAt;
 
-      WatchNextProgram program = createProgram(context, server, item.getAsJsonObject(), watchedAt);
+      WatchNextProgram program = createProgram(context, server, item.getAsJsonObject(), sortedBy);
       String id = program.getInternalProviderId();
       WatchNextProgram old = present.remove(id);
       if (old != null && !old.isBrowsable())
@@ -147,7 +149,7 @@ public class WatchNextJobService extends JobService
         old = null;
       }
 
-      if (old == null && watchedAt > published.getLong(id, 0))
+      if (old == null && watchedAt > published.getLong(id, -1))
         resolver.insert(WatchNextPrograms.CONTENT_URI, program.toContentValues());
       else if (old != null && old.hasAnyUpdatedValues(program))
         resolver.update(TvContractCompat.buildWatchNextProgramUri(old.getId()),
