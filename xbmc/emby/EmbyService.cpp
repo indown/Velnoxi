@@ -69,8 +69,8 @@ int CEmbyService::SignIn(const std::string& address,
                          const std::string& password,
                          Server& server)
 {
-  const int status{
-      CEmbyClient::SignIn(m_transport, GetDevice(), address, userName, password, server)};
+  // without the observer, which would take a wrong password for the end of the sign-in in use
+  const int status{CEmbyClient::SignIn(m_curl, GetDevice(), address, userName, password, server)};
   if (status == HTTP_OK)
   {
     m_servers.Add(server);
