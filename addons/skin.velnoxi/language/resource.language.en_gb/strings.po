@@ -1165,3 +1165,7 @@ msgstr ""
 msgctxt "#31938"
 msgid "The username or the password is wrong"
 msgstr ""
+
+msgctxt "#31939"
+msgid "Scan to type on your phone"
+msgstr ""

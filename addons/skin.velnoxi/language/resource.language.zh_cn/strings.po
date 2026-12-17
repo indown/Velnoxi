@@ -1007,3 +1007,7 @@ msgstr "这个地址连不上，请检查有没有填错、服务器是否已经
 msgctxt "#31938"
 msgid "The username or the password is wrong"
 msgstr "用户名或密码不对"
+
+msgctxt "#31939"
+msgid "Scan to type on your phone"
+msgstr "手机扫码输入"

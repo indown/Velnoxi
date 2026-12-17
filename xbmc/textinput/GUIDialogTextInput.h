@@ -8,6 +8,7 @@
 
 #pragma once
 
+#include "TextKind.h"
 #include "dialogs/GUIDialogKeyboardGeneric.h"
 
 #include <memory>
@@ -21,22 +22,18 @@ class CJNISystemKeyboard;
 namespace KODI::TEXTINPUT
 {
 
-//! \brief What a text is for, which decides the keys the keyboard of the system shows
-enum class TextKind
-{
-  PLAIN,
-  SEARCH,
-  ADDRESS,
-  PASSWORD,
-};
+class CPhoneInput;
 
 /*!
- * \brief The window for typing a text, on its own keys or on the keyboard of the system.
+ * \brief The window for typing a text, on its own keys, on the keyboard of the system or on a phone.
  *
  * On Android the keyboard of the system is used, unless the user prefers the keys of this window.
  * The window then only shows the heading and the text, and its property "systemkeyboard" is "true"
  * for the skin to leave the keys out. They take over, with the text there is, when the keyboard of
  * the system does not come up, goes away or takes no remote.
+ *
+ * Property "qrcode" is the picture of the code to scan for typing on a phone. A text that is sent
+ * from there finishes the input.
  */
 class CGUIDialogTextInput : public CGUIDialogKeyboardGeneric
 {
@@ -44,6 +41,11 @@ public:
   CGUIDialogTextInput();
   ~CGUIDialogTextInput() override;
 
+  bool ShowAndGetInput(char_callback_t callback,
+                       const std::string& initialString,
+                       std::string& typedString,
+                       const std::string& heading,
+                       bool hiddenInput) override;
   bool OnMessage(CGUIMessage& message) override;
 
   //! \brief Say what the next text asked for is, if it is neither a plain one nor a password.
@@ -55,6 +57,8 @@ protected:
 
 private:
   TextKind m_kind{TextKind::PLAIN};
+  std::string m_heading;
+  std::unique_ptr<CPhoneInput> m_phoneInput;
 
 #if defined(TARGET_ANDROID)
   void UseOwnKeys();

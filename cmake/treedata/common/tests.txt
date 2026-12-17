@@ -53,6 +53,7 @@ xbmc/rendering/capture/test       test/rendering_capture
 xbmc/settings/test                test/settings
 xbmc/settings/lib/test            test/lib/settings
 xbmc/test                         test
+xbmc/textinput/test               test/textinput
 xbmc/threads/test                 test/threads
 xbmc/utils/i18n/test              test/utils/i18n
 xbmc/utils/i18n/Bcp47Registry/test test/utils/i18n/Bcp47Registry

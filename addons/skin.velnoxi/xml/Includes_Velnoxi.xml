@@ -162,6 +162,41 @@
 		</definition>
 	</include>
 
+	<!-- The QR code of a page for typing on a phone, on a card that gives it the white margin it needs;
+	     away from the edges, which some TVs cut off -->
+	<include name="VxPhoneCode">
+		<definition>
+			<control type="group">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<visible>!String.IsEmpty(Window.Property(qrcode))</visible>
+				<control type="image">
+					<width>296</width>
+					<height>334</height>
+					<texture border="22">velnoxi/key-focus.png</texture>
+				</control>
+				<control type="image">
+					<left>33</left>
+					<top>33</top>
+					<width>230</width>
+					<height>230</height>
+					<texture>$INFO[Window.Property(qrcode)]</texture>
+				</control>
+				<control type="label">
+					<left>8</left>
+					<top>276</top>
+					<width>280</width>
+					<height>40</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>vx_22</font>
+					<textcolor>vx_ink</textcolor>
+					<label>$LOCALIZE[31939]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+
 	<!-- Keyboard: which columns of keys the layout fills, and a key with a letter, a sign or a word -->
 	<expression name="VxKeyColumn11">Control.IsVisible(110) | Control.IsVisible(130) | Control.IsVisible(150) | Control.IsVisible(170)</expression>
 	<expression name="VxKeyColumn12">Control.IsVisible(111) | Control.IsVisible(131) | Control.IsVisible(151) | Control.IsVisible(171)</expression>

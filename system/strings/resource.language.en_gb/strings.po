@@ -19,3 +19,27 @@ msgstr ""
 msgctxt "#38902"
 msgid "Type on the keyboard of this application instead of the one of the system. For when the keyboard of the system cannot be used with the remote."
 msgstr ""
+
+#. Key on the page a phone shows for typing a text that the TV asks for
+#: xbmc/textinput/PhoneInputPage.cpp
+msgctxt "#38903"
+msgid "Send"
+msgstr ""
+
+#. Heading of that page after the text was sent
+#: xbmc/textinput/PhoneInputPage.cpp
+msgctxt "#38904"
+msgid "Sent to the TV"
+msgstr ""
+
+#. Key on that page that leads back to the text
+#: xbmc/textinput/PhoneInputPage.cpp
+msgctxt "#38905"
+msgid "Change it"
+msgstr ""
+
+#. Heading of that page when the TV no longer asks for the text
+#: xbmc/textinput/PhoneInputPage.cpp
+msgctxt "#38906"
+msgid "This page is closed. Scan the code on the TV again."
+msgstr ""

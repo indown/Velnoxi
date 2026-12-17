@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Typing a text: on the keys of this window, or on the keyboard of the system. That one covers
-     the lower half of the screen and leaves the heading and the text to this window. -->
+     the lower half of the screen and leaves the heading and the text to this window. The code leads
+     a phone to a page for typing there. -->
 <window>
 	<defaultcontrol always="true">120</defaultcontrol>
 	<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
@@ -14,7 +15,7 @@
 		<control type="label" id="311">
 			<left>232</left>
 			<top>116</top>
-			<width>1456</width>
+			<width>1110</width>
 			<height>50</height>
 			<aligny>center</aligny>
 			<font>vx_27</font>
@@ -23,14 +24,14 @@
 		<control type="image">
 			<left>190</left>
 			<top>180</top>
-			<width>1540</width>
+			<width>1194</width>
 			<height>84</height>
 			<texture border="42">velnoxi/btn-84.png</texture>
 		</control>
 		<control type="edit" id="312">
 			<left>232</left>
 			<top>180</top>
-			<width>1456</width>
+			<width>1110</width>
 			<height>84</height>
 			<texturefocus />
 			<texturenofocus />
@@ -40,9 +41,14 @@
 			<aligny>center</aligny>
 		</control>
 
+		<include content="VxPhoneCode">
+			<param name="left" value="1434"/>
+			<param name="top" value="60"/>
+		</include>
+
 		<control type="group">
 			<left>190</left>
-			<top>290</top>
+			<top>300</top>
 			<visible>!String.IsEqual(Window.Property(systemkeyboard),true)</visible>
 			<animation effect="fade" start="0" end="100" time="200">Visible</animation>
 			<!-- for layouts that make characters of several letters: the letters, and what they can stand for -->
@@ -56,7 +62,7 @@
 			</control>
 			<control type="label" id="314">
 				<left>242</left>
-				<width>1256</width>
+				<width>910</width>
 				<height>60</height>
 				<aligny>center</aligny>
 				<font>vx_30m</font>
@@ -64,14 +70,14 @@
 			</control>
 
 			<control type="image">
-				<top>76</top>
+				<top>110</top>
 				<width>1540</width>
 				<height>520</height>
 				<texture border="60">velnoxi/panel-44.png</texture>
 			</control>
 			<control type="group" id="78500">
 				<left>40</left>
-				<top>116</top>
+				<top>150</top>
 				<width>1160</width>
 				<height>440</height>
 				<!-- layouts differ in how many keys a row has at most, 13 fill the width -->
@@ -186,7 +192,7 @@
 			</control>
 			<control type="grouplist" id="95200">
 				<left>1240</left>
-				<top>116</top>
+				<top>150</top>
 				<width>260</width>
 				<height>440</height>
 				<orientation>vertical</orientation>

@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "textinput/GUIDialogTextInput.h"
+#include "textinput/TextKind.h"
 
 #include <string>
 

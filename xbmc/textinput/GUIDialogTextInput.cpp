@@ -8,6 +8,7 @@
 
 #include "GUIDialogTextInput.h"
 
+#include "PhoneInput.h"
 #include "ServiceBroker.h"
 #include "guilib/GUIComponent.h"
 #include "guilib/GUIEditControl.h"
@@ -43,8 +44,25 @@ void CGUIDialogTextInput::Expect(TextKind kind)
     dialog->m_kind = kind;
 }
 
+bool CGUIDialogTextInput::ShowAndGetInput(char_callback_t callback,
+                                          const std::string& initialString,
+                                          std::string& typedString,
+                                          const std::string& heading,
+                                          bool hiddenInput)
+{
+  m_heading = heading;
+  return CGUIDialogKeyboardGeneric::ShowAndGetInput(callback, initialString, typedString, heading,
+                                                    hiddenInput);
+}
+
 void CGUIDialogTextInput::OnInitWindow()
 {
+  const TextKind kind{IsInputHidden() ? TextKind::PASSWORD : m_kind};
+  m_phoneInput = std::make_unique<CPhoneInput>(
+      m_heading, std::vector<PhoneField>{{"", kind, IsInputHidden() ? "" : GetText()}},
+      CPhoneInput::ToWindow(GetID()));
+  SetProperty("qrcode", m_phoneInput->GetQRCode());
+
 #if defined(TARGET_ANDROID)
   const bool useSystemKeyboard{!CServiceBroker::GetSettingsComponent()->GetSettings()->GetBool(
       CSettings::SETTING_INPUT_USEBUILTINKEYBOARD)};
@@ -57,8 +75,7 @@ void CGUIDialogTextInput::OnInitWindow()
   if (useSystemKeyboard)
   {
     SET_CONTROL_FOCUS(CONTROL_EDIT, 0);
-    m_systemKeyboard = std::make_unique<jni::CJNISystemKeyboard>(
-        GetText(), IsInputHidden() ? TextKind::PASSWORD : m_kind);
+    m_systemKeyboard = std::make_unique<jni::CJNISystemKeyboard>(GetText(), kind);
   }
 #endif
 }
@@ -68,12 +85,24 @@ void CGUIDialogTextInput::OnDeinitWindow(int nextWindowID)
 #if defined(TARGET_ANDROID)
   m_systemKeyboard.reset();
 #endif
+  m_phoneInput.reset();
   m_kind = TextKind::PLAIN;
   CGUIDialogKeyboardGeneric::OnDeinitWindow(nextWindowID);
 }
 
 bool CGUIDialogTextInput::OnMessage(CGUIMessage& message)
 {
+  if (message.GetMessage() == GUI_MSG_PHONE_INPUT)
+  {
+    if (m_phoneInput)
+    {
+      CGUIMessage text(GUI_MSG_SET_TEXT, GetID(), 0, 1); // and done
+      text.SetLabel(message.GetStringParam(0));
+      OnMessage(text);
+    }
+    return true;
+  }
+
 #if defined(TARGET_ANDROID)
   if (m_systemKeyboard && message.GetMessage() == GUI_MSG_CLICKED &&
       message.GetSenderId() == jni::CJNISystemKeyboard::SENDER_GONE)
