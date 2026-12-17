@@ -28,47 +28,56 @@
 			<textcolor>vx_mid</textcolor>
 			<label>$VAR[VxLoginTitle]</label>
 		</control>
-		<include content="VxLoginField">
-			<param name="id" value="2"/>
-			<param name="top" value="394"/>
-			<param name="label" value="$LOCALIZE[1009]"/>
-			<param name="example" value="$LOCALIZE[31934]"/>
-			<param name="up" value="6"/>
-			<param name="down" value="3"/>
-		</include>
-		<include content="VxLoginField">
-			<param name="id" value="3"/>
-			<param name="top" value="494"/>
-			<param name="label" value="$LOCALIZE[20142]"/>
-			<param name="up" value="2"/>
-			<param name="down" value="4"/>
-		</include>
-		<include content="VxLoginField">
-			<param name="id" value="4"/>
-			<param name="top" value="594"/>
-			<param name="label" value="$LOCALIZE[733]"/>
-			<param name="up" value="3"/>
-			<param name="down" value="5"/>
-			<param name="password" value="true"/>
-		</include>
-		<control type="label">
-			<top>694</top>
-			<width>1920</width>
-			<height>40</height>
-			<align>center</align>
-			<aligny>center</aligny>
-			<font>vx_24</font>
-			<textcolor>vx_gold</textcolor>
-			<label>$VAR[VxLoginError]</label>
+		<!-- the form, which makes room for the code -->
+		<control type="group">
+			<animation effect="slide" end="-191,0" time="0" condition="!String.IsEmpty(Window.Property(qrcode))">Conditional</animation>
+			<include content="VxLoginField">
+				<param name="id" value="2"/>
+				<param name="top" value="394"/>
+				<param name="label" value="$LOCALIZE[1009]"/>
+				<param name="example" value="$LOCALIZE[31934]"/>
+				<param name="up" value="6"/>
+				<param name="down" value="3"/>
+			</include>
+			<include content="VxLoginField">
+				<param name="id" value="3"/>
+				<param name="top" value="494"/>
+				<param name="label" value="$LOCALIZE[20142]"/>
+				<param name="up" value="2"/>
+				<param name="down" value="4"/>
+			</include>
+			<include content="VxLoginField">
+				<param name="id" value="4"/>
+				<param name="top" value="594"/>
+				<param name="label" value="$LOCALIZE[733]"/>
+				<param name="up" value="3"/>
+				<param name="down" value="5"/>
+				<param name="password" value="true"/>
+			</include>
+			<control type="label">
+				<left>460</left>
+				<top>694</top>
+				<width>1000</width>
+				<height>40</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>vx_24</font>
+				<textcolor>vx_gold</textcolor>
+				<label>$VAR[VxLoginError]</label>
+			</control>
+			<control type="button" id="5">
+				<left>820</left>
+				<top>754</top>
+				<width>280</width>
+				<include>VxPillButton</include>
+				<label>$LOCALIZE[31923]</label>
+				<onup>4</onup>
+			</control>
 		</control>
-		<control type="button" id="5">
-			<left>820</left>
-			<top>754</top>
-			<width>280</width>
-			<include>VxPillButton</include>
-			<label>$LOCALIZE[31923]</label>
-			<onup>4</onup>
-		</control>
+		<include content="VxPhoneCode">
+			<param name="left" value="1285"/>
+			<param name="top" value="369"/>
+		</include>
 
 		<!-- the way to the settings, as long as there is no home screen to take it from -->
 		<control type="button" id="6">

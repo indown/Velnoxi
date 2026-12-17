@@ -10,7 +10,13 @@
 
 #include "guilib/GUIDialog.h"
 
+#include <memory>
 #include <string>
+
+namespace KODI::TEXTINPUT
+{
+class CPhoneInput;
+}
 
 namespace KODI::EMBY
 {
@@ -22,12 +28,14 @@ namespace KODI::EMBY
  *
  * A skin gives it the edit controls 2 (address), 3 (user name) and 4 (password) and the button 5.
  * Window property "error" says what went wrong: "address" or "user" was left out, the server is
- * "unreachable", or the sign-in was "denied".
+ * "unreachable", or the sign-in was "denied". Property "qrcode" is the picture of the code to scan
+ * for filling everything in on a phone.
  */
 class CGUIDialogEmbyLogin : public CGUIDialog
 {
 public:
   CGUIDialogEmbyLogin();
+  ~CGUIDialogEmbyLogin() override;
 
   bool OnAction(const CAction& action) override;
   bool OnMessage(CGUIMessage& message) override;
@@ -37,12 +45,14 @@ private:
   void SetText(int field, const std::string& text);
 
   void FillIn(const std::string& serverId);
+  void OpenToPhone();
   void AskFor(int field);
   void GoOnFrom(int field);
   void SignIn();
   void Complain(const std::string& error, int field);
 
   int m_typedIn{0}; //!< the field that is being filled in with a real keyboard
+  std::unique_ptr<TEXTINPUT::CPhoneInput> m_phoneInput;
 };
 
 } // namespace KODI::EMBY

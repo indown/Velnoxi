@@ -12,8 +12,10 @@
 #include "ServiceBroker.h"
 #include "dialogs/GUIDialogBusy.h"
 #include "dialogs/GUIDialogKaiToast.h"
+#include "guilib/GUIComponent.h"
 #include "guilib/GUIKeyboardFactory.h"
 #include "guilib/GUIMessage.h"
+#include "guilib/GUIWindowManager.h"
 #include "guilib/WindowIDs.h"
 #include "input/actions/Action.h"
 #include "input/actions/ActionIDs.h"
@@ -23,6 +25,7 @@
 #include "resources/LocalizeStrings.h"
 #include "resources/ResourcesComponent.h"
 #include "textinput/GUIDialogTextInput.h"
+#include "textinput/PhoneInput.h"
 #include "threads/IRunnable.h"
 #include "utils/StringUtils.h"
 #include "utils/Variant.h"
@@ -42,6 +45,7 @@ constexpr int LABEL_SERVER_ADDRESS{1009};
 constexpr int LABEL_USERNAME{20142};
 constexpr int LABEL_PASSWORD{733};
 constexpr int LABEL_LOGGED_IN_AS{35295};
+constexpr int LABEL_SIGN_IN{38907};
 
 constexpr int HTTP_UNAUTHORIZED{401};
 
@@ -87,6 +91,8 @@ CGUIDialogEmbyLogin::CGUIDialogEmbyLogin()
 {
   m_loadType = KEEP_IN_MEMORY;
 }
+
+CGUIDialogEmbyLogin::~CGUIDialogEmbyLogin() = default;
 
 bool CGUIDialogEmbyLogin::OnAction(const CAction& action)
 {
@@ -164,10 +170,12 @@ bool CGUIDialogEmbyLogin::OnMessage(CGUIMessage& message)
     {
       const bool handled{CGUIDialog::OnMessage(message)};
       FillIn(message.GetStringParam());
+      OpenToPhone();
       return handled;
     }
 
     case GUI_MSG_WINDOW_DEINIT:
+      m_phoneInput.reset();
       SetText(CONTROL_PASSWORD, "");
       m_typedIn = 0;
       break;
@@ -194,6 +202,21 @@ bool CGUIDialogEmbyLogin::OnMessage(CGUIMessage& message)
         return handled;
       }
       break;
+
+    case TEXTINPUT::GUI_MSG_PHONE_INPUT:
+      if (m_phoneInput)
+      {
+        // the user may have begun to fill in a field here
+        CGUIWindow* keyboard{
+            CServiceBroker::GetGUI()->GetWindowManager().GetWindow(WINDOW_DIALOG_KEYBOARD)};
+        if (keyboard && keyboard->IsDialogRunning())
+          keyboard->Close(true);
+        for (int i = 0; i < static_cast<int>(message.GetNumStringParams()); ++i)
+          SetText(CONTROL_ADDRESS + i, message.GetStringParam(i));
+        m_typedIn = 0;
+        SignIn();
+      }
+      return true;
 
     default:
       break;
@@ -225,6 +248,20 @@ void CGUIDialogEmbyLogin::FillIn(const std::string& serverId)
       SET_CONTROL_FOCUS(CONTROL_PASSWORD, 0);
     }
   }
+}
+
+void CGUIDialogEmbyLogin::OpenToPhone()
+{
+  using enum TEXTINPUT::TextKind;
+  const CLocalizeStrings& strings{CServiceBroker::GetResourcesComponent().GetLocalizeStrings()};
+  m_phoneInput = std::make_unique<TEXTINPUT::CPhoneInput>(
+      strings.Get(LABEL_SIGN_IN),
+      std::vector<TEXTINPUT::PhoneField>{
+          {strings.Get(LABEL_SERVER_ADDRESS), ADDRESS, GetText(CONTROL_ADDRESS)},
+          {strings.Get(LABEL_USERNAME), USERNAME, GetText(CONTROL_USER)},
+          {strings.Get(LABEL_PASSWORD), PASSWORD, ""}},
+      TEXTINPUT::CPhoneInput::ToWindow(GetID()));
+  SetProperty("qrcode", m_phoneInput->GetQRCode());
 }
 
 void CGUIDialogEmbyLogin::AskFor(int field)

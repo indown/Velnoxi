@@ -43,3 +43,9 @@ msgstr ""
 msgctxt "#38906"
 msgid "This page is closed. Scan the code on the TV again."
 msgstr ""
+
+#. Heading of that page for signing in
+#: xbmc/emby/GUIDialogEmbyLogin.cpp
+msgctxt "#38907"
+msgid "Sign in on your Emby server"
+msgstr ""

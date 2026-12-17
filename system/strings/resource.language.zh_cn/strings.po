@@ -43,3 +43,9 @@ msgstr "返回修改"
 msgctxt "#38906"
 msgid "This page is closed. Scan the code on the TV again."
 msgstr "这个页面已经关闭，请重新扫描电视上的二维码"
+
+#. Heading of that page for signing in
+#: xbmc/emby/GUIDialogEmbyLogin.cpp
+msgctxt "#38907"
+msgid "Sign in on your Emby server"
+msgstr "登录你的 Emby 服务器"
