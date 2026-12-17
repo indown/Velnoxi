@@ -1,50 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- What the application has to say without asking: a sign or a picture, a title and a line of text,
+     which moves if it is too long. It leaves the keys at the top of the home page alone. -->
 <window>
 	<zorder>3</zorder>
+	<include>VxCornerNote</include>
 	<controls>
 		<control type="group">
-			<depth>DepthMax</depth>
-			<top>85</top>
-			<right>0</right>
-			<width>640</width>
-			<include>OpenClose_Right</include>
-			<visible>String.IsEmpty(Window(Home).Property(script.cinemavision.running))</visible>
+			<left>1224</left>
+			<top>146</top>
 			<control type="image">
-				<left>0</left>
-				<top>0</top>
-				<width>640</width>
-				<height>160</height>
-				<texture>dialogs/dialog-bg-nobo.png</texture>
-				<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
-				<bordersize>20</bordersize>
+				<width>600</width>
+				<height>116</height>
+				<texture border="38">velnoxi/tint-36.png</texture>
 			</control>
 			<control type="image" id="400">
-				<description>avatar</description>
-				<left>25</left>
-				<top>25</top>
-				<width>110</width>
-				<height>110</height>
-				<aspectratio>stretch</aspectratio>
+				<left>28</left>
+				<top>28</top>
+				<width>60</width>
+				<height>60</height>
+				<aspectratio>keep</aspectratio>
 			</control>
 			<control type="fadelabel" id="401">
-				<description>Line 1 Label</description>
-				<left>150</left>
-				<top>40</top>
-				<width>450</width>
-				<height>18</height>
-				<font>font37</font>
+				<left>112</left>
+				<top>20</top>
+				<width>456</width>
+				<height>40</height>
+				<animation effect="slide" end="0,18" time="0" condition="String.IsEmpty(Control.GetLabel(402))">Conditional</animation>
 				<aligny>center</aligny>
+				<font>vx_26m</font>
+				<textcolor>vx_hi</textcolor>
 				<scrollout>false</scrollout>
 				<pauseatend>2000</pauseatend>
 			</control>
 			<control type="fadelabel" id="402">
-				<description>Line 2 Label</description>
-				<left>151</left>
-				<top>68</top>
-				<width>450</width>
-				<height>60</height>
-				<font>font27_narrow</font>
+				<left>112</left>
+				<top>58</top>
+				<width>456</width>
+				<height>36</height>
 				<aligny>center</aligny>
+				<font>vx_22</font>
+				<textcolor>vx_mid</textcolor>
 				<scrollout>false</scrollout>
 				<pauseatend>2000</pauseatend>
 			</control>
