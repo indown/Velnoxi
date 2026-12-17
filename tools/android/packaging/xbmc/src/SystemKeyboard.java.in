@@ -1,0 +1,294 @@
+/*
+ *  Copyright (C) 2026 Velnoxi contributors
+ *  This file is part of Velnoxi, a fork of Kodi - https://kodi.tv
+ *
+ *  SPDX-License-Identifier: GPL-2.0-or-later
+ *  See LICENSES/README.md for more information.
+ */
+
+package @APP_PACKAGE@;
+
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.Context;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.ResultReceiver;
+import android.os.SystemClock;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.TextWatcher;
+import android.util.Log;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
+
+import java.nio.charset.StandardCharsets;
+
+/**
+ * Lets the user type on the keyboard of the system.
+ *
+ * The text shows where the core draws it. The field here cannot be seen: it is what a keyboard of
+ * Android writes to, in a window of its own because the keys that reach the main window go to the
+ * core.
+ */
+public final class SystemKeyboard
+{
+  private static final String TAG = "@APP_NAME@";
+
+  // TextKind of the core
+  private static final int KIND_SEARCH = 1;
+  private static final int KIND_ADDRESS = 2;
+  private static final int KIND_PASSWORD = 3;
+
+  private static final int PATIENCE_MS = 3000;
+  private static final int PATIENCE_AFTER_FAILURE_MS = 1000;
+  private static final int PATIENCE_FOR_RETURN_MS = 500;
+
+  private static boolean sFailed = false;
+
+  private final Handler mHandler = new Handler(Looper.getMainLooper());
+  private final int mSession;
+  private final Runnable mGiveUp = this::giveUp;
+
+  private Dialog mDialog;
+  private Field mField;
+  private long mShownSince = 0; // 0 while the keyboard is not on screen
+
+  static native void _onText(int session, byte[] text, int cursor);
+  static native void _onDone(int session);
+  static native void _onCancel(int session);
+  static native void _onGone(int session);
+
+  public SystemKeyboard(int session, byte[] text, int kind)
+  {
+    mSession = session;
+    mHandler.post(() -> open(toText(text), kind));
+  }
+
+  public void setText(byte[] text)
+  {
+    mHandler.post(() -> {
+      if (mField == null)
+        return;
+      mField.setText(toText(text));
+      mField.setSelection(mField.length());
+    });
+  }
+
+  public void close()
+  {
+    mHandler.post(this::dismiss);
+  }
+
+  private void open(String text, int kind)
+  {
+    Activity activity = Main.MainActivity;
+    if (activity.isFinishing())
+      return;
+    if (getManager(activity).getEnabledInputMethodList().isEmpty())
+    {
+      _onGone(mSession);
+      return;
+    }
+
+    mField = new Field(activity, text, kind);
+    mDialog = new Dialog(activity, android.R.style.Theme_Translucent_NoTitleBar_Fullscreen);
+    mDialog.setContentView(mField, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                                                              ViewGroup.LayoutParams.WRAP_CONTENT));
+    mDialog.setOnCancelListener(dialog -> cancel());
+    mDialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE
+                                         | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+    {
+      mDialog.getWindow().getDecorView().setOnApplyWindowInsetsListener((view, insets) -> {
+        onKeyboard(insets.isVisible(WindowInsets.Type.ime()));
+        return view.onApplyWindowInsets(insets);
+      });
+    }
+    try
+    {
+      mDialog.show();
+    }
+    catch (WindowManager.BadTokenException e)
+    {
+      Log.w(TAG, "SystemKeyboard: No window: " + e);
+      giveUp();
+      return;
+    }
+    mField.requestFocus();
+  }
+
+  private void dismiss()
+  {
+    mHandler.removeCallbacks(mGiveUp);
+    if (mDialog == null)
+      return;
+    getManager(mField.getContext()).hideSoftInputFromWindow(mField.getWindowToken(), 0);
+    mDialog.dismiss();
+    mDialog = null;
+    mField = null;
+  }
+
+  private void done()
+  {
+    dismiss();
+    _onDone(mSession);
+  }
+
+  private void cancel()
+  {
+    dismiss();
+    _onCancel(mSession);
+  }
+
+  private void giveUp()
+  {
+    Log.i(TAG, "SystemKeyboard: Not usable, shown: " + (mShownSince != 0));
+    sFailed = true;
+    dismiss();
+    _onGone(mSession);
+  }
+
+  private void onKeyboard(boolean shown)
+  {
+    if (mField == null || shown == (mShownSince != 0))
+      return;
+
+    if (shown)
+    {
+      mHandler.removeCallbacks(mGiveUp);
+      mShownSince = SystemClock.uptimeMillis();
+      sFailed = false;
+    }
+    else
+    {
+      mShownSince = 0;
+      if (mField.hasWindowFocus())
+        mHandler.postDelayed(mGiveUp, PATIENCE_FOR_RETURN_MS);
+    }
+  }
+
+  // JNI hands over an empty text as null
+  private static String toText(byte[] bytes)
+  {
+    return bytes == null ? "" : new String(bytes, StandardCharsets.UTF_8);
+  }
+
+  private static InputMethodManager getManager(Context context)
+  {
+    return (InputMethodManager) context.getSystemService(Context.INPUT_METHOD_SERVICE);
+  }
+
+  private final class Field extends EditText implements TextWatcher
+  {
+    Field(Context context, String text, int kind)
+    {
+      super(context);
+
+      int type = InputType.TYPE_CLASS_TEXT;
+      if (kind == KIND_PASSWORD)
+        type |= InputType.TYPE_TEXT_VARIATION_PASSWORD;
+      else if (kind == KIND_ADDRESS) // the variation for addresses offers words of the user's language
+        type |= InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS;
+      setInputType(type);
+      setImeOptions((kind == KIND_SEARCH ? EditorInfo.IME_ACTION_SEARCH : EditorInfo.IME_ACTION_DONE)
+                    | EditorInfo.IME_FLAG_NO_FULLSCREEN | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+      setSingleLine();
+      setAlpha(0);
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+        setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+
+      setText(text);
+      setSelection(length());
+      addTextChangedListener(this);
+      setOnEditorActionListener((view, action, event) -> {
+        done();
+        return true;
+      });
+    }
+
+    private void report()
+    {
+      String text = getText().toString();
+      int cursor = Math.min(Math.max(getSelectionEnd(), 0), text.length());
+      _onText(mSession, text.getBytes(StandardCharsets.UTF_8), text.codePointCount(0, cursor));
+    }
+
+    @Override
+    public void beforeTextChanged(CharSequence text, int start, int count, int after)
+    {
+    }
+
+    @Override
+    public void onTextChanged(CharSequence text, int start, int before, int count)
+    {
+    }
+
+    @Override
+    public void afterTextChanged(Editable text)
+    {
+      report();
+    }
+
+    @Override
+    protected void onSelectionChanged(int start, int end)
+    {
+      super.onSelectionChanged(start, end);
+      if (this == mField)
+        report();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean focused)
+    {
+      super.onWindowFocusChanged(focused);
+      mHandler.removeCallbacks(mGiveUp);
+      if (!focused || mShownSince != 0)
+        return;
+
+      getManager(getContext()).showSoftInput(this, 0, new ResultReceiver(mHandler) {
+        @Override
+        protected void onReceiveResult(int result, Bundle data)
+        {
+          // from Android 11 on the insets say what is on screen
+          if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R)
+            onKeyboard(result == InputMethodManager.RESULT_SHOWN
+                       || result == InputMethodManager.RESULT_UNCHANGED_SHOWN);
+        }
+      });
+      mHandler.postDelayed(mGiveUp, sFailed ? PATIENCE_AFTER_FAILURE_MS : PATIENCE_MS);
+    }
+
+    @Override
+    public boolean onKeyPreIme(int code, KeyEvent event)
+    {
+      // The keyboard would take the first Back for itself, and the user had to press it twice
+      if (code != KeyEvent.KEYCODE_BACK)
+        return super.onKeyPreIme(code, event);
+      if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled())
+        cancel();
+      return true;
+    }
+
+    @Override
+    public boolean onKeyDown(int code, KeyEvent event)
+    {
+      // A keyboard that can be used with a remote does not let this key through
+      if (code == KeyEvent.KEYCODE_DPAD_CENTER && mShownSince != 0
+          && event.getDownTime() > mShownSince + PATIENCE_FOR_RETURN_MS)
+      {
+        giveUp();
+        return true;
+      }
+      return super.onKeyDown(code, event);
+    }
+  }
+}

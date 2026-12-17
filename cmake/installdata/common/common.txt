@@ -11,4 +11,5 @@ system/peripherals.xml
 system/playercorefactory.xml
 system/settings/*
 system/shaders/*
+system/strings/*
 userdata/*

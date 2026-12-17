@@ -22,6 +22,7 @@
 #include "messaging/ApplicationMessenger.h"
 #include "resources/LocalizeStrings.h"
 #include "resources/ResourcesComponent.h"
+#include "textinput/GUIDialogTextInput.h"
 #include "threads/IRunnable.h"
 #include "utils/StringUtils.h"
 #include "utils/Variant.h"
@@ -233,6 +234,8 @@ void CGUIDialogEmbyLogin::AskFor(int field)
                     : field == CONTROL_USER ? LABEL_USERNAME
                                             : LABEL_SERVER_ADDRESS};
   std::string text{isPassword ? "" : GetText(field)};
+  if (field == CONTROL_ADDRESS)
+    TEXTINPUT::CGUIDialogTextInput::Expect(TEXTINPUT::TextKind::ADDRESS);
   if (CGUIKeyboardFactory::ShowAndGetInput(text, CVariant{heading}, isPassword, isPassword))
   {
     if (!text.empty())

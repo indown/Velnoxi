@@ -154,6 +154,9 @@ bool CLocalizeStrings::Load(const std::string& strPathName, const std::string& s
   if (!LoadWithFallback(strPathName, strLanguage, strings))
     return false;
 
+  // the texts of this fork, kept apart because the language add-ons are Kodi's and get updated
+  LoadWithFallback("special://xbmc/system/strings/", strLanguage, strings);
+
   // fill in the constant strings
   strings[20022].strTranslated = "";
   strings[20027].strTranslated = "°F";

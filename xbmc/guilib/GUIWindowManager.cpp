@@ -42,6 +42,7 @@
 #include "settings/windows/GUIWindowSettings.h"
 #include "settings/windows/GUIWindowSettingsCategory.h"
 #include "settings/windows/GUIWindowSettingsScreenCalibration.h"
+#include "textinput/GUIDialogTextInput.h"
 #include "threads/SingleLock.h"
 #include "utils/StringUtils.h"
 #include "utils/URIUtils.h"
@@ -95,7 +96,6 @@ constexpr int MAX_BUFFER_AGE = 10;
 #include "dialogs/GUIDialogExtendedProgressBar.h"
 #include "dialogs/GUIDialogGamepad.h"
 #include "dialogs/GUIDialogKaiToast.h"
-#include "dialogs/GUIDialogKeyboardGeneric.h"
 #include "dialogs/GUIDialogKeyboardTouch.h"
 #include "dialogs/GUIDialogNumeric.h"
 #include "dialogs/GUIDialogOK.h"
@@ -243,7 +243,7 @@ void CGUIWindowManager::CreateWindows()
   Add(new CGUIDialogYesNo);
   Add(new CGUIDialogProgress);
   Add(new CGUIDialogExtendedProgressBar);
-  Add(new CGUIDialogKeyboardGeneric);
+  Add(new TEXTINPUT::CGUIDialogTextInput);
   Add(new CGUIDialogKeyboardTouch);
   Add(new CGUIDialogVolumeBar);
   Add(new CGUIDialogSeekBar);

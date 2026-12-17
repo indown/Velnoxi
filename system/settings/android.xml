@@ -28,5 +28,14 @@
         </setting>
       </group>
     </category>
+    <category id="input">
+      <group id="2">
+        <setting id="input.usebuiltinkeyboard" type="boolean" label="38901" help="38902">
+          <level>1</level>
+          <default>false</default>
+          <control type="toggle" />
+        </setting>
+      </group>
+    </category>
   </section>
 </settings>

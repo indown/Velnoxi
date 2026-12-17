@@ -1,0 +1,21 @@
+# Texts of Velnoxi, a fork of Kodi, which the language add-ons of Kodi do not have
+msgid ""
+msgstr ""
+"Project-Id-Version: Velnoxi\n"
+"Language: en_gb\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Label of a setting
+#: system/settings/android.xml
+msgctxt "#38901"
+msgid "Use the built-in keyboard"
+msgstr ""
+
+#. Description of the setting with label #38901
+#: system/settings/android.xml
+msgctxt "#38902"
+msgid "Type on the keyboard of this application instead of the one of the system. For when the keyboard of the system cannot be used with the remote."
+msgstr ""

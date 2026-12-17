@@ -10,6 +10,7 @@
 #include "XBMCApp.h"
 
 #include "platform/android/activity/JNIMainActivity.h"
+#include "platform/android/activity/JNISystemKeyboard.h"
 #include "platform/android/activity/JNIXBMCAudioManagerOnAudioFocusChangeListener.h"
 #include "platform/android/activity/JNIXBMCBroadcastReceiver.h"
 #include "platform/android/activity/JNIXBMCConnectivityManagerNetworkCallback.h"
@@ -116,6 +117,7 @@ extern "C" JNIEXPORT jint JNI_OnLoad(JavaVM *vm, void *reserved)
     return -1;
 
   CJNIMainActivity::RegisterNatives(env);
+  CJNISystemKeyboard::RegisterNatives(env);
   CJNIXBMCAudioManagerOnAudioFocusChangeListener::RegisterNatives(env);
   CJNIXBMCBroadcastReceiver::RegisterNatives(env);
   CJNIXBMCConnectivityManagerNetworkCallback::RegisterNatives(env);
