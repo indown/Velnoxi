@@ -7,7 +7,7 @@
 		<control type="group">
 			<animation effect="slide" start="0,240" end="0,0" time="260" tween="cubic" easing="out">WindowOpen</animation>
 			<animation effect="slide" start="0,0" end="0,240" time="200" tween="cubic" easing="in">WindowClose</animation>
-			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(osdcmssettings)]</visible>
+			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo)]</visible>
 
 			<!-- While playback is in a part the server has marked: leave it -->
 			<control type="button" id="9310">

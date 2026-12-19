@@ -1047,4 +1047,320 @@
 			<visible>String.IsEqual(ListItem.Property(speed),Player.PlaySpeed)</visible>
 		</control>
 	</include>
+
+	<!-- The panels for picture, sound and subtitles that open from the player stand on the right,
+	     so that the picture they change stays in view. A list or a slider that one of their rows
+	     opens takes their place. -->
+	<include name="VxPanelRow">
+		<height>70</height>
+		<textoffsetx>22</textoffsetx>
+		<aligny>center</aligny>
+		<font>vx_26</font>
+		<textcolor>vx_hi</textcolor>
+		<focusedcolor>vx_hi</focusedcolor>
+		<disabledcolor>vx_lo</disabledcolor>
+		<texturefocus border="22">velnoxi/row-sel.png</texturefocus>
+		<texturenofocus />
+	</include>
+	<include name="VxPanelHeading">
+		<left>36</left>
+		<top>14</top>
+		<width>608</width>
+		<height>50</height>
+		<aligny>center</aligny>
+		<font>vx_22</font>
+		<textcolor>vx_lo</textcolor>
+	</include>
+	<include name="VxPanelScrollbar">
+		<left>668</left>
+		<top>78</top>
+		<width>6</width>
+		<height>532</height>
+		<orientation>vertical</orientation>
+		<showonepage>false</showonepage>
+		<texturesliderbackground border="0,3,0,3">velnoxi/scroll-bg.png</texturesliderbackground>
+		<texturesliderbar border="0,3,0,3">velnoxi/scroll-bar.png</texturesliderbar>
+		<texturesliderbarfocus border="0,3,0,3">velnoxi/scroll-bar.png</texturesliderbarfocus>
+		<textureslidernib />
+		<textureslidernibfocus />
+	</include>
+	<include name="VxPlayerSettingsLayout">
+		<control type="group">
+			<left>1180</left>
+			<top>170</top>
+			<visible>!Window.IsVisible(sliderdialog) + !Window.IsVisible(selectdialog) + !Window.IsVisible(dialogselectvideo)</visible>
+			<control type="image">
+				<width>680</width>
+				<height>640</height>
+				<texture border="36">velnoxi/tint-36.png</texture>
+			</control>
+			<control type="label" id="2">
+				<include>VxPanelHeading</include>
+			</control>
+			<control type="grouplist" id="5">
+				<left>14</left>
+				<top>64</top>
+				<width>652</width>
+				<height>560</height>
+				<pagecontrol>60</pagecontrol>
+				<onup>5</onup>
+				<ondown>5</ondown>
+			</control>
+			<control type="scrollbar" id="60">
+				<include>VxPanelScrollbar</include>
+			</control>
+			<control type="button" id="7">
+				<include>VxPanelRow</include>
+			</control>
+			<control type="radiobutton" id="8">
+				<include>VxPanelRow</include>
+				<radiowidth>64</radiowidth>
+				<radioheight>36</radioheight>
+				<textureradioonfocus>velnoxi/switch-on.png</textureradioonfocus>
+				<textureradioonnofocus>velnoxi/switch-on.png</textureradioonnofocus>
+				<textureradioofffocus>velnoxi/switch-off.png</textureradioofffocus>
+				<textureradiooffnofocus>velnoxi/switch-off.png</textureradiooffnofocus>
+				<textureradioondisabled colordiffuse="60FFFFFF">velnoxi/switch-on.png</textureradioondisabled>
+				<textureradiooffdisabled colordiffuse="60FFFFFF">velnoxi/switch-off.png</textureradiooffdisabled>
+			</control>
+			<control type="spincontrolex" id="9">
+				<include>VxPanelRow</include>
+				<spinwidth>28</spinwidth>
+				<spinheight>28</spinheight>
+				<textureup colordiffuse="vx_lo">velnoxi/icon-up.png</textureup>
+				<texturedown colordiffuse="vx_lo">velnoxi/icon-down.png</texturedown>
+				<textureupfocus colordiffuse="vx_hi">velnoxi/icon-up.png</textureupfocus>
+				<texturedownfocus colordiffuse="vx_hi">velnoxi/icon-down.png</texturedownfocus>
+				<textureupdisabled colordiffuse="30FFFFFF">velnoxi/icon-up.png</textureupdisabled>
+				<texturedowndisabled colordiffuse="30FFFFFF">velnoxi/icon-down.png</texturedowndisabled>
+			</control>
+			<control type="image" id="11">
+				<height>2</height>
+				<texture>velnoxi/line.png</texture>
+			</control>
+			<control type="edit" id="12">
+				<include>VxPanelRow</include>
+			</control>
+			<control type="sliderex" id="13">
+				<include>VxPanelRow</include>
+				<sliderwidth>220</sliderwidth>
+				<sliderheight>20</sliderheight>
+				<texturesliderbar border="4,0,4,0">velnoxi/slider-bar.png</texturesliderbar>
+				<textureslidernib>velnoxi/seek-knob.png</textureslidernib>
+				<textureslidernibfocus>velnoxi/seek-knob.png</textureslidernibfocus>
+			</control>
+			<control type="label" id="14">
+				<height>56</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>vx_22</font>
+				<textcolor>vx_lo</textcolor>
+			</control>
+		</control>
+	</include>
+
+	<include name="VxPanelSelectBack">
+		<param name="rows">1</param>
+		<param name="height">150</param>
+		<definition>
+			<control type="image">
+				<width>680</width>
+				<height>$PARAM[height]</height>
+				<texture border="36">velnoxi/tint-36.png</texture>
+				<visible>Integer.IsEqual(Container(3).NumItems,$PARAM[rows])</visible>
+			</control>
+		</definition>
+	</include>
+	<include name="VxPanelSelectRow">
+		<control type="label">
+			<left>22</left>
+			<width>560</width>
+			<height>70</height>
+			<aligny>center</aligny>
+			<font>vx_26</font>
+			<textcolor>vx_hi</textcolor>
+			<selectedcolor>vx_hi</selectedcolor>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="image">
+			<left>602</left>
+			<top>21</top>
+			<width>28</width>
+			<height>28</height>
+			<texture colordiffuse="vx_hi">velnoxi/icon-check.png</texture>
+			<visible>ListItem.IsSelected</visible>
+		</control>
+	</include>
+	<include name="VxPanelSelectLayout">
+		<control type="group">
+			<left>1180</left>
+			<top>170</top>
+			<include content="VxPanelSelectBack">
+				<param name="rows">1</param>
+				<param name="height">150</param>
+			</include>
+			<include content="VxPanelSelectBack">
+				<param name="rows">2</param>
+				<param name="height">220</param>
+			</include>
+			<include content="VxPanelSelectBack">
+				<param name="rows">3</param>
+				<param name="height">290</param>
+			</include>
+			<include content="VxPanelSelectBack">
+				<param name="rows">4</param>
+				<param name="height">360</param>
+			</include>
+			<include content="VxPanelSelectBack">
+				<param name="rows">5</param>
+				<param name="height">430</param>
+			</include>
+			<include content="VxPanelSelectBack">
+				<param name="rows">6</param>
+				<param name="height">500</param>
+			</include>
+			<include content="VxPanelSelectBack">
+				<param name="rows">7</param>
+				<param name="height">570</param>
+			</include>
+			<control type="image">
+				<width>680</width>
+				<height>640</height>
+				<texture border="36">velnoxi/tint-36.png</texture>
+				<visible>Integer.IsGreater(Container(3).NumItems,7)</visible>
+			</control>
+			<control type="label" id="1">
+				<include>VxPanelHeading</include>
+			</control>
+			<control type="list" id="3">
+				<left>14</left>
+				<top>64</top>
+				<width>652</width>
+				<height>560</height>
+				<pagecontrol>61</pagecontrol>
+				<onup>3</onup>
+				<ondown>3</ondown>
+				<scrolltime>200</scrolltime>
+				<itemlayout width="652" height="70">
+					<include>VxPanelSelectRow</include>
+				</itemlayout>
+				<focusedlayout width="652" height="70">
+					<control type="image">
+						<width>652</width>
+						<height>70</height>
+						<texture border="22">velnoxi/row-sel.png</texture>
+						<visible>Control.HasFocus(3)</visible>
+					</control>
+					<include>VxPanelSelectRow</include>
+				</focusedlayout>
+			</control>
+			<control type="scrollbar" id="61">
+				<include>VxPanelScrollbar</include>
+			</control>
+		</control>
+	</include>
+
+	<!-- Estuary's settings dialog, as it was, for the dialogs that do not belong to the player -->
+	<include name="VxStockSettingsLayout">
+		<control type="group">
+			<top>105</top>
+			<centerleft>50%</centerleft>
+			<width>1520</width>
+			<include>Animation_DialogPopupVisible</include>
+			<visible>!Window.IsVisible(sliderdialog)</visible>
+			<include content="DialogBackgroundCommons">
+				<param name="width" value="1520" />
+				<param name="height" value="870" />
+				<param name="header_label" value="" />
+				<param name="header_id" value="2" />
+			</include>
+			<control type="image">
+				<left>10</left>
+				<top>80</top>
+				<width>1200</width>
+				<height>790</height>
+				<texture border="40">buttons/dialogbutton-nofo.png</texture>
+			</control>
+			<control type="grouplist" id="5">
+				<description>control area</description>
+				<left>29</left>
+				<top>100</top>
+				<width>1160</width>
+				<height>750</height>
+				<pagecontrol>60</pagecontrol>
+				<onleft>9000</onleft>
+				<onright>60</onright>
+				<onup>5</onup>
+				<ondown>5</ondown>
+			</control>
+			<control type="button" id="7">
+				<description>Default Button</description>
+				<include>DefaultSettingButton</include>
+			</control>
+			<control type="radiobutton" id="8">
+				<description>Default RadioButton</description>
+				<include>DefaultSettingButton</include>
+			</control>
+			<control type="spincontrolex" id="9">
+				<description>Default SpinControlex</description>
+				<include>DefaultSettingButton</include>
+			</control>
+			<control type="image" id="11">
+				<description>separator image</description>
+				<height>3</height>
+				<texture colordiffuse="AAAAAAAA" border="3">dialogs/separator-grey.png</texture>
+			</control>
+			<control type="edit" id="12">
+				<include>DefaultSettingButton</include>
+			</control>
+			<control type="sliderex" id="13">
+				<description>Default Slider</description>
+				<include>DefaultSettingButton</include>
+				<textwidth>800</textwidth>
+			</control>
+			<control type="label" id="14">
+				<description>Default Label</description>
+				<include>DefaultSettingLabel</include>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>1210</left>
+				<top>92</top>
+				<orientation>vertical</orientation>
+				<width>300</width>
+				<height>280</height>
+				<itemgap>-10</itemgap>
+				<onleft>5</onleft>
+				<onright>5</onright>
+				<include content="DefaultDialogButton">
+					<param name="id" value="28" />
+					<param name="label" value="" />
+				</include>
+				<include content="DefaultDialogButton">
+					<param name="id" value="29" />
+					<param name="label" value="" />
+				</include>
+				<include content="DefaultDialogButton">
+					<param name="id" value="30" />
+					<param name="label" value="" />
+				</include>
+			</control>
+			<control type="scrollbar" id="60">
+				<left>1189</left>
+				<top>100</top>
+				<width>12</width>
+				<height>750</height>
+				<orientation>vertical</orientation>
+				<onleft>5</onleft>
+				<onright>9000</onright>
+				<animation effect="fade" start="0" end="100" delay="300" time="320">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+			</control>
+			<control type="gamecontroller" id="100">
+				<top>550</top>
+				<right>20</right>
+				<height>290</height>
+				<width>290</width>
+			</control>
+		</control>
+	</include>
 </includes>
