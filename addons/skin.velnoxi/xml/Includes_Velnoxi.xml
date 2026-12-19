@@ -910,7 +910,7 @@
 	</variable>
 
 	<!-- A round or capsule key of the player bar; white under focus -->
-	<include name="VxKey">
+	<include name="VxPlayerKey">
 		<top>942</top>
 		<height>72</height>
 		<texturefocus border="36">velnoxi/focus-72.png</texturefocus>

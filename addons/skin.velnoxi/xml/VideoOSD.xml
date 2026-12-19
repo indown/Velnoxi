@@ -15,7 +15,7 @@
 				<top>770</top>
 				<width>280</width>
 				<texturenofocus border="36">velnoxi/k-soft.png</texturenofocus>
-				<include>VxKey</include>
+				<include>VxPlayerKey</include>
 				<label>$VAR[VxSegmentLabel]</label>
 				<ondown>9308</ondown>
 				<onclick>Dialog.Close(videoosd)</onclick>
@@ -26,7 +26,7 @@
 				<left>104</left>
 				<width>72</width>
 				<texturenofocus />
-				<include>VxKey</include>
+				<include>VxPlayerKey</include>
 				<onright>9301</onright>
 				<onclick>PlayerControl(Previous)</onclick>
 			</control>
@@ -50,7 +50,7 @@
 				<left>184</left>
 				<width>88</width>
 				<texturenofocus />
-				<include>VxKey</include>
+				<include>VxPlayerKey</include>
 				<label>−10</label>
 				<onleft>9300</onleft>
 				<onright>9302</onright>
@@ -60,7 +60,7 @@
 				<left>280</left>
 				<width>72</width>
 				<texturenofocus border="36">velnoxi/k-soft.png</texturenofocus>
-				<include>VxKey</include>
+				<include>VxPlayerKey</include>
 				<onleft>9301</onleft>
 				<onright>9303</onright>
 				<onclick>PlayerControl(Play)</onclick>
@@ -101,7 +101,7 @@
 				<left>360</left>
 				<width>88</width>
 				<texturenofocus />
-				<include>VxKey</include>
+				<include>VxPlayerKey</include>
 				<label>+10</label>
 				<onleft>9302</onleft>
 				<onright>9304</onright>
@@ -111,7 +111,7 @@
 				<left>456</left>
 				<width>72</width>
 				<texturenofocus />
-				<include>VxKey</include>
+				<include>VxPlayerKey</include>
 				<onleft>9303</onleft>
 				<onright>9305</onright>
 				<onclick>PlayerControl(Next)</onclick>
@@ -140,7 +140,7 @@
 				<textoffsetx>70</textoffsetx>
 				<textwidth>74</textwidth>
 				<texturenofocus border="36">velnoxi/k-soft.png</texturenofocus>
-				<include>VxKey</include>
+				<include>VxPlayerKey</include>
 				<label>$LOCALIZE[31913]</label>
 				<onleft>9304</onleft>
 				<onright>9306</onright>
@@ -170,7 +170,7 @@
 				<textoffsetx>70</textoffsetx>
 				<textwidth>74</textwidth>
 				<texturenofocus border="36">velnoxi/k-soft.png</texturenofocus>
-				<include>VxKey</include>
+				<include>VxPlayerKey</include>
 				<label>$LOCALIZE[31912]</label>
 				<onleft>9305</onleft>
 				<onright>9307</onright>
@@ -200,7 +200,7 @@
 				<textoffsetx>64</textoffsetx>
 				<textwidth>84</textwidth>
 				<texturenofocus border="36">velnoxi/k-soft.png</texturenofocus>
-				<include>VxKey</include>
+				<include>VxPlayerKey</include>
 				<label>$INFO[Player.PlaySpeed,,×]</label>
 				<onleft>9306</onleft>
 				<onright>9308</onright>
@@ -230,7 +230,7 @@
 				<textoffsetx>70</textoffsetx>
 				<textwidth>74</textwidth>
 				<texturenofocus border="36">velnoxi/k-soft.png</texturenofocus>
-				<include>VxKey</include>
+				<include>VxPlayerKey</include>
 				<label>$LOCALIZE[31915]</label>
 				<onleft>9307</onleft>
 				<onup>9310</onup>
