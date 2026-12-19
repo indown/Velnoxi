@@ -286,6 +286,15 @@
 		<onclick condition="!String.IsEqual(ListItem.DBTYPE,episode) + !String.IsEqual(ListItem.DBTYPE,tvshow)">SetProperty(vx.kind,movie,home)</onclick>
 		<onclick>ActivateWindow(1120)</onclick>
 	</include>
+	<!-- What a wall holds: a folder or a collection is a wall again, anything else has its page -->
+	<include name="VxOpenFromWall">
+		<onclick condition="!String.IsEmpty(ListItem.Property(emby.list))">Emby.Browse($INFO[ListItem.Property(emby.list)],$INFO[ListItem.Property(emby.kind)],$ESCINFO[ListItem.Label])</onclick>
+		<onclick condition="String.IsEmpty(ListItem.Property(emby.list)) + String.IsEqual(ListItem.DBTYPE,episode)">SetProperty(vx.id,$INFO[ListItem.Property(emby.seriesid)],home)</onclick>
+		<onclick condition="String.IsEmpty(ListItem.Property(emby.list)) + !String.IsEqual(ListItem.DBTYPE,episode)">SetProperty(vx.id,$INFO[ListItem.Property(emby.id)],home)</onclick>
+		<onclick condition="String.IsEmpty(ListItem.Property(emby.list)) + [String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,tvshow)]">SetProperty(vx.kind,series,home)</onclick>
+		<onclick condition="String.IsEmpty(ListItem.Property(emby.list)) + !String.IsEqual(ListItem.DBTYPE,episode) + !String.IsEqual(ListItem.DBTYPE,tvshow)">SetProperty(vx.kind,movie,home)</onclick>
+		<onclick condition="String.IsEmpty(ListItem.Property(emby.list))">ActivateWindow(1120)</onclick>
+	</include>
 
 	<include name="VxFocusZoom">
 		<animation effect="zoom" start="100" end="105" center="auto" time="160" tween="cubic" easing="out">Focus</animation>
@@ -476,14 +485,228 @@
 
 	<!-- Library page: one of the server's lists by name, or what the last search found -->
 	<variable name="VxLibraryPath">
-		<value condition="String.IsEqual(Window(home).Property(vx.library),search)">search/$INFO[Skin.String(vx.search)]</value>
 		<value>$INFO[Window(home).Property(vx.library)]</value>
 	</variable>
+
+	<!-- Walls: what the core says of the one on screen, see EmbyService.h -->
+	<expression name="VxWallFolders">String.IsEqual(Window(home).Property(emby.wall.kind),folder)</expression>
+	<expression name="VxWallOptions">!String.IsEqual(Window(home).Property(emby.wall.kind),search)</expression>
+	<expression name="VxWallLetters">String.Contains(Window(home).Property(emby.wall.options),letters=true)</expression>
+	<expression name="VxWallGenres">String.IsEqual(Window(home).Property(emby.wall.kind),movies) | String.IsEqual(Window(home).Property(emby.wall.kind),tvshows)</expression>
+	<expression name="VxWallReversed">String.IsEqual(Window(home).Property(emby.wall.reversed),true)</expression>
+	<variable name="VxWallSortLabel">
+		<value condition="String.IsEqual(Window(home).Property(emby.wall.sort),added)">$LOCALIZE[31954]</value>
+		<value condition="String.IsEqual(Window(home).Property(emby.wall.sort),released)">$LOCALIZE[31955]</value>
+		<value condition="String.IsEqual(Window(home).Property(emby.wall.sort),rating)">$LOCALIZE[31956]</value>
+		<value>$LOCALIZE[31953]</value>
+	</variable>
+	<variable name="VxWallFilterLabel">
+		<value condition="String.IsEqual(Window(home).Property(emby.wall.filter),unplayed)">$LOCALIZE[31949]</value>
+		<value condition="String.IsEqual(Window(home).Property(emby.wall.filter),favourite)">$LOCALIZE[31906]</value>
+		<value>$LOCALIZE[31948]</value>
+	</variable>
+	<variable name="VxWallState">
+		<value condition="$EXP[VxWallReversed]">$VAR[VxWallSortLabel] · $LOCALIZE[31957] · $VAR[VxWallFilterLabel]$INFO[Window(home).Property(emby.wall.genrename), · ]</value>
+		<value>$VAR[VxWallSortLabel] · $VAR[VxWallFilterLabel]$INFO[Window(home).Property(emby.wall.genrename), · ]</value>
+	</variable>
+	<variable name="VxWallCount">
+		<value condition="$EXP[VxWallFolders]">$INFO[Container(50).NumItems] $LOCALIZE[31959]</value>
+		<value>$INFO[Container(50).NumItems] $LOCALIZE[31958]</value>
+	</variable>
+	<variable name="VxWallGenreLabel">
+		<value condition="!String.IsEmpty(Window(home).Property(emby.wall.genrename))">$INFO[Window(home).Property(emby.wall.genrename)]</value>
+		<value>$LOCALIZE[31951]</value>
+	</variable>
+	<variable name="VxWallArrow">
+		<value condition="String.IsEqual(Window(home).Property(emby.wall.order),descending)">velnoxi/icon-down.png</value>
+		<value>velnoxi/icon-up.png</value>
+	</variable>
+	<!-- The genres of a library are only asked for while the user chooses one -->
+	<variable name="VxWallGenresPath">
+		<value condition="!String.IsEmpty(Window.Property(vx.genres))">emby://$INFO[Window(home).Property(emby.server)]/genres/$INFO[Window(home).Property(vx.library)]/?rev=$INFO[Window(home).Property(emby.revision)]</value>
+	</variable>
+
+	<!-- A poster on a wall, with how far the user has watched what it stands for -->
+	<include name="VxWallPoster">
+		<!-- what has no picture is a tile with its name -->
+		<control type="group">
+			<visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Art(thumb))</visible>
+			<control type="image">
+				<width>208</width>
+				<height>312</height>
+				<texture border="22">velnoxi/tile-22.png</texture>
+			</control>
+			<control type="textbox">
+				<left>18</left>
+				<top>96</top>
+				<width>172</width>
+				<height>120</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>vx_24</font>
+				<textcolor>vx_mid</textcolor>
+				<label>$VAR[VxCardTitle]</label>
+			</control>
+		</control>
+		<include>VxPosterBody</include>
+		<include content="VxCardProgress">
+			<param name="top">290</param>
+			<param name="width">172</param>
+		</include>
+		<control type="group">
+			<visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
+			<control type="image">
+				<left>160</left>
+				<top>8</top>
+				<width>40</width>
+				<height>40</height>
+				<texture>velnoxi/badge-40.png</texture>
+			</control>
+			<control type="image">
+				<left>168</left>
+				<top>16</top>
+				<width>24</width>
+				<height>24</height>
+				<texture colordiffuse="vx_hi">velnoxi/icon-check.png</texture>
+			</control>
+		</control>
+		<control type="group">
+			<visible>!Integer.IsGreater(ListItem.PlayCount,0) + Integer.IsGreater(ListItem.Property(unwatchedepisodes),0)</visible>
+			<control type="image">
+				<left>160</left>
+				<top>8</top>
+				<width>40</width>
+				<height>40</height>
+				<texture>velnoxi/badge-40.png</texture>
+			</control>
+			<control type="label">
+				<left>160</left>
+				<top>8</top>
+				<width>40</width>
+				<height>40</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>vx_21m</font>
+				<textcolor>vx_hi</textcolor>
+				<label>$INFO[ListItem.Property(unwatchedepisodes)]</label>
+			</control>
+		</control>
+	</include>
+	<!-- What a folder holds: a folder again, or a video with its picture and length -->
+	<include name="VxWallTile">
+		<control type="group">
+			<visible>ListItem.IsFolder</visible>
+			<control type="image">
+				<width>320</width>
+				<height>180</height>
+				<texture border="22">velnoxi/tile-22.png</texture>
+			</control>
+			<control type="image">
+				<left>124</left>
+				<top>54</top>
+				<width>72</width>
+				<height>72</height>
+				<texture colordiffuse="vx_mid">velnoxi/icon-folder.png</texture>
+			</control>
+		</control>
+		<control type="group">
+			<visible>!ListItem.IsFolder</visible>
+			<control type="image">
+				<width>320</width>
+				<height>180</height>
+				<texture border="22">velnoxi/tile-22.png</texture>
+			</control>
+			<control type="image">
+				<left>140</left>
+				<top>70</top>
+				<width>40</width>
+				<height>40</height>
+				<texture colordiffuse="vx_lo">velnoxi/icon-play.png</texture>
+				<visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb))</visible>
+			</control>
+			<control type="image">
+				<width>320</width>
+				<height>180</height>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+				<texture diffuse="velnoxi/mask-wide.png" background="true">$VAR[VxPosterImage]</texture>
+			</control>
+			<include content="VxCardProgress">
+				<param name="top">158</param>
+				<param name="width">284</param>
+			</include>
+		</control>
+	</include>
+	<!-- A row of the panel for order and filter; white under focus -->
+	<include name="VxWallOption">
+		<left>26</left>
+		<width>448</width>
+		<height>64</height>
+		<texturefocus border="32">velnoxi/focus-64.png</texturefocus>
+		<texturenofocus />
+		<font>vx_26</font>
+		<textcolor>vx_mid</textcolor>
+		<focusedcolor>vx_ink</focusedcolor>
+		<textoffsetx>24</textoffsetx>
+		<aligny>center</aligny>
+	</include>
+	<!-- The mark beside the row that is in force: dark while the row is white -->
+	<include name="VxWallMark">
+		<param name="texture">velnoxi/icon-check.png</param>
+		<definition>
+			<control type="image">
+				<left>428</left>
+				<top>$PARAM[top]</top>
+				<width>28</width>
+				<height>28</height>
+				<texture colordiffuse="vx_hi">$PARAM[texture]</texture>
+				<visible>[$PARAM[when]] + !Control.HasFocus($PARAM[row])</visible>
+			</control>
+			<control type="image">
+				<left>428</left>
+				<top>$PARAM[top]</top>
+				<width>28</width>
+				<height>28</height>
+				<texture colordiffuse="vx_ink">$PARAM[texture]</texture>
+				<visible>[$PARAM[when]] + Control.HasFocus($PARAM[row])</visible>
+			</control>
+		</definition>
+	</include>
+	<!-- A letter of the rail beside a wall under letters: moving onto it brings its titles up -->
+	<include name="VxLetter">
+		<definition>
+			<control type="image">
+				<top>$PARAM[top]</top>
+				<width>44</width>
+				<height>30</height>
+				<texture border="15">velnoxi/sel-30.png</texture>
+				<visible>String.IsEqual(Container(50).ListItem.SortLetter,$PARAM[letter]) + !ControlGroup(8800).HasFocus</visible>
+			</control>
+			<control type="button" id="$PARAM[id]">
+				<top>$PARAM[top]</top>
+				<width>44</width>
+				<height>30</height>
+				<texturefocus border="15">velnoxi/focus-30.png</texturefocus>
+				<texturenofocus />
+				<font>vx_21m</font>
+				<textcolor>vx_mid</textcolor>
+				<focusedcolor>vx_ink</focusedcolor>
+				<disabledcolor>33FFFFFF</disabledcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<label>$PARAM[letter]</label>
+				<onup>$PARAM[up]</onup>
+				<ondown>$PARAM[down]</ondown>
+				<onleft>50</onleft>
+				<onback>50</onback>
+				<onfocus>Emby.JumpToLetter(50,$PARAM[letter])</onfocus>
+				<onclick>SetFocus(50)</onclick>
+				<enable>String.Contains(Window(home).Property(emby.letters),$PARAM[letter])</enable>
+			</control>
+		</definition>
+	</include>
 	<variable name="VxLibraryTitle">
-		<value condition="String.IsEqual(Window(home).Property(vx.library),movies)">$LOCALIZE[31904]</value>
-		<value condition="String.IsEqual(Window(home).Property(vx.library),tvshows)">$LOCALIZE[31905]</value>
-		<value condition="String.IsEqual(Window(home).Property(vx.library),favourites)">$LOCALIZE[31906]</value>
-		<value>$LOCALIZE[137]　$INFO[Skin.String(vx.search)]</value>
+		<value condition="String.IsEqual(Window(home).Property(emby.wall.kind),search)">$LOCALIZE[137]　$INFO[Window(home).Property(emby.wall.title)]</value>
+		<value>$INFO[Window(home).Property(emby.wall.title)]</value>
 	</variable>
 
 	<!-- Detail page: everything about the item comes from a hidden list that holds just that item. -->

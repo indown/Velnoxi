@@ -1173,3 +1173,79 @@ msgstr ""
 msgctxt "#31940"
 msgid "Speed"
 msgstr ""
+
+msgctxt "#31941"
+msgid "Order and filter"
+msgstr ""
+
+msgctxt "#31942"
+msgid "Order"
+msgstr ""
+
+msgctxt "#31943"
+msgid "Name"
+msgstr ""
+
+msgctxt "#31944"
+msgid "Date added"
+msgstr ""
+
+msgctxt "#31945"
+msgid "Release"
+msgstr ""
+
+msgctxt "#31946"
+msgid "Rating"
+msgstr ""
+
+msgctxt "#31947"
+msgid "Show"
+msgstr ""
+
+msgctxt "#31948"
+msgid "Everything"
+msgstr ""
+
+msgctxt "#31949"
+msgid "Not watched"
+msgstr ""
+
+msgctxt "#31950"
+msgid "Genre"
+msgstr ""
+
+msgctxt "#31951"
+msgid "All genres"
+msgstr ""
+
+msgctxt "#31952"
+msgid "Choose the order again to turn it round"
+msgstr ""
+
+msgctxt "#31953"
+msgid "By name"
+msgstr ""
+
+msgctxt "#31954"
+msgid "By date added"
+msgstr ""
+
+msgctxt "#31955"
+msgid "By release"
+msgstr ""
+
+msgctxt "#31956"
+msgid "By rating"
+msgstr ""
+
+msgctxt "#31957"
+msgid "reversed"
+msgstr ""
+
+msgctxt "#31958"
+msgid "titles"
+msgstr ""
+
+msgctxt "#31959"
+msgid "items"
+msgstr ""

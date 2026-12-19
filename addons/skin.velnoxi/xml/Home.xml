@@ -148,8 +148,7 @@
 				<label>$LOCALIZE[31904]</label>
 				<onleft>7002</onleft>
 				<onright>7004</onright>
-				<onclick>SetProperty(vx.library,movies,home)</onclick>
-				<onclick>ActivateWindow(1121)</onclick>
+				<onclick>Emby.Browse(movies,movies,$LOCALIZE[31904])</onclick>
 			</control>
 			<control type="button" id="7004">
 				<left>1012</left>
@@ -157,8 +156,7 @@
 				<label>$LOCALIZE[31905]</label>
 				<onleft>7003</onleft>
 				<onright>7005</onright>
-				<onclick>SetProperty(vx.library,tvshows,home)</onclick>
-				<onclick>ActivateWindow(1121)</onclick>
+				<onclick>Emby.Browse(tvshows,tvshows,$LOCALIZE[31905])</onclick>
 			</control>
 			<control type="button" id="7005">
 				<left>1138</left>
@@ -166,8 +164,7 @@
 				<label>$LOCALIZE[31906]</label>
 				<onleft>7004</onleft>
 				<onright>7006</onright>
-				<onclick>SetProperty(vx.library,favourites,home)</onclick>
-				<onclick>ActivateWindow(1121)</onclick>
+				<onclick>Emby.Browse(favourites,favourites,$LOCALIZE[31906])</onclick>
 			</control>
 			<control type="label">
 				<left>1500</left>

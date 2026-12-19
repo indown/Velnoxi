@@ -8,6 +8,7 @@
 	<!-- Leaving for good forgets what was chosen; leaving to play does not, it comes back here -->
 	<onunload condition="!Player.HasVideo">SetFocus(62,0,absolute)</onunload>
 	<onunload condition="!Player.HasVideo">ClearProperty(vx.choice,home)</onunload>
+	<onunload condition="Window.Next(home)">Emby.BrowseEnd</onunload>
 	<controls>
 		<control type="image">
 			<left>0</left>
@@ -424,7 +425,7 @@
 							</control>
 						</control>
 					</focusedlayout>
-					<onclick>noop</onclick>
+					<onclick>Emby.Browse(person/$INFO[ListItem.Property(emby.id)],person,$ESCINFO[ListItem.Label],$ESCINFO[ListItem.Art(thumb)])</onclick>
 					<content>$VAR[VxDPeoplePath]</content>
 				</control>
 				<control type="label">

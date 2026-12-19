@@ -1,19 +1,88 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Everything of one kind on the server, or what a search found, as a wall of posters.
-     Which list it is comes from the home window: vx.library names a list below the server. -->
+<!-- One of the long lists of the server as a wall: posters, or what a folder holds. The core
+     says which list and in what order through properties of the home window, see
+     EmbyService.h; Emby.Browse opens it. Left of the wall is the panel for order and filter,
+     right of it, while the titles stand under letters, the letters. -->
 <window type="window" id="1121">
 	<defaultcontrol always="true">50</defaultcontrol>
 	<backgroundcolor>vx_night</backgroundcolor>
+	<onunload>ClearProperty(vx.genres)</onunload>
+	<onunload condition="Window.Next(home)">Emby.BrowseEnd</onunload>
 	<controls>
-		<control type="label">
+		<!-- What it is, where in it, and how it is ordered -->
+		<control type="grouplist">
 			<left>96</left>
 			<top>52</top>
-			<width>1200</width>
+			<width>1300</width>
 			<height>64</height>
-			<aligny>center</aligny>
-			<font>vx_36m</font>
-			<textcolor>vx_hi</textcolor>
-			<label>$VAR[VxLibraryTitle]</label>
+			<orientation>horizontal</orientation>
+			<itemgap>0</itemgap>
+			<!-- room for the portrait below, which is taller than this line -->
+			<control type="group">
+				<width>120</width>
+				<height>64</height>
+				<visible>String.IsEqual(Window(home).Property(emby.wall.kind),person) + !String.IsEmpty(Window(home).Property(emby.wall.image))</visible>
+			</control>
+			<control type="label">
+				<width min="0" max="500">auto</width>
+				<height>64</height>
+				<aligny>center</aligny>
+				<font>vx_36m</font>
+				<textcolor>vx_hi</textcolor>
+				<label>$INFO[Window(home).Property(emby.wall.parent)]</label>
+				<visible>!String.IsEmpty(Window(home).Property(emby.wall.parent))</visible>
+			</control>
+			<control type="group">
+				<width>58</width>
+				<height>64</height>
+				<visible>!String.IsEmpty(Window(home).Property(emby.wall.parent))</visible>
+				<control type="image">
+					<left>14</left>
+					<top>17</top>
+					<width>30</width>
+					<height>30</height>
+					<texture colordiffuse="vx_lo">velnoxi/icon-chev.png</texture>
+				</control>
+			</control>
+			<control type="label">
+				<width min="0" max="700">auto</width>
+				<height>64</height>
+				<aligny>center</aligny>
+				<font>vx_36m</font>
+				<textcolor>vx_hi</textcolor>
+				<label>$VAR[VxLibraryTitle]</label>
+			</control>
+			<control type="group">
+				<width>62</width>
+				<height>64</height>
+				<visible>$EXP[VxWallOptions]</visible>
+				<control type="image">
+					<left>30</left>
+					<top>14</top>
+					<width>2</width>
+					<height>36</height>
+					<texture colordiffuse="33FFFFFF">colors/white.png</texture>
+				</control>
+			</control>
+			<control type="label">
+				<width min="0" max="700">auto</width>
+				<height>64</height>
+				<aligny>center</aligny>
+				<font>vx_26</font>
+				<textcolor>vx_mid</textcolor>
+				<label>$VAR[VxWallState]</label>
+				<visible>$EXP[VxWallOptions]</visible>
+			</control>
+		</control>
+		<!-- Whose work it is: the photo starts above its circle, as the cast does on the page of a film -->
+		<control type="image">
+			<left>96</left>
+			<top>20</top>
+			<width>96</width>
+			<height>112</height>
+			<aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
+			<texture diffuse="velnoxi/mask-portrait.png" background="true">$INFO[Window(home).Property(emby.wall.image)]</texture>
+			<visible>String.IsEqual(Window(home).Property(emby.wall.kind),person) + !String.IsEmpty(Window(home).Property(emby.wall.image))</visible>
 		</control>
 		<control type="label">
 			<left>1324</left>
@@ -22,9 +91,9 @@
 			<height>64</height>
 			<align>right</align>
 			<aligny>center</aligny>
-			<font>vx_24</font>
+			<font>vx_26</font>
 			<textcolor>vx_lo</textcolor>
-			<label>$INFO[Container(50).NumItems]</label>
+			<label>$VAR[VxWallCount]</label>
 			<visible>!Container(50).IsUpdating + !Integer.IsEqual(Container(50).NumItems,0)</visible>
 		</control>
 		<control type="label">
@@ -38,6 +107,18 @@
 			<label>$LOCALIZE[31924]</label>
 			<visible>!Container(50).IsUpdating + Integer.IsEqual(Container(50).NumItems,0)</visible>
 		</control>
+
+		<!-- From inside a folder Back leads to the wall it is on: Back is a move to this, which
+		     goes back and hands the focus on. A move keeps the page open, a command alone does
+		     not. -->
+		<control type="button" id="59">
+			<width>1</width>
+			<height>1</height>
+			<texturefocus />
+			<texturenofocus />
+			<onfocus>Emby.BrowseBack</onfocus>
+			<onfocus>SetFocus(50)</onfocus>
+		</control>
 		<control type="panel" id="50">
 			<left>74</left>
 			<top>132</top>
@@ -45,11 +126,27 @@
 			<height>948</height>
 			<orientation>vertical</orientation>
 			<scrolltime tween="cubic" easing="out">320</scrolltime>
+			<itemlayout width="352" height="290" condition="$EXP[VxWallFolders]">
+				<control type="group">
+					<left>22</left>
+					<top>24</top>
+					<include>VxWallTile</include>
+					<control type="label">
+						<top>192</top>
+						<width>320</width>
+						<height>34</height>
+						<aligny>center</aligny>
+						<font>vx_22</font>
+						<textcolor>vx_lo</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</control>
+			</itemlayout>
 			<itemlayout width="253" height="412">
 				<control type="group">
 					<left>22</left>
 					<top>24</top>
-					<include>VxPosterBody</include>
+					<include>VxWallPoster</include>
 					<control type="label">
 						<top>322</top>
 						<width>208</width>
@@ -59,15 +156,52 @@
 						<textcolor>vx_lo</textcolor>
 						<label>$VAR[VxCardTitle]</label>
 					</control>
+					<control type="label">
+						<top>354</top>
+						<width>208</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>vx_21</font>
+						<textcolor>vx_lo</textcolor>
+						<label>$INFO[ListItem.Year]</label>
+						<visible>String.IsEqual(Window(home).Property(emby.wall.kind),person)</visible>
+					</control>
 				</control>
 			</itemlayout>
+			<focusedlayout width="352" height="290" condition="$EXP[VxWallFolders]">
+				<control type="group">
+					<left>22</left>
+					<top>24</top>
+					<control type="group">
+						<animation effect="zoom" start="100" end="105" center="160,90" time="180" tween="cubic" easing="out" condition="Control.HasFocus(50)">Conditional</animation>
+						<include>VxWallTile</include>
+						<control type="image">
+							<left>-5</left>
+							<top>-5</top>
+							<width>330</width>
+							<height>190</height>
+							<texture border="40">velnoxi/ring-22.png</texture>
+							<visible>Control.HasFocus(50)</visible>
+						</control>
+					</control>
+					<control type="label">
+						<top>198</top>
+						<width>320</width>
+						<height>34</height>
+						<aligny>center</aligny>
+						<font>vx_22</font>
+						<textcolor>vx_hi</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</control>
+			</focusedlayout>
 			<focusedlayout width="253" height="412">
 				<control type="group">
 					<left>22</left>
 					<top>24</top>
 					<control type="group">
 						<animation effect="zoom" start="100" end="106" center="104,156" time="180" tween="cubic" easing="out" condition="Control.HasFocus(50)">Conditional</animation>
-						<include>VxPosterBody</include>
+						<include>VxWallPoster</include>
 						<control type="image">
 							<left>-5</left>
 							<top>-5</top>
@@ -86,10 +220,568 @@
 						<textcolor>vx_hi</textcolor>
 						<label>$VAR[VxCardTitle]</label>
 					</control>
+					<control type="label">
+						<top>362</top>
+						<width>208</width>
+						<height>30</height>
+						<aligny>center</aligny>
+						<font>vx_21</font>
+						<textcolor>vx_lo</textcolor>
+						<label>$INFO[ListItem.Year]</label>
+						<visible>String.IsEqual(Window(home).Property(emby.wall.kind),person)</visible>
+					</control>
 				</control>
 			</focusedlayout>
-			<include>VxOpenDetail</include>
-			<content>emby://$INFO[Window(home).Property(emby.server)]/$VAR[VxLibraryPath]/?rev=$INFO[Window(home).Property(emby.revision)]</content>
+			<include>VxOpenFromWall</include>
+			<onback condition="Integer.IsGreater(Window(home).Property(emby.wall.depth),1)">59</onback>
+			<onleft condition="$EXP[VxWallOptions] + String.IsEqual(Window(home).Property(emby.wall.sort),name)">8711</onleft>
+			<onleft condition="$EXP[VxWallOptions] + String.IsEqual(Window(home).Property(emby.wall.sort),added)">8712</onleft>
+			<onleft condition="$EXP[VxWallOptions] + String.IsEqual(Window(home).Property(emby.wall.sort),released)">8713</onleft>
+			<onleft condition="$EXP[VxWallOptions] + String.IsEqual(Window(home).Property(emby.wall.sort),rating)">8714</onleft>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,#)">8801</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,A)">8802</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,B)">8803</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,C)">8804</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,D)">8805</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,E)">8806</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,F)">8807</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,G)">8808</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,H)">8809</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,I)">8810</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,J)">8811</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,K)">8812</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,L)">8813</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,M)">8814</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,N)">8815</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,O)">8816</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,P)">8817</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,Q)">8818</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,R)">8819</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,S)">8820</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,T)">8821</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,U)">8822</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,V)">8823</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,W)">8824</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,X)">8825</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,Y)">8826</onright>
+			<onright condition="$EXP[VxWallLetters] + String.IsEqual(Container(50).ListItem.SortLetter,Z)">8827</onright>
+			<content>emby://$INFO[Window(home).Property(emby.server)]/$VAR[VxLibraryPath]/?$INFO[Window(home).Property(emby.wall.options)]rev=$INFO[Window(home).Property(emby.revision)]</content>
+		</control>
+
+		<!-- The letters that have titles; the one the wall is at stands out -->
+		<control type="group" id="8800">
+			<left>1846</left>
+			<top>146</top>
+			<visible>$EXP[VxWallLetters]</visible>
+			<include content="VxLetter">
+				<param name="letter" value="#" />
+				<param name="id" value="8801" />
+				<param name="top" value="0" />
+				<param name="up" value="8801" />
+				<param name="down" value="8802" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="A" />
+				<param name="id" value="8802" />
+				<param name="top" value="33" />
+				<param name="up" value="8801" />
+				<param name="down" value="8803" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="B" />
+				<param name="id" value="8803" />
+				<param name="top" value="66" />
+				<param name="up" value="8802" />
+				<param name="down" value="8804" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="C" />
+				<param name="id" value="8804" />
+				<param name="top" value="99" />
+				<param name="up" value="8803" />
+				<param name="down" value="8805" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="D" />
+				<param name="id" value="8805" />
+				<param name="top" value="132" />
+				<param name="up" value="8804" />
+				<param name="down" value="8806" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="E" />
+				<param name="id" value="8806" />
+				<param name="top" value="165" />
+				<param name="up" value="8805" />
+				<param name="down" value="8807" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="F" />
+				<param name="id" value="8807" />
+				<param name="top" value="198" />
+				<param name="up" value="8806" />
+				<param name="down" value="8808" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="G" />
+				<param name="id" value="8808" />
+				<param name="top" value="231" />
+				<param name="up" value="8807" />
+				<param name="down" value="8809" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="H" />
+				<param name="id" value="8809" />
+				<param name="top" value="264" />
+				<param name="up" value="8808" />
+				<param name="down" value="8810" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="I" />
+				<param name="id" value="8810" />
+				<param name="top" value="297" />
+				<param name="up" value="8809" />
+				<param name="down" value="8811" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="J" />
+				<param name="id" value="8811" />
+				<param name="top" value="330" />
+				<param name="up" value="8810" />
+				<param name="down" value="8812" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="K" />
+				<param name="id" value="8812" />
+				<param name="top" value="363" />
+				<param name="up" value="8811" />
+				<param name="down" value="8813" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="L" />
+				<param name="id" value="8813" />
+				<param name="top" value="396" />
+				<param name="up" value="8812" />
+				<param name="down" value="8814" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="M" />
+				<param name="id" value="8814" />
+				<param name="top" value="429" />
+				<param name="up" value="8813" />
+				<param name="down" value="8815" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="N" />
+				<param name="id" value="8815" />
+				<param name="top" value="462" />
+				<param name="up" value="8814" />
+				<param name="down" value="8816" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="O" />
+				<param name="id" value="8816" />
+				<param name="top" value="495" />
+				<param name="up" value="8815" />
+				<param name="down" value="8817" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="P" />
+				<param name="id" value="8817" />
+				<param name="top" value="528" />
+				<param name="up" value="8816" />
+				<param name="down" value="8818" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="Q" />
+				<param name="id" value="8818" />
+				<param name="top" value="561" />
+				<param name="up" value="8817" />
+				<param name="down" value="8819" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="R" />
+				<param name="id" value="8819" />
+				<param name="top" value="594" />
+				<param name="up" value="8818" />
+				<param name="down" value="8820" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="S" />
+				<param name="id" value="8820" />
+				<param name="top" value="627" />
+				<param name="up" value="8819" />
+				<param name="down" value="8821" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="T" />
+				<param name="id" value="8821" />
+				<param name="top" value="660" />
+				<param name="up" value="8820" />
+				<param name="down" value="8822" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="U" />
+				<param name="id" value="8822" />
+				<param name="top" value="693" />
+				<param name="up" value="8821" />
+				<param name="down" value="8823" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="V" />
+				<param name="id" value="8823" />
+				<param name="top" value="726" />
+				<param name="up" value="8822" />
+				<param name="down" value="8824" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="W" />
+				<param name="id" value="8824" />
+				<param name="top" value="759" />
+				<param name="up" value="8823" />
+				<param name="down" value="8825" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="X" />
+				<param name="id" value="8825" />
+				<param name="top" value="792" />
+				<param name="up" value="8824" />
+				<param name="down" value="8826" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="Y" />
+				<param name="id" value="8826" />
+				<param name="top" value="825" />
+				<param name="up" value="8825" />
+				<param name="down" value="8827" />
+			</include>
+			<include content="VxLetter">
+				<param name="letter" value="Z" />
+				<param name="id" value="8827" />
+				<param name="top" value="858" />
+				<param name="up" value="8826" />
+				<param name="down" value="8827" />
+			</include>
+		</control>
+
+		<!-- Order and filter: a handle at the edge, and the panel that a move to the left from
+		     the first column brings in. Its rows are always there and out of sight, because a
+		     row has to take the focus before anything says that the panel is open. -->
+		<control type="group">
+			<visible>$EXP[VxWallOptions]</visible>
+			<animation effect="fade" start="100" end="0" time="160" condition="ControlGroup(8700).HasFocus">Conditional</animation>
+			<control type="image">
+				<left>20</left>
+				<top>474</top>
+				<width>52</width>
+				<height>132</height>
+				<texture border="26">velnoxi/tint-26.png</texture>
+			</control>
+			<control type="image">
+				<left>32</left>
+				<top>526</top>
+				<width>28</width>
+				<height>28</height>
+				<texture colordiffuse="vx_mid">velnoxi/icon-sliders.png</texture>
+			</control>
+		</control>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture>velnoxi/scrim-left.png</texture>
+			<animation effect="fade" start="100" end="0" time="200" condition="!ControlGroup(8700).HasFocus">Conditional</animation>
+		</control>
+		<control type="group" id="8700">
+			<left>40</left>
+			<top>40</top>
+			<animation effect="slide" start="0,0" end="-560,0" time="260" tween="cubic" easing="out" condition="!ControlGroup(8700).HasFocus">Conditional</animation>
+			<control type="image">
+				<width>500</width>
+				<height>1000</height>
+				<texture border="46">velnoxi/tint-46.png</texture>
+			</control>
+			<control type="label">
+				<left>48</left>
+				<top>30</top>
+				<width>420</width>
+				<height>56</height>
+				<aligny>center</aligny>
+				<font>vx_30m</font>
+				<textcolor>vx_hi</textcolor>
+				<label>$LOCALIZE[31941]</label>
+			</control>
+			<control type="group" id="8750">
+				<animation effect="fade" start="100" end="0" time="120" condition="!String.IsEmpty(Window.Property(vx.genres))">Conditional</animation>
+				<control type="label">
+					<left>50</left>
+					<top>100</top>
+					<width>400</width>
+					<height>40</height>
+					<aligny>center</aligny>
+					<font>vx_22</font>
+					<textcolor>vx_lo</textcolor>
+					<label>$LOCALIZE[31942]</label>
+				</control>
+				<control type="label">
+					<left>50</left>
+					<top>420</top>
+					<width>400</width>
+					<height>40</height>
+					<aligny>center</aligny>
+					<font>vx_22</font>
+					<textcolor>vx_lo</textcolor>
+					<label>$LOCALIZE[31947]</label>
+				</control>
+				<control type="button" id="8711">
+					<top>144</top>
+					<include>VxWallOption</include>
+					<onright>50</onright>
+					<onback>50</onback>
+					<label>$LOCALIZE[31943]</label>
+					<onup>8711</onup>
+					<ondown>8712</ondown>
+					<onclick>Emby.WallSort(name)</onclick>
+				</control>
+				<include content="VxWallMark">
+					<param name="top" value="162" />
+					<param name="when" value="String.IsEqual(Window(home).Property(emby.wall.sort),name)" />
+					<param name="row" value="8711" />
+					<param name="texture" value="$VAR[VxWallArrow]" />
+				</include>
+				<control type="button" id="8712">
+					<top>208</top>
+					<include>VxWallOption</include>
+					<onright>50</onright>
+					<onback>50</onback>
+					<label>$LOCALIZE[31944]</label>
+					<onup>8711</onup>
+					<ondown>8713</ondown>
+					<onclick>Emby.WallSort(added)</onclick>
+				</control>
+				<include content="VxWallMark">
+					<param name="top" value="226" />
+					<param name="when" value="String.IsEqual(Window(home).Property(emby.wall.sort),added)" />
+					<param name="row" value="8712" />
+					<param name="texture" value="$VAR[VxWallArrow]" />
+				</include>
+				<control type="button" id="8713">
+					<top>272</top>
+					<include>VxWallOption</include>
+					<onright>50</onright>
+					<onback>50</onback>
+					<label>$LOCALIZE[31945]</label>
+					<onup>8712</onup>
+					<ondown>8714</ondown>
+					<onclick>Emby.WallSort(released)</onclick>
+				</control>
+				<include content="VxWallMark">
+					<param name="top" value="290" />
+					<param name="when" value="String.IsEqual(Window(home).Property(emby.wall.sort),released)" />
+					<param name="row" value="8713" />
+					<param name="texture" value="$VAR[VxWallArrow]" />
+				</include>
+				<control type="button" id="8714">
+					<top>336</top>
+					<include>VxWallOption</include>
+					<onright>50</onright>
+					<onback>50</onback>
+					<label>$LOCALIZE[31946]</label>
+					<onup>8713</onup>
+					<ondown>8721</ondown>
+					<onclick>Emby.WallSort(rating)</onclick>
+				</control>
+				<include content="VxWallMark">
+					<param name="top" value="354" />
+					<param name="when" value="String.IsEqual(Window(home).Property(emby.wall.sort),rating)" />
+					<param name="row" value="8714" />
+					<param name="texture" value="$VAR[VxWallArrow]" />
+				</include>
+				<control type="button" id="8721">
+					<top>464</top>
+					<include>VxWallOption</include>
+					<onright>50</onright>
+					<onback>50</onback>
+					<label>$LOCALIZE[31948]</label>
+					<onup>8714</onup>
+					<ondown>8722</ondown>
+					<onclick>Emby.WallFilter</onclick>
+				</control>
+				<include content="VxWallMark">
+					<param name="top" value="482" />
+					<param name="when" value="String.IsEmpty(Window(home).Property(emby.wall.filter))" />
+					<param name="row" value="8721" />
+				</include>
+				<control type="button" id="8722">
+					<top>528</top>
+					<include>VxWallOption</include>
+					<onright>50</onright>
+					<onback>50</onback>
+					<label>$LOCALIZE[31949]</label>
+					<onup>8721</onup>
+					<ondown>8723</ondown>
+					<onclick>Emby.WallFilter(unplayed)</onclick>
+				</control>
+				<include content="VxWallMark">
+					<param name="top" value="546" />
+					<param name="when" value="String.IsEqual(Window(home).Property(emby.wall.filter),unplayed)" />
+					<param name="row" value="8722" />
+				</include>
+				<control type="button" id="8723">
+					<top>592</top>
+					<include>VxWallOption</include>
+					<onright>50</onright>
+					<onback>50</onback>
+					<label>$LOCALIZE[31906]</label>
+					<onup>8722</onup>
+					<ondown>8731</ondown>
+					<onclick>Emby.WallFilter(favourite)</onclick>
+					<visible>!String.IsEqual(Window(home).Property(emby.wall.kind),favourites)</visible>
+				</control>
+				<include content="VxWallMark">
+					<param name="top" value="610" />
+					<param name="when" value="String.IsEqual(Window(home).Property(emby.wall.filter),favourite)" />
+					<param name="row" value="8723" />
+				</include>
+				<control type="group">
+					<visible>$EXP[VxWallGenres]</visible>
+					<control type="label">
+						<left>50</left>
+						<top>676</top>
+						<width>400</width>
+						<height>40</height>
+						<aligny>center</aligny>
+						<font>vx_22</font>
+						<textcolor>vx_lo</textcolor>
+						<label>$LOCALIZE[31950]</label>
+					</control>
+					<control type="button" id="8731">
+						<top>720</top>
+						<include>VxWallOption</include>
+					<onright>50</onright>
+					<onback>50</onback>
+						<label>$VAR[VxWallGenreLabel]</label>
+						<onup>8723</onup>
+						<onclick>SetProperty(vx.genres,open)</onclick>
+						<onclick>SetFocus(8741)</onclick>
+					</control>
+					<include content="VxWallMark">
+						<param name="top" value="738" />
+						<param name="when" value="true" />
+						<param name="row" value="8731" />
+						<param name="texture" value="velnoxi/icon-chev.png" />
+					</include>
+				</control>
+				<control type="label">
+					<left>50</left>
+					<top>920</top>
+					<width>420</width>
+					<height>40</height>
+					<aligny>center</aligny>
+					<font>vx_21</font>
+					<textcolor>vx_lo</textcolor>
+					<label>$LOCALIZE[31952]</label>
+				</control>
+			</control>
+			<!-- The genres the list has, in place of the rows above while one is chosen -->
+			<control type="group" id="8740">
+				<animation effect="fade" start="100" end="0" time="120" condition="String.IsEmpty(Window.Property(vx.genres))">Conditional</animation>
+				<control type="label">
+					<left>50</left>
+					<top>100</top>
+					<width>400</width>
+					<height>40</height>
+					<aligny>center</aligny>
+					<font>vx_22</font>
+					<textcolor>vx_lo</textcolor>
+					<label>$LOCALIZE[31950]</label>
+				</control>
+				<control type="button" id="8741">
+					<top>144</top>
+					<include>VxWallOption</include>
+					<label>$LOCALIZE[31951]</label>
+					<ondown>8742</ondown>
+					<onback>ClearProperty(vx.genres)</onback>
+					<onback>8731</onback>
+					<onclick>Emby.WallGenre</onclick>
+					<onclick>ClearProperty(vx.genres)</onclick>
+					<onclick>SetFocus(8731)</onclick>
+				</control>
+				<include content="VxWallMark">
+					<param name="top" value="162" />
+					<param name="when" value="String.IsEmpty(Window(home).Property(emby.wall.genre))" />
+					<param name="row" value="8741" />
+				</include>
+				<control type="list" id="8742">
+					<left>26</left>
+					<top>208</top>
+					<width>448</width>
+					<height>704</height>
+					<onup>8741</onup>
+					<ondown>8742</ondown>
+					<onback>ClearProperty(vx.genres)</onback>
+					<onback>8731</onback>
+					<scrolltime tween="cubic" easing="out">200</scrolltime>
+					<itemlayout width="448" height="64">
+						<control type="label">
+							<left>24</left>
+							<width>370</width>
+							<height>64</height>
+							<aligny>center</aligny>
+							<font>vx_26</font>
+							<textcolor>vx_mid</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="image">
+							<left>402</left>
+							<top>18</top>
+							<width>28</width>
+							<height>28</height>
+							<texture colordiffuse="vx_hi">velnoxi/icon-check.png</texture>
+							<visible>String.IsEqual(ListItem.Property(emby.id),Window(home).Property(emby.wall.genre))</visible>
+						</control>
+					</itemlayout>
+					<focusedlayout width="448" height="64">
+						<control type="image">
+							<width>448</width>
+							<height>64</height>
+							<texture border="32">velnoxi/focus-64.png</texture>
+							<visible>Control.HasFocus(8742)</visible>
+						</control>
+						<control type="label">
+							<left>24</left>
+							<width>370</width>
+							<height>64</height>
+							<aligny>center</aligny>
+							<font>vx_26</font>
+							<textcolor>vx_ink</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>Control.HasFocus(8742)</visible>
+						</control>
+						<control type="label">
+							<left>24</left>
+							<width>370</width>
+							<height>64</height>
+							<aligny>center</aligny>
+							<font>vx_26</font>
+							<textcolor>vx_mid</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<visible>!Control.HasFocus(8742)</visible>
+						</control>
+						<control type="image">
+							<left>402</left>
+							<top>18</top>
+							<width>28</width>
+							<height>28</height>
+							<texture colordiffuse="vx_ink">velnoxi/icon-check.png</texture>
+							<visible>String.IsEqual(ListItem.Property(emby.id),Window(home).Property(emby.wall.genre))</visible>
+						</control>
+					</focusedlayout>
+					<onclick>Emby.WallGenre($INFO[ListItem.Property(emby.id)],$ESCINFO[ListItem.Label])</onclick>
+					<onclick>ClearProperty(vx.genres)</onclick>
+					<onclick>SetFocus(8731)</onclick>
+					<content>$VAR[VxWallGenresPath]</content>
+				</control>
+			</control>
 		</control>
 	</controls>
 </window>

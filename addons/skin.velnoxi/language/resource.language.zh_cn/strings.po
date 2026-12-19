@@ -1015,3 +1015,79 @@ msgstr "手机扫码输入"
 msgctxt "#31940"
 msgid "Speed"
 msgstr "倍速"
+
+msgctxt "#31941"
+msgid "Order and filter"
+msgstr "排序与筛选"
+
+msgctxt "#31942"
+msgid "Order"
+msgstr "排序"
+
+msgctxt "#31943"
+msgid "Name"
+msgstr "名称"
+
+msgctxt "#31944"
+msgid "Date added"
+msgstr "加入时间"
+
+msgctxt "#31945"
+msgid "Release"
+msgstr "上映时间"
+
+msgctxt "#31946"
+msgid "Rating"
+msgstr "评分"
+
+msgctxt "#31947"
+msgid "Show"
+msgstr "显示"
+
+msgctxt "#31948"
+msgid "Everything"
+msgstr "全部"
+
+msgctxt "#31949"
+msgid "Not watched"
+msgstr "未看"
+
+msgctxt "#31950"
+msgid "Genre"
+msgstr "类型"
+
+msgctxt "#31951"
+msgid "All genres"
+msgstr "全部类型"
+
+msgctxt "#31952"
+msgid "Choose the order again to turn it round"
+msgstr "再按一次当前的排序，倒过来排"
+
+msgctxt "#31953"
+msgid "By name"
+msgstr "按名称"
+
+msgctxt "#31954"
+msgid "By date added"
+msgstr "按加入时间"
+
+msgctxt "#31955"
+msgid "By release"
+msgstr "按上映时间"
+
+msgctxt "#31956"
+msgid "By rating"
+msgstr "按评分"
+
+msgctxt "#31957"
+msgid "reversed"
+msgstr "倒序"
+
+msgctxt "#31958"
+msgid "titles"
+msgstr "部"
+
+msgctxt "#31959"
+msgid "items"
+msgstr "项"
