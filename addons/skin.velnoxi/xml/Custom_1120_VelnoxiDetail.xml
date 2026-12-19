@@ -28,7 +28,7 @@
 			<aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
 			<fadetime>350</fadetime>
 			<texture diffuse="velnoxi/glass-detail-film.png" background="true">$VAR[VxDFanartBlur]</texture>
-			<visible>!String.IsEqual(Window(home).Property(vx.kind),series) + !Container(61).ListItem.IsResumable</visible>
+			<visible>!String.IsEqual(Window(home).Property(vx.kind),series) + !Container(61).ListItem.IsResumable + !$EXP[VxDTrailer]</visible>
 			<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(8400)">Conditional</animation>
 		</control>
 		<control type="image">
@@ -39,7 +39,29 @@
 			<aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
 			<fadetime>350</fadetime>
 			<texture diffuse="velnoxi/glass-detail-film-2.png" background="true">$VAR[VxDFanartBlur]</texture>
-			<visible>!String.IsEqual(Window(home).Property(vx.kind),series) + Container(61).ListItem.IsResumable</visible>
+			<visible>!String.IsEqual(Window(home).Property(vx.kind),series) + Container(61).ListItem.IsResumable + !$EXP[VxDTrailer]</visible>
+			<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(8400)">Conditional</animation>
+		</control>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
+			<fadetime>350</fadetime>
+			<texture diffuse="velnoxi/glass-detail-film-t.png" background="true">$VAR[VxDFanartBlur]</texture>
+			<visible>!String.IsEqual(Window(home).Property(vx.kind),series) + !Container(61).ListItem.IsResumable + $EXP[VxDTrailer]</visible>
+			<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(8400)">Conditional</animation>
+		</control>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
+			<fadetime>350</fadetime>
+			<texture diffuse="velnoxi/glass-detail-film-2-t.png" background="true">$VAR[VxDFanartBlur]</texture>
+			<visible>!String.IsEqual(Window(home).Property(vx.kind),series) + Container(61).ListItem.IsResumable + $EXP[VxDTrailer]</visible>
 			<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(8400)">Conditional</animation>
 		</control>
 		<!-- The same backdrop, blurred, showing through the glass shapes only -->
@@ -51,7 +73,17 @@
 			<aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
 			<fadetime>350</fadetime>
 			<texture diffuse="velnoxi/glass-detail-series.png" background="true">$VAR[VxDFanartBlur]</texture>
-			<visible>String.IsEqual(Window(home).Property(vx.kind),series)</visible>
+			<visible>String.IsEqual(Window(home).Property(vx.kind),series) + !$EXP[VxDTrailer]</visible>
+		</control>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
+			<fadetime>350</fadetime>
+			<texture diffuse="velnoxi/glass-detail-series-t.png" background="true">$VAR[VxDFanartBlur]</texture>
+			<visible>String.IsEqual(Window(home).Property(vx.kind),series) + $EXP[VxDTrailer]</visible>
 		</control>
 		<control type="image">
 			<left>0</left>
@@ -68,7 +100,8 @@
 			<texture>velnoxi/scrim-bottom.png</texture>
 		</control>
 
-		<!-- Hidden: the item this page is about, and for a series the episode to watch next -->
+		<!-- Hidden: the item this page is about, for a series the episode to watch next, and the
+		     trailers of what has any -->
 		<control type="list" id="61">
 			<left>-300</left>
 			<top>-300</top>
@@ -87,6 +120,15 @@
 			<focusedlayout width="100" height="100" />
 			<content>$VAR[VxDNextUpPath]</content>
 			<visible>String.IsEqual(Window(home).Property(vx.kind),series)</visible>
+		</control>
+		<control type="list" id="66">
+			<left>-300</left>
+			<top>-300</top>
+			<width>100</width>
+			<height>100</height>
+			<itemlayout width="100" height="100" />
+			<focusedlayout width="100" height="100" />
+			<content>$VAR[VxDTrailersPath]</content>
 		</control>
 		<control type="label" id="8291">
 			<left>-300</left>
@@ -221,13 +263,17 @@
 						<param name="watched">8203</param>
 						<param name="favourite">8204</param>
 					</include>
+					<include content="VxTrailerKey">
+						<param name="id">8209</param>
+					</include>
 				</control>
 				<control type="label">
 					<left>478</left>
 					<top>618</top>
 					<include>VxStateKeyHint</include>
-					<visible>Control.HasFocus(8203) | Control.HasFocus(8204)</visible>
+					<visible>Control.HasFocus(8203) | Control.HasFocus(8204) | Control.HasFocus(8209)</visible>
 					<animation effect="slide" start="0,0" end="240,0" time="0" condition="Container(61).ListItem.IsResumable">Conditional</animation>
+					<animation effect="slide" start="0,0" end="104,0" time="0" condition="$EXP[VxDTrailer]">Conditional</animation>
 				</control>
 			</control>
 
@@ -572,12 +618,16 @@
 						<param name="watched">8223</param>
 						<param name="favourite">8224</param>
 					</include>
+					<include content="VxTrailerKey">
+						<param name="id">8225</param>
+					</include>
 				</control>
 				<control type="label">
 					<left>688</left>
 					<top>404</top>
 					<include>VxStateKeyHint</include>
-					<visible>Control.HasFocus(8223) | Control.HasFocus(8224)</visible>
+					<visible>Control.HasFocus(8223) | Control.HasFocus(8224) | Control.HasFocus(8225)</visible>
+					<animation effect="slide" start="0,0" end="104,0" time="0" condition="$EXP[VxDTrailer]">Conditional</animation>
 				</control>
 
 				<!-- Seasons: the one the list rests on is the one whose episodes show below -->

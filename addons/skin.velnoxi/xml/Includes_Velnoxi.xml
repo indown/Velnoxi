@@ -15,6 +15,8 @@
 	<expression name="VxDAudioChoice">Integer.IsGreater(Container(64).NumItems,1)</expression>
 	<expression name="VxDSubtitleChoice">Integer.IsGreater(Container(65).NumItems,1)</expression>
 	<expression name="VxDChosen">!String.IsEmpty(Window(home).Property(vx.choice)) + String.IsEqual(Window(home).Property(vx.choice),Container(62).ListItem.Property(emby.source))</expression>
+	<!-- Whether the server has a trailer of what the page shows -->
+	<expression name="VxDTrailer">Integer.IsGreater(Container(66).NumItems,0)</expression>
 	<variable name="VxHeroLibraryPath">
 		<value condition="$EXP[VxHeroLibrary]">emby://$INFO[Window(home).Property(emby.server)]/latest/$INFO[Container(9150).ListItem.Property(emby.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</value>
 	</variable>
@@ -849,6 +851,10 @@
 		<value condition="!String.IsEqual(Window(home).Property(vx.kind),series)">emby://$INFO[Window(home).Property(emby.server)]/similar/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</value>
 		<value></value>
 	</variable>
+	<variable name="VxDTrailersPath">
+		<value condition="!String.IsEmpty(Container(61).ListItem.Property(emby.trailers))">emby://$INFO[Window(home).Property(emby.server)]/trailers/$INFO[Window(home).Property(vx.id)]/</value>
+		<value></value>
+	</variable>
 	<variable name="VxDNextUpPath">
 		<value condition="String.IsEqual(Window(home).Property(vx.kind),series)">emby://$INFO[Window(home).Property(emby.server)]/nextup/$INFO[Window(home).Property(vx.id)]/?rev=$INFO[Window(home).Property(emby.revision)]</value>
 		<value></value>
@@ -1081,6 +1087,18 @@
 			<altclick>Emby.SetFavourite($INFO[Window(home).Property(vx.id)],false)</altclick>
 		</control>
 	</include>
+	<!-- Plays the trailer the server has of a film or series: the first, should there be several -->
+	<include name="VxTrailerKey">
+		<control type="button" id="$PARAM[id]">
+			<width>84</width>
+			<height>84</height>
+			<texturefocus>velnoxi/key-84-trailer-focus.png</texturefocus>
+			<texturenofocus>velnoxi/key-84-trailer.png</texturenofocus>
+			<include>VxFocusZoom</include>
+			<onclick>PlayMedia($INFO[Container(66).ListItem.FileNameAndPath],noresume)</onclick>
+			<visible>$EXP[VxDTrailer]</visible>
+		</control>
+	</include>
 	<include name="VxStateKeyHint">
 		<width>400</width>
 		<height>84</height>
@@ -1090,6 +1108,7 @@
 		<label>$VAR[VxDStateKeyHint]</label>
 	</include>
 	<variable name="VxDStateKeyHint">
+		<value condition="Control.HasFocus(8209) | Control.HasFocus(8225)">$LOCALIZE[20410]</value>
 		<value condition="[Control.HasFocus(8203) | Control.HasFocus(8223)] + Integer.IsGreater(Container(61).ListItem.PlayCount,0)">$LOCALIZE[16104]</value>
 		<value condition="Control.HasFocus(8203) | Control.HasFocus(8223)">$LOCALIZE[16103]</value>
 		<value condition="!String.IsEmpty(Container(61).ListItem.Property(emby.favourite))">$LOCALIZE[31931]</value>
