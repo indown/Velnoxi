@@ -23,6 +23,9 @@ public:
   bool GetWordListPage(const std::string& strCode, bool isFirstPage) override;
   std::vector<std::wstring> GetResponse(int) override;
 
+  //! \brief The characters read as a syllable, the usual ones first, for each syllable.
+  static const std::map<std::string, std::wstring>& GetTable();
+
 private:
   std::vector<std::wstring> m_words;
 };

@@ -1292,6 +1292,11 @@ std::vector<std::wstring> CInputCodingTableBasePY::GetResponse(int)
   return m_words;
 }
 
+const std::map<std::string, std::wstring>& CInputCodingTableBasePY::GetTable()
+{
+  return codemap;
+}
+
 bool CInputCodingTableBasePY::GetWordListPage(const std::string& strCode, bool isFirstPage)
 {
   if (!isFirstPage)
