@@ -5,6 +5,7 @@ set(SOURCES EmbyBuiltins.cpp
             EmbyFile.cpp
             EmbyItems.cpp
             EmbyLiveUpdates.cpp
+            EmbyPinyin.cpp
             EmbyPlayback.cpp
             EmbySegments.cpp
             EmbyServers.cpp
@@ -21,6 +22,7 @@ set(HEADERS EmbyBuiltins.h
             EmbyFile.h
             EmbyItems.h
             EmbyLiveUpdates.h
+            EmbyPinyin.h
             EmbyPlayback.h
             EmbySegments.h
             EmbyServers.h

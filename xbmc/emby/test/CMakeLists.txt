@@ -3,6 +3,7 @@ set(SOURCES TestEmbyClient.cpp
             TestEmbyDirectory.cpp
             TestEmbyItems.cpp
             TestEmbyLiveUpdates.cpp
+            TestEmbyPinyin.cpp
             TestEmbyPlayback.cpp
             TestEmbySegments.cpp
             TestEmbyServers.cpp)
