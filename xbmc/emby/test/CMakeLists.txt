@@ -6,7 +6,8 @@ set(SOURCES TestEmbyClient.cpp
             TestEmbyPinyin.cpp
             TestEmbyPlayback.cpp
             TestEmbySegments.cpp
-            TestEmbyServers.cpp)
+            TestEmbyServers.cpp
+            TestEmbyWalls.cpp)
 
 set(HEADERS EmbyTestUtils.h)
 

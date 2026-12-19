@@ -41,7 +41,8 @@ CEmbyService::CEmbyService()
   : m_transport(m_curl, [this](const std::string& url, int status) { OnAnswer(url, status); }),
     m_servers("special://profile/emby.json"),
     m_liveUpdates(*this),
-    m_playbackReporter(*this)
+    m_playbackReporter(*this),
+    m_walls("special://profile/emby-walls.json")
 {
   PublishActiveServer();
 }
@@ -136,6 +137,24 @@ void CEmbyService::Publish(const std::string& property, const std::string& value
 {
   if (CGUIWindow * home{GetHomeWindow()})
     home->SetProperty(property, value);
+}
+
+void CEmbyService::PublishWall()
+{
+  const Wall wall{m_walls.GetCurrent().value_or(Wall{})};
+  Publish("vx.library", wall.list);
+  Publish("emby.wall.kind", wall.kind);
+  Publish("emby.wall.title", wall.title);
+  Publish("emby.wall.parent", m_walls.GetParentTitle());
+  Publish("emby.wall.depth", std::to_string(m_walls.GetDepth()));
+  Publish("emby.wall.image", wall.image);
+  Publish("emby.wall.sort", wall.sort);
+  Publish("emby.wall.order", wall.descending ? "descending" : "ascending");
+  Publish("emby.wall.reversed", wall.IsReversed() ? "true" : "");
+  Publish("emby.wall.filter", wall.filter);
+  Publish("emby.wall.genre", wall.genreId);
+  Publish("emby.wall.genrename", wall.genreName);
+  Publish("emby.wall.options", wall.GetOptions());
 }
 
 void CEmbyService::Refresh()

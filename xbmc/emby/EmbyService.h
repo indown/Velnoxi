@@ -13,6 +13,7 @@
 #include "EmbyPlayback.h"
 #include "EmbyServers.h"
 #include "EmbyTransport.h"
+#include "EmbyWalls.h"
 
 #include <atomic>
 #include <optional>
@@ -32,6 +33,15 @@ namespace KODI::EMBY
  * lists read from the server may have become stale, emby.status, which is "offline" while the
  * server does not answer, "expired" once it no longer accepts the sign-in, and else empty, and
  * emby.voice, which is "true" where the user can search by voice.
+ *
+ * Of the wall on screen, which the commands Emby.Browse and Emby.Wall... put there and change,
+ * they learn from vx.library, where its list is below the server, and from emby.wall.kind,
+ * emby.wall.title, emby.wall.parent (the title of the wall it was opened from),
+ * emby.wall.depth (how many walls the user went through to it), emby.wall.image,
+ * emby.wall.sort, emby.wall.order, emby.wall.reversed ("true" where the order runs against its
+ * usual direction), emby.wall.filter, emby.wall.genre, emby.wall.genrename and
+ * emby.wall.options, which is what follows the ? of the path of its list. emby.letters holds
+ * the letters that have titles on the wall that was read last under letters.
  */
 class CEmbyService
 {
@@ -81,6 +91,11 @@ public:
 
   CEmbyPlaybackReporter& GetPlaybackReporter() { return m_playbackReporter; }
 
+  CEmbyWalls& GetWalls() { return m_walls; }
+
+  //! \brief Tell skins about the wall on screen.
+  void PublishWall();
+
 private:
   enum class Status
   {
@@ -101,6 +116,7 @@ private:
   CEmbyServers m_servers;
   CEmbyLiveUpdates m_liveUpdates;
   CEmbyPlaybackReporter m_playbackReporter;
+  CEmbyWalls m_walls;
 };
 
 /*!
