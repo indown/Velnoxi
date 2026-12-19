@@ -1249,3 +1249,7 @@ msgstr ""
 msgctxt "#31959"
 msgid "items"
 msgstr ""
+
+msgctxt "#31960"
+msgid "Libraries"
+msgstr ""

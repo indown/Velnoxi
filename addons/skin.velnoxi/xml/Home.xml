@@ -28,7 +28,27 @@
 			<aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
 			<fadetime>450</fadetime>
 			<texture diffuse="velnoxi/glass-home.png" background="true">$VAR[VxHeroFanartBlur]</texture>
-			<visible>!$EXP[VxCanListen]</visible>
+			<visible>!$EXP[VxCanListen] + !$EXP[VxHeroLibrary]</visible>
+		</control>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
+			<fadetime>450</fadetime>
+			<texture diffuse="velnoxi/glass-home-bar.png" background="true">$VAR[VxHeroFanartBlur]</texture>
+			<visible>!$EXP[VxCanListen] + $EXP[VxHeroLibrary]</visible>
+		</control>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
+			<fadetime>450</fadetime>
+			<texture diffuse="velnoxi/glass-home-bar-voice.png" background="true">$VAR[VxHeroFanartBlur]</texture>
+			<visible>$EXP[VxCanListen] + $EXP[VxHeroLibrary]</visible>
 		</control>
 		<control type="image">
 			<left>0</left>
@@ -38,7 +58,7 @@
 			<aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
 			<fadetime>450</fadetime>
 			<texture diffuse="velnoxi/glass-home-voice.png" background="true">$VAR[VxHeroFanartBlur]</texture>
-			<visible>$EXP[VxCanListen]</visible>
+			<visible>$EXP[VxCanListen] + !$EXP[VxHeroLibrary]</visible>
 		</control>
 		<control type="image">
 			<left>0</left>
@@ -269,6 +289,8 @@
 				<label>$VAR[VxHeroPlot]</label>
 			</control>
 
+			<control type="group">
+			<visible>!$EXP[VxHeroLibrary]</visible>
 			<control type="image">
 				<left>-7</left>
 				<top>519</top>
@@ -335,14 +357,16 @@
 				<textcolor>vx_lo</textcolor>
 				<label>$VAR[VxHeroLeft]</label>
 			</control>
+			</control>
 		</control>
 
 		<!-- Rows: the focused row sits right under the hero, the next one peeks in from below -->
 		<control type="group" id="9000">
 			<visible>$EXP[VxSignedIn] + $EXP[VxConnected]</visible>
-			<animation effect="slide" start="0,0" end="0,-416" time="320" tween="cubic" easing="inout" condition="Control.HasFocus(9200)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="0,-416" time="320" tween="cubic" easing="inout" condition="Control.HasFocus(9150)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="0,-832" time="320" tween="cubic" easing="inout" condition="Control.HasFocus(9200)">Conditional</animation>
 			<control type="group">
-				<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(9200)">Conditional</animation>
+				<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(9150) | Control.HasFocus(9200)">Conditional</animation>
 				<control type="label">
 					<left>96</left>
 					<top>628</top>
@@ -362,7 +386,7 @@
 					<orientation>horizontal</orientation>
 					<scrolltime tween="cubic" easing="out">320</scrolltime>
 					<onup>8001</onup>
-					<ondown>9200</ondown>
+					<ondown>9150</ondown>
 					<itemlayout width="460" height="372">
 						<control type="group">
 							<left>24</left>
@@ -390,9 +414,69 @@
 					<content>emby://$INFO[Window(home).Property(emby.server)]/resume/?rev=$INFO[Window(home).Property(emby.revision)]</content>
 				</control>
 			</control>
+			<!-- The libraries of the server, each of which opens as a wall -->
+			<control type="group">
+				<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(9200)">Conditional</animation>
+				<control type="label">
+					<left>96</left>
+					<top>1044</top>
+					<width>900</width>
+					<height>40</height>
+					<aligny>center</aligny>
+					<font>vx_30m</font>
+					<textcolor>vx_hi</textcolor>
+					<label>$LOCALIZE[31960]</label>
+					<visible>!Integer.IsEqual(Container(9150).NumItems,0)</visible>
+				</control>
+				<control type="list" id="9150">
+					<left>72</left>
+					<top>1076</top>
+					<width>1848</width>
+					<height>330</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">320</scrolltime>
+					<onup>9100</onup>
+					<ondown>9200</ondown>
+					<itemlayout width="364" height="330">
+						<control type="group">
+							<left>24</left>
+							<top>22</top>
+							<include>VxLibraryCard</include>
+						</control>
+					</itemlayout>
+					<focusedlayout width="364" height="330">
+						<control type="group">
+							<left>24</left>
+							<top>22</top>
+							<animation effect="zoom" start="100" end="107" center="168,95" time="180" tween="cubic" easing="out" condition="Control.HasFocus(9150)">Conditional</animation>
+							<include>VxLibraryCard</include>
+							<control type="image">
+								<left>-5</left>
+								<top>-5</top>
+								<width>346</width>
+								<height>199</height>
+								<texture border="40">velnoxi/ring-22.png</texture>
+								<visible>Control.HasFocus(9150)</visible>
+							</control>
+						</control>
+					</focusedlayout>
+					<onclick>Emby.Browse($INFO[ListItem.Property(emby.list)],$INFO[ListItem.Property(emby.kind)],$ESCINFO[ListItem.Label])</onclick>
+					<content>emby://$INFO[Window(home).Property(emby.server)]/views/?rev=$INFO[Window(home).Property(emby.revision)]</content>
+				</control>
+				<!-- what was added last to the library the hero describes, out of sight -->
+				<control type="list" id="9160">
+					<left>-10</left>
+					<top>1076</top>
+					<width>1</width>
+					<height>1</height>
+					<itemlayout width="1" height="1" />
+					<focusedlayout width="1" height="1" />
+					<content>$VAR[VxHeroLibraryPath]</content>
+				</control>
+			</control>
 			<control type="label">
 				<left>96</left>
-				<top>1044</top>
+				<top>1460</top>
 				<width>900</width>
 				<height>40</height>
 				<aligny>center</aligny>
@@ -402,12 +486,12 @@
 			</control>
 			<control type="list" id="9200">
 				<left>72</left>
-				<top>1076</top>
+				<top>1492</top>
 				<width>1848</width>
 				<height>380</height>
 				<orientation>horizontal</orientation>
 				<scrolltime tween="cubic" easing="out">320</scrolltime>
-				<onup>9100</onup>
+				<onup>9150</onup>
 				<itemlayout width="236" height="380">
 					<control type="group">
 						<left>24</left>

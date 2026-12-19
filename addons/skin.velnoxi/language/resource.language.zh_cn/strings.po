@@ -1091,3 +1091,7 @@ msgstr "部"
 msgctxt "#31959"
 msgid "items"
 msgstr "项"
+
+msgctxt "#31960"
+msgid "Libraries"
+msgstr "媒体库"
