@@ -146,6 +146,17 @@ void FileUnderLetters(bool descending, CFileItemList& items)
   items.SetProperty("emby.letters", letters);
 }
 
+// Have a list of sound tracks or subtitles begin with what plays unless the user says otherwise
+void PutDefaultFirst(CFileItemList& items)
+{
+  std::vector<std::shared_ptr<CFileItem>> sorted{items.GetList()};
+  std::ranges::stable_partition(sorted, [](const std::shared_ptr<CFileItem>& item)
+                                { return item->GetProperty("emby.default").asBoolean(); });
+  items.ClearItems();
+  for (std::shared_ptr<CFileItem>& item : sorted)
+    items.Add(std::move(item));
+}
+
 // Whether a text to search for may be the first letters of the reading of a title, which a
 // server does not search by
 bool MayBeInitials(const std::string& text)
@@ -470,6 +481,8 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
     if (const CVariant * source{FindVersion(result["MediaSources"], parts.size() > 2 ? parts[2] : "")})
       AddStreamItems(*source, id, node == "audio" ? StreamKind::AUDIO : StreamKind::SUBTITLE,
                      client, items);
+    if (GetOption(options, "default") == "first")
+      PutDefaultFirst(items);
   }
   else
   {

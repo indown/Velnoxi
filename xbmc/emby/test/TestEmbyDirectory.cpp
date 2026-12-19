@@ -13,6 +13,7 @@
 #include "emby/EmbyClient.h"
 #include "emby/EmbyDirectory.h"
 #include "utils/JSONVariantParser.h"
+#include "utils/JSONVariantWriter.h"
 #include "utils/Variant.h"
 #include "video/Bookmark.h"
 #include "video/VideoInfoTag.h"
@@ -573,6 +574,36 @@ TEST_F(TestEmbyDirectory, LatestOfALibrary)
   EXPECT_EQ(Request().GetOption("ParentId"), "1608");
   EXPECT_EQ(Request().GetOption("Limit"), "6");
   EXPECT_EQ(m_items.Size(), 5);
+}
+
+TEST_F(TestEmbyDirectory, SoundTracksAndSubtitlesBeginWithWhatPlaysWhenAsked)
+{
+  CVariant playbackInfo;
+  ASSERT_TRUE(CJSONVariantParser::Parse(LoadRecording("playbackinfo-streams.json"), playbackInfo));
+  playbackInfo["MediaSources"][0]["DefaultAudioStreamIndex"] = 3;
+  playbackInfo["MediaSources"][0]["DefaultSubtitleStreamIndex"] = 5;
+  std::string answer;
+  ASSERT_TRUE(CJSONVariantWriter::Write(playbackInfo, answer, true));
+  m_transport.Answer("/Items/157/PlaybackInfo", HTTP_OK, answer);
+
+  ASSERT_TRUE(List("audio/157/?default=first"));
+  ASSERT_EQ(m_items.Size(), 3);
+  EXPECT_EQ(m_items[0]->GetProperty("emby.index").asInteger(), 3);
+  EXPECT_EQ(m_items[1]->GetProperty("emby.index").asInteger(), 1);
+  EXPECT_EQ(m_items[2]->GetProperty("emby.index").asInteger(), 2);
+
+  m_items.Clear();
+  ASSERT_TRUE(List("subtitles/157/?default=first"));
+  ASSERT_EQ(m_items.Size(), 5);
+  EXPECT_EQ(m_items[0]->GetProperty("emby.index").asInteger(), 5);
+  EXPECT_EQ(m_items[1]->GetProperty("emby.index").asInteger(), -1);
+
+  // as the server has them otherwise, after the entry for none
+  m_items.Clear();
+  ASSERT_TRUE(List("subtitles/157/"));
+  ASSERT_EQ(m_items.Size(), 5);
+  EXPECT_EQ(m_items[0]->GetProperty("emby.index").asInteger(), -1);
+  EXPECT_EQ(m_items[2]->GetProperty("emby.index").asInteger(), 5);
 }
 
 TEST_F(TestEmbyDirectory, IgnoresWhatFollowsAQuestionMark)

@@ -56,9 +56,10 @@ TEST_F(TestEmbyContextMenu, EpisodeIsNoFavourite)
   const auto episode{Make(R"({"Id": "2", "Type": "Episode", "Name": "Pilot", "SeriesId": "3",
                              "UserData": {"Played": true}})")};
   const ContextMenuView menu{GetContextMenu(*episode)};
-  // play, watched
-  ASSERT_EQ(menu.size(), 2U);
+  // play, what to play it with, watched
+  ASSERT_EQ(menu.size(), 3U);
   EXPECT_TRUE(std::dynamic_pointer_cast<const CONTEXTMENU::CVideoPlay>(menu[0]));
+  EXPECT_FALSE(std::dynamic_pointer_cast<const CONTEXTMENU::CVideoPlay>(menu[1]));
 }
 
 TEST_F(TestEmbyContextMenu, SeriesIsNotPlayedFromTheMenu)

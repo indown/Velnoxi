@@ -43,7 +43,9 @@ class CEmbyClient;
  *     emby://<server>/nextup/<series>/      the episode of a series to watch next, if any
  *     emby://<server>/versions/<item>/      the versions an item can be played in
  *     emby://<server>/audio/<item>/[<version>/]      the sound tracks of a version
- *     emby://<server>/subtitles/<item>/[<version>/]  its subtitles, after an entry for none
+ *     emby://<server>/subtitles/<item>/[<version>/]  its subtitles, after an entry for none;
+ *                                                    with ?default=first both lists begin with
+ *                                                    what plays unless the user says otherwise
  *     emby://<server>/item/<item>           something playable
  *     emby://<server>/subtitle/<item>/<version>/<index>/<name>.<format>  a subtitle file
  *

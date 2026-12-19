@@ -67,3 +67,10 @@ msgstr ""
 msgctxt "#38910"
 msgid "Remove from “Continue watching”"
 msgstr ""
+
+#. Entry of the menu of an episode, and the title of the page it opens: there the user chooses which version of the episode to play, and with which sound track and subtitles
+#: xbmc/emby/EmbyContextMenu.cpp
+#: addons/skin.velnoxi/xml/Custom_1124_VelnoxiChoices.xml
+msgctxt "#38911"
+msgid "Version, sound and subtitles"
+msgstr ""

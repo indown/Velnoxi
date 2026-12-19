@@ -13,10 +13,12 @@
 #include "FileItem.h"
 #include "ServiceBroker.h"
 #include "URL.h"
+#include "interfaces/builtins/Builtins.h"
 #include "jobs/JobManager.h"
 #include "media/MediaType.h"
 #include "resources/LocalizeStrings.h"
 #include "resources/ResourcesComponent.h"
+#include "utils/StringUtils.h"
 #include "utils/Variant.h"
 #include "video/ContextMenus.h"
 #include "video/VideoInfoTag.h"
@@ -35,6 +37,11 @@ constexpr int LABEL_MARK_UNWATCHED{16104};
 constexpr int LABEL_ADD_FAVOURITE{38908};
 constexpr int LABEL_REMOVE_FAVOURITE{38909};
 constexpr int LABEL_HIDE_FROM_RESUME{38910};
+constexpr int LABEL_CHOOSE_STREAMS{38911};
+
+// The page the Velnoxi skin has for choosing what to play an item with. It learns which item
+// from the properties vx.choose, its id, and vx.choosetitle of the home window.
+constexpr auto PAGE_CHOICES{"1124"};
 
 //! \brief Has the server remember something about an item; the lists that show it follow.
 class CServerAction : public IContextMenuItem
@@ -60,6 +67,27 @@ private:
   const int m_label;
   const Action m_action;
 };
+
+//! \brief Opens the page on which the user chooses what to play an episode with.
+class CChooseStreams : public IContextMenuItem
+{
+public:
+  bool IsVisible(const CFileItem&) const override { return true; }
+  std::string GetLabel(const CFileItem&) const override
+  {
+    return CServiceBroker::GetResourcesComponent().GetLocalizeStrings().Get(LABEL_CHOOSE_STREAMS);
+  }
+  bool Execute(const std::shared_ptr<CFileItem>& item) const override
+  {
+    const CVideoInfoTag& tag{*item->GetVideoInfoTag()};
+    CEmbyService& service{CServiceBroker::GetEmbyService()};
+    service.Publish("vx.choose", item->GetProperty("emby.id").asString());
+    service.Publish("vx.choosetitle", StringUtils::Format("S{} E{}　{}", tag.m_iSeason,
+                                                          tag.m_iEpisode, tag.GetTitle()));
+    CBuiltins::GetInstance().Execute(std::string{"ActivateWindow("} + PAGE_CHOICES + ")");
+    return true;
+  }
+};
 } // namespace
 
 bool KODI::EMBY::HasOwnContextMenu(const CFileItem& item)
@@ -84,6 +112,10 @@ ContextMenuView KODI::EMBY::GetContextMenu(const CFileItem& item)
       menu.emplace_back(std::make_shared<CONTEXTMENU::CVideoResume>());
     menu.emplace_back(std::make_shared<CONTEXTMENU::CVideoPlay>());
   }
+
+  // a film has its page for this, an episode is played from a list
+  if (tag.m_type == MediaTypeEpisode)
+    menu.emplace_back(std::make_shared<CChooseStreams>());
 
   const bool watched{tag.GetPlayCount() > 0};
   menu.emplace_back(
