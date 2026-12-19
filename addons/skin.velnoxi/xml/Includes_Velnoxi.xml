@@ -909,6 +909,12 @@
 		<value>$LOCALIZE[31900]</value>
 	</variable>
 
+	<!-- The player tells a speed only while the picture moves -->
+	<variable name="VxSpeedLabel">
+		<value condition="Player.TempoEnabled + !Player.Paused">$INFO[Player.PlaySpeed,,×]</value>
+		<value>$LOCALIZE[31940]</value>
+	</variable>
+
 	<!-- A round or capsule key of the player bar; white under focus -->
 	<include name="VxPlayerKey">
 		<top>942</top>
@@ -1019,6 +1025,26 @@
 			<height>72</height>
 			<texture>velnoxi/spin.png</texture>
 			<animation effect="rotate" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
+		</control>
+	</include>
+
+	<include name="VxSpeedRow">
+		<control type="label">
+			<left>22</left>
+			<width>190</width>
+			<height>70</height>
+			<aligny>center</aligny>
+			<font>vx_26</font>
+			<textcolor>vx_hi</textcolor>
+			<label>$INFO[ListItem.Label]</label>
+		</control>
+		<control type="image">
+			<left>242</left>
+			<top>21</top>
+			<width>28</width>
+			<height>28</height>
+			<texture colordiffuse="vx_hi">velnoxi/icon-check.png</texture>
+			<visible>String.IsEqual(ListItem.Property(speed),Player.PlaySpeed)</visible>
 		</control>
 	</include>
 </includes>

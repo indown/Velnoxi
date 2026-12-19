@@ -7,7 +7,7 @@
 		<control type="group">
 			<animation effect="slide" start="0,240" end="0,0" time="260" tween="cubic" easing="out">WindowOpen</animation>
 			<animation effect="slide" start="0,0" end="0,240" time="200" tween="cubic" easing="in">WindowClose</animation>
-			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(1110) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(osdcmssettings)]</visible>
+			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(osdcmssettings)]</visible>
 
 			<!-- While playback is in a part the server has marked: leave it -->
 			<control type="button" id="9310">
@@ -201,11 +201,14 @@
 				<textwidth>84</textwidth>
 				<texturenofocus border="36">velnoxi/k-soft.png</texturenofocus>
 				<include>VxPlayerKey</include>
-				<label>$INFO[Player.PlaySpeed,,×]</label>
+				<label>$VAR[VxSpeedLabel]</label>
+				<disabledcolor>vx_lo</disabledcolor>
 				<onleft>9306</onleft>
 				<onright>9308</onright>
 				<onup>9310</onup>
 				<onclick>ActivateWindow(1110)</onclick>
+				<!-- the player changes the speed only while it keeps time by the display -->
+				<enable>Player.TempoEnabled</enable>
 			</control>
 			<control type="image">
 				<left>1526</left>
@@ -221,7 +224,15 @@
 				<width>32</width>
 				<height>32</height>
 				<texture colordiffuse="vx_hi">velnoxi/icon-speed.png</texture>
-				<visible>!Control.HasFocus(9307)</visible>
+				<visible>!Control.HasFocus(9307) + Player.TempoEnabled</visible>
+			</control>
+			<control type="image">
+				<left>1526</left>
+				<top>962</top>
+				<width>32</width>
+				<height>32</height>
+				<texture colordiffuse="vx_lo">velnoxi/icon-speed.png</texture>
+				<visible>!Player.TempoEnabled</visible>
 			</control>
 			<control type="button" id="9308">
 				<left>1660</left>

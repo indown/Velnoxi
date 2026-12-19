@@ -1169,3 +1169,7 @@ msgstr ""
 msgctxt "#31939"
 msgid "Scan to type on your phone"
 msgstr ""
+
+msgctxt "#31940"
+msgid "Speed"
+msgstr ""

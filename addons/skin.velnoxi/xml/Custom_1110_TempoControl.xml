@@ -1,63 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- How fast to play: a panel that rises from the player bar, above its key for the speed -->
 <window id="1110" type="dialog">
-	<defaultcontrol>11</defaultcontrol>
-	<include>Animation_DialogPopupOpenClose</include>
+	<defaultcontrol always="true">11</defaultcontrol>
 	<depth>DepthOSD+</depth>
+	<animation effect="fade" start="0" end="100" time="160">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="120">WindowClose</animation>
+	<onload condition="String.IsEqual(Player.PlaySpeed,1.00)">SetFocus(11,1,absolute)</onload>
+	<onload condition="String.IsEqual(Player.PlaySpeed,1.25)">SetFocus(11,2,absolute)</onload>
+	<onload condition="String.IsEqual(Player.PlaySpeed,1.50)">SetFocus(11,3,absolute)</onload>
 	<controls>
 		<control type="group">
-			<top>20</top>
-			<centerleft>50%</centerleft>
-			<width>840</width>
+			<left>1415</left>
+			<top>474</top>
 			<control type="image">
-				<left>-20</left>
-				<top>-30</top>
-				<width>840</width>
-				<height>100</height>
-				<texture>dialogs/dialog-bg-nobo.png</texture>
-				<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
-				<bordersize>20</bordersize>
+				<width>320</width>
+				<height>358</height>
+				<texture border="36">velnoxi/tint-36.png</texture>
 			</control>
 			<control type="label">
-				<description>Dialog header</description>
-				<left>40</left>
-				<top>10</top>
-				<width>550</width>
-				<height>20</height>
+				<left>36</left>
+				<top>14</top>
+				<width>250</width>
+				<height>50</height>
 				<aligny>center</aligny>
-				<font>font14</font>
+				<font>vx_22</font>
+				<textcolor>vx_lo</textcolor>
 				<label>$LOCALIZE[31142]</label>
 			</control>
-			<control type="label">
-				<left>120</left>
-				<top>10</top>
-				<width>550</width>
-				<height>20</height>
-				<align>right</align>
-				<aligny>center</aligny>
-				<font>font14</font>
-				<label>$INFO[Player.playspeed]</label>
-			</control>
-			<control type="button" id="11">
-				<left>690</left>
-				<top>10</top>
-				<width>28</width>
-				<height>20</height>
-				<onleft>12</onleft>
-				<onright>12</onright>
-				<texturefocus colordiffuse="button_focus">overlays/arrowdown.png</texturefocus>
-				<texturenofocus>overlays/arrowdown.png</texturenofocus>
-				<onclick>PlayerControl(TempoDown)</onclick>
-			</control>
-			<control type="button" id="12">
-				<left>730</left>
-				<top>10</top>
-				<width>28</width>
-				<height>20</height>
-				<onleft>11</onleft>
-				<onright>11</onright>
-				<texturefocus flipy="true" colordiffuse="button_focus">overlays/arrowdown.png</texturefocus>
-				<texturenofocus flipy="true">overlays/arrowdown.png</texturenofocus>
-				<onclick>PlayerControl(TempoUp)</onclick>
+			<control type="list" id="11">
+				<left>14</left>
+				<top>64</top>
+				<width>292</width>
+				<height>280</height>
+				<onup>11</onup>
+				<ondown>11</ondown>
+				<scrolltime>200</scrolltime>
+				<itemlayout width="292" height="70">
+					<include>VxSpeedRow</include>
+				</itemlayout>
+				<focusedlayout width="292" height="70">
+					<control type="image">
+						<width>292</width>
+						<height>70</height>
+						<texture border="22">velnoxi/row-sel.png</texture>
+					</control>
+					<include>VxSpeedRow</include>
+				</focusedlayout>
+				<content>
+					<item>
+						<label>0.75×</label>
+						<property name="speed">0.75</property>
+						<onclick>PlayerControl(Tempo(0.75))</onclick>
+						<onclick>Dialog.Close(1110)</onclick>
+					</item>
+					<item>
+						<label>1.0×</label>
+						<property name="speed">1.00</property>
+						<onclick>PlayerControl(Tempo(1.0))</onclick>
+						<onclick>Dialog.Close(1110)</onclick>
+					</item>
+					<item>
+						<label>1.25×</label>
+						<property name="speed">1.25</property>
+						<onclick>PlayerControl(Tempo(1.25))</onclick>
+						<onclick>Dialog.Close(1110)</onclick>
+					</item>
+					<item>
+						<label>1.5×</label>
+						<property name="speed">1.50</property>
+						<onclick>PlayerControl(Tempo(1.5))</onclick>
+						<onclick>Dialog.Close(1110)</onclick>
+					</item>
+				</content>
 			</control>
 		</control>
 	</controls>

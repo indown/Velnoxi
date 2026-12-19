@@ -1011,3 +1011,7 @@ msgstr "用户名或密码不对"
 msgctxt "#31939"
 msgid "Scan to type on your phone"
 msgstr "手机扫码输入"
+
+msgctxt "#31940"
+msgid "Speed"
+msgstr "倍速"
