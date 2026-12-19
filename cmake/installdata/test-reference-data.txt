@@ -33,6 +33,7 @@ xbmc/emby/test/data/search.json
 xbmc/emby/test/data/seasons.json
 xbmc/emby/test/data/similar.json
 xbmc/emby/test/data/system-info-public.json
+xbmc/emby/test/data/trailers.json
 xbmc/emby/test/data/tvshows.json
 xbmc/emby/test/data/views.json
 xbmc/filesystem/test/data/audiobook/chaptered.mka

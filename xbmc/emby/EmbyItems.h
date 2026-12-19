@@ -82,6 +82,9 @@ bool ParseSubtitlePath(const std::string& path, std::string& serverId, std::stri
  * What can be gone into as a wall says so in two properties: emby.kind is movies, tvshows or
  * boxsets for a library of these, boxset for a collection and folder for anything else, and
  * emby.list is where it is below its server, like movies/<library>.
+ *
+ * emby.trailers is how many trailers the server has of it, where the API says so, which it does
+ * when asked for one item, and there are any.
  */
 std::shared_ptr<CFileItem> CreateFileItem(const CVariant& dto, const CEmbyClient& client);
 

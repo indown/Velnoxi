@@ -276,9 +276,9 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
   const std::string id{parts.size() > 1 ? parts[1] : ""};
 
   // a skin builds paths from the ids of what is selected, which it may not know yet
-  static constexpr std::array<std::string_view, 11> NEEDS_ID{
-      "audio",  "details", "folder",  "genres",    "people",  "person",
-      "search", "series",  "similar", "subtitles", "versions"};
+  static constexpr std::array<std::string_view, 12> NEEDS_ID{
+      "audio",  "details", "folder",  "genres",    "people",   "person",
+      "search", "series",  "similar", "subtitles", "trailers", "versions"};
   if (parts.size() == 1 && std::ranges::find(NEEDS_ID, std::string_view{node}) != NEEDS_ID.end())
     return true;
 
@@ -416,6 +416,11 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
     params.insert(params.end(), {{"UserId", userId}, {"Limit", "12"}});
     content = "videos";
   }
+  else if (node == "trailers" && parts.size() == 2)
+  {
+    path = userPath + "/Items/" + id + "/LocalTrailers";
+    content = "videos";
+  }
   else if ((node == "versions" && parts.size() == 2) ||
            ((node == "audio" || node == "subtitles") && (parts.size() == 2 || parts.size() == 3)))
   {
@@ -486,7 +491,7 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
   }
   else
   {
-    // most lists come wrapped with their total, the latest items come bare
+    // most lists come wrapped with their total, the latest items and trailers come bare
     const CVariant& dtos{result.isArray() ? result : result["Items"]};
     for (auto it = dtos.begin_array(); it != dtos.end_array(); ++it)
       add(*it);

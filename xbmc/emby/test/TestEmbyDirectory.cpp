@@ -279,6 +279,37 @@ TEST_F(TestEmbyDirectory, DetailsOfOneItem)
   EXPECT_EQ(m_items[0]->GetLabel(), "寻龙记");
 }
 
+TEST_F(TestEmbyDirectory, AnItemSaysHowManyTrailersItHas)
+{
+  CVariant film;
+  ASSERT_TRUE(CJSONVariantParser::Parse(LoadRecording("item.json"), film));
+  film["LocalTrailerCount"] = 2;
+  std::string answer;
+  ASSERT_TRUE(CJSONVariantWriter::Write(film, answer, true));
+  m_transport.Answer(USER + "/Items/136", HTTP_OK, answer);
+
+  ASSERT_TRUE(List("details/136/"));
+  ASSERT_EQ(m_items.Size(), 1);
+  EXPECT_EQ(m_items[0]->GetProperty("emby.trailers").asInteger(), 2);
+
+  // and nothing of the kind when it has none
+  m_transport.Answer(USER + "/Items/136", HTTP_OK, LoadRecording("item.json"));
+  m_items.Clear();
+  ASSERT_TRUE(List("details/136/"));
+  EXPECT_FALSE(m_items[0]->HasProperty("emby.trailers"));
+}
+
+TEST_F(TestEmbyDirectory, TrailersOfAnItem)
+{
+  m_transport.Answer(USER + "/Items/149/LocalTrailers", HTTP_OK, LoadRecording("trailers.json"));
+
+  ASSERT_TRUE(List("trailers/149/"));
+  ASSERT_EQ(m_items.Size(), 1);
+  EXPECT_FALSE(m_items[0]->IsFolder());
+  EXPECT_EQ(m_items[0]->GetPath(), ROOT + "item/1639");
+  EXPECT_EQ(m_items[0]->GetLabel(), "盗梦空间 - Trailer");
+}
+
 TEST_F(TestEmbyDirectory, CastAndCrew)
 {
   m_transport.Answer(USER + "/Items/159", HTTP_OK, LoadRecording("people.json"));

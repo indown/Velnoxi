@@ -602,6 +602,8 @@ std::shared_ptr<CFileItem> KODI::EMBY::CreateFileItem(const CVariant& dto,
     item->SetProperty("emby.kind", kind);
     item->SetProperty("emby.list", path.substr(root.size(), path.size() - root.size() - 1));
   }
+  if (const int64_t trailers{dto["LocalTrailerCount"].asInteger()}; trailers > 0)
+    item->SetProperty("emby.trailers", trailers);
 
   const bool hasPoster{mediaType == MediaTypeMovie || mediaType == MediaTypeTvShow ||
                        mediaType == MediaTypeSeason || mediaType == MediaTypeVideoCollection};

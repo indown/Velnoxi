@@ -40,6 +40,7 @@ class CEmbyClient;
  *     emby://<server>/details/<item>/       one item, as the only entry
  *     emby://<server>/people/<item>/        the cast and crew of an item
  *     emby://<server>/similar/<item>/       items like an item
+ *     emby://<server>/trailers/<item>/      the trailers the server has of an item
  *     emby://<server>/nextup/<series>/      the episode of a series to watch next, if any
  *     emby://<server>/versions/<item>/      the versions an item can be played in
  *     emby://<server>/audio/<item>/[<version>/]      the sound tracks of a version
