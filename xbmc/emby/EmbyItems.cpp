@@ -548,6 +548,7 @@ std::shared_ptr<CFileItem> KODI::EMBY::CreateFileItem(const CVariant& dto,
   const std::string root{"emby://" + serverId + "/"};
 
   std::string path;
+  std::string kind;
   MediaType mediaType;
   if (type == "Movie")
     mediaType = MediaTypeMovie;
@@ -569,6 +570,7 @@ std::shared_ptr<CFileItem> KODI::EMBY::CreateFileItem(const CVariant& dto,
   {
     mediaType = MediaTypeVideoCollection;
     path = root + "folder/" + id + "/";
+    kind = "boxset";
   }
   else if (dto["IsFolder"].asBoolean())
   {
@@ -578,6 +580,7 @@ std::shared_ptr<CFileItem> KODI::EMBY::CreateFileItem(const CVariant& dto,
       return nullptr;
     const bool typed{collection == "movies" || collection == "tvshows"};
     path = root + (typed ? collection : "folder") + "/" + id + "/";
+    kind = typed || collection == "boxsets" ? collection : "folder";
   }
   else if (dto["MediaType"].asString() == "Video")
     mediaType = MediaTypeVideo;
@@ -594,6 +597,11 @@ std::shared_ptr<CFileItem> KODI::EMBY::CreateFileItem(const CVariant& dto,
     item->SetProperty("emby.seriesid", dto["SeriesId"].asString());
   if (dto.isMember("SeasonId"))
     item->SetProperty("emby.seasonid", dto["SeasonId"].asString());
+  if (!kind.empty())
+  {
+    item->SetProperty("emby.kind", kind);
+    item->SetProperty("emby.list", path.substr(root.size(), path.size() - root.size() - 1));
+  }
 
   const bool hasPoster{mediaType == MediaTypeMovie || mediaType == MediaTypeTvShow ||
                        mediaType == MediaTypeSeason || mediaType == MediaTypeVideoCollection};
@@ -609,6 +617,8 @@ std::shared_ptr<CFileItem> KODI::EMBY::CreatePersonItem(const CVariant& person,
 {
   auto item{std::make_shared<CFileItem>(person["Name"].asString())};
   item->SetLabel2(person["Role"].asString());
+  item->SetProperty("emby.id", person["Id"].asString());
+  item->SetProperty("emby.type", person["Type"].asString());
   if (person.isMember("PrimaryImageTag"))
     item->SetArt("thumb", GetImageUrl(client, person["Id"].asString(), "Primary",
                                       person["PrimaryImageTag"].asString(), PERSON_WIDTH));

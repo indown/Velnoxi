@@ -233,6 +233,8 @@ TEST_F(TestEmbyDirectory, CastAndCrew)
   ASSERT_EQ(m_items.Size(), 3);
   EXPECT_EQ(m_items[0]->GetLabel(), "提莫西·查拉梅");
   EXPECT_EQ(m_items[0]->GetLabel2(), "Paul Atreides");
+  EXPECT_EQ(m_items[0]->GetProperty("emby.id").asString(), "550");
+  EXPECT_EQ(m_items[0]->GetProperty("emby.type").asString(), "Actor");
   EXPECT_NE(m_items[0]->GetArt("thumb").find("/Items/550/Images/Primary?tag="), std::string::npos);
   EXPECT_FALSE(m_items[0]->IsFolder());
 }
@@ -401,6 +403,124 @@ TEST_F(TestEmbyDirectory, NoLettersInAnotherOrder)
   EXPECT_FALSE(m_items.HasProperty("emby.letters"));
 }
 
+TEST_F(TestEmbyDirectory, LibrariesSayWhatTheyAre)
+{
+  m_transport.Answer(USER + "/Views", HTTP_OK, LoadRecording("libraries.json"));
+
+  ASSERT_TRUE(List("views/"));
+  ASSERT_EQ(m_items.Size(), 5);
+  EXPECT_EQ(m_items[1]->GetPath(), ROOT + "movies/1608/");
+  EXPECT_EQ(m_items[1]->GetProperty("emby.kind").asString(), "movies");
+  EXPECT_EQ(m_items[1]->GetProperty("emby.list").asString(), "movies/1608");
+  EXPECT_EQ(m_items[2]->GetProperty("emby.kind").asString(), "tvshows");
+  EXPECT_EQ(m_items[3]->GetPath(), ROOT + "folder/1610/");
+  EXPECT_EQ(m_items[3]->GetProperty("emby.kind").asString(), "folder");
+  EXPECT_EQ(m_items[4]->GetProperty("emby.kind").asString(), "boxsets");
+  EXPECT_EQ(m_items[4]->GetProperty("emby.list").asString(), "folder/1637");
+}
+
+TEST_F(TestEmbyDirectory, ACollectionIsAWallOfItsOwn)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("boxsets.json"));
+
+  ASSERT_TRUE(List("folder/1637/"));
+  EXPECT_EQ(Request().GetOption("SortBy"), "IsFolder,SortName");
+  ASSERT_EQ(m_items.Size(), 1);
+  EXPECT_EQ(m_items[0]->GetLabel(), "沙丘系列");
+  EXPECT_EQ(m_items[0]->GetPath(), ROOT + "folder/1638/");
+  EXPECT_EQ(m_items[0]->GetProperty("emby.kind").asString(), "boxset");
+  EXPECT_EQ(m_items[0]->GetProperty("emby.list").asString(), "folder/1638");
+}
+
+TEST_F(TestEmbyDirectory, UnderLettersAFolderIsByNameAlone)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("boxsets.json"));
+
+  ASSERT_TRUE(List("folder/1637/?letters=true"));
+  EXPECT_EQ(Request().GetOption("SortBy"), "SortName");
+  EXPECT_EQ(m_items.GetProperty("emby.letters").asString(), "S");
+}
+
+TEST_F(TestEmbyDirectory, FoldersWithinAFolder)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("folder-mixed.json"));
+
+  ASSERT_TRUE(List("folder/1610/?sort=added"));
+  EXPECT_EQ(Request().GetOption("SortBy"), "DateCreated,SortName");
+  ASSERT_EQ(m_items.Size(), 3);
+  EXPECT_TRUE(m_items[0]->IsFolder());
+  EXPECT_EQ(m_items[0]->GetProperty("emby.kind").asString(), "folder");
+  EXPECT_EQ(m_items[0]->GetProperty("emby.list").asString(), "folder/1623");
+  EXPECT_FALSE(m_items[2]->IsFolder());
+  EXPECT_EQ(m_items[2]->GetPath(), ROOT + "item/1622");
+  EXPECT_FALSE(m_items[2]->HasProperty("emby.kind"));
+}
+
+TEST_F(TestEmbyDirectory, WorkOfAPerson)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("person.json"));
+
+  ASSERT_TRUE(List("person/538/"));
+  const CURL request{Request()};
+  EXPECT_EQ(request.GetOption("PersonIds"), "538");
+  EXPECT_EQ(request.GetOption("IncludeItemTypes"), "Movie,Series");
+  EXPECT_EQ(request.GetOption("Recursive"), "true");
+  EXPECT_EQ(request.GetOption("SortBy"), "ProductionYear,PremiereDate,SortName");
+  EXPECT_EQ(request.GetOption("SortOrder"), "Descending");
+  EXPECT_EQ(request.GetOption("Fields"), "ProductionYear");
+
+  ASSERT_EQ(m_items.Size(), 5);
+  EXPECT_EQ(m_items[0]->GetLabel(), "奥本海默");
+  EXPECT_EQ(m_items[0]->GetVideoInfoTag()->GetYear(), 2023);
+  EXPECT_EQ(m_items[4]->GetVideoInfoTag()->GetYear(), 2008);
+}
+
+TEST_F(TestEmbyDirectory, WorkOfAPersonUnderLetters)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("person.json"));
+
+  ASSERT_TRUE(List("person/538/?sort=name&letters=true"));
+  EXPECT_EQ(Request().GetOption("Fields"), "ProductionYear,SortName");
+  EXPECT_EQ(m_items.GetProperty("emby.letters").asString(), "ABDX");
+}
+
+TEST_F(TestEmbyDirectory, GenresOfALibrary)
+{
+  m_transport.Answer("/Genres", HTTP_OK, LoadRecording("genres.json"));
+
+  ASSERT_TRUE(List("genres/movies/101/"));
+  const CURL request{Request()};
+  EXPECT_EQ(request.GetWithoutOptions(), API + "/Genres");
+  EXPECT_EQ(request.GetOption("UserId"), SERVER.userId);
+  EXPECT_EQ(request.GetOption("IncludeItemTypes"), "Movie");
+  EXPECT_EQ(request.GetOption("ParentId"), "101");
+  EXPECT_EQ(request.GetOption("Recursive"), "true");
+
+  ASSERT_EQ(m_items.Size(), 3);
+  EXPECT_EQ(m_items[0]->GetLabel(), "爱情");
+  EXPECT_EQ(m_items[0]->GetProperty("emby.id").asString(), "1436");
+  EXPECT_FALSE(m_items[0]->IsFolder());
+}
+
+TEST_F(TestEmbyDirectory, GenresOfTheSeriesOfAllLibraries)
+{
+  m_transport.Answer("/Genres", HTTP_OK, LoadRecording("genres.json"));
+
+  ASSERT_TRUE(List("genres/tvshows/"));
+  EXPECT_EQ(Request().GetOption("IncludeItemTypes"), "Series");
+  EXPECT_FALSE(Request().HasOption("ParentId"));
+}
+
+TEST_F(TestEmbyDirectory, LatestOfALibrary)
+{
+  m_transport.Answer(USER + "/Items/Latest", HTTP_OK, LoadRecording("latest-library.json"));
+
+  ASSERT_TRUE(List("latest/1608/"));
+  EXPECT_EQ(Request().GetOption("ParentId"), "1608");
+  EXPECT_EQ(Request().GetOption("Limit"), "6");
+  EXPECT_EQ(m_items.Size(), 5);
+}
+
 TEST_F(TestEmbyDirectory, IgnoresWhatFollowsAQuestionMark)
 {
   m_transport.Answer(USER + "/Items/Resume", HTTP_OK, LoadRecording("resume.json"));
@@ -418,6 +538,8 @@ TEST_F(TestEmbyDirectory, NothingToListWhileAnIdIsMissing)
   EXPECT_TRUE(List("versions/"));
   EXPECT_TRUE(List("audio/?rev=2"));
   EXPECT_TRUE(List("subtitles"));
+  EXPECT_TRUE(List("person/"));
+  EXPECT_TRUE(List("genres"));
   EXPECT_EQ(m_items.Size(), 0);
   EXPECT_TRUE(m_transport.m_requests.empty());
 }
@@ -427,6 +549,7 @@ TEST_F(TestEmbyDirectory, NothingElseCanBeListed)
   EXPECT_FALSE(List("bogus/"));
   EXPECT_FALSE(List("item/142"));
   EXPECT_FALSE(List("resume/142/"));
+  EXPECT_FALSE(List("genres/music/"));
   EXPECT_TRUE(m_transport.m_requests.empty());
 }
 

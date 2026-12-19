@@ -207,9 +207,9 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
   const std::string id{parts.size() > 1 ? parts[1] : ""};
 
   // a skin builds paths from the ids of what is selected, which it may not know yet
-  static constexpr std::array<std::string_view, 9> NEEDS_ID{
-      "audio",  "details", "folder",    "people",  "search",
-      "series", "similar", "subtitles", "versions"};
+  static constexpr std::array<std::string_view, 11> NEEDS_ID{
+      "audio",  "details", "folder",  "genres",    "people",  "person",
+      "search", "series",  "similar", "subtitles", "versions"};
   if (parts.size() == 1 && std::ranges::find(NEEDS_ID, std::string_view{node}) != NEEDS_ID.end())
     return true;
 
@@ -220,12 +220,13 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
                 {"ImageTypeLimit", "1"}};
 
   // nothing limits the length of these, so they ask for no more than a wall shows of an item
-  static constexpr std::array<std::string_view, 4> WALLS{"favourites", "folder", "movies",
-                                                         "tvshows"};
+  static constexpr std::array<std::string_view, 5> WALLS{"favourites", "folder", "movies",
+                                                         "person", "tvshows"};
   const bool wall{std::ranges::find(WALLS, std::string_view{node}) != WALLS.end()};
   if (wall)
     params = {{"EnableImageTypes", "Primary"}, {"ImageTypeLimit", "1"}};
   WallOrder order;
+  std::string wallFields;
 
   if ((node.empty() || node == "views") && parts.size() == 1)
   {
@@ -246,9 +247,11 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
       params.insert(params.end(), {{"SeriesId", id}, {"Limit", "1"}});
     content = "episodes";
   }
-  else if (node == "latest" && parts.size() == 1)
+  else if (node == "latest" && parts.size() <= 2)
   {
     path = userPath + "/Items/Latest";
+    if (!id.empty())
+      params.insert(params.end(), {{"ParentId", id}, {"Limit", "6"}});
     content = "videos";
   }
   else if ((node == "movies" || node == "tvshows") && parts.size() <= 2)
@@ -305,6 +308,29 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
     order = AddWallParams(options, "name", "IsFavorite", params);
     content = "videos";
   }
+  else if (node == "person" && parts.size() == 2)
+  {
+    path = userPath + "/Items";
+    params.insert(params.end(), {{"PersonIds", id},
+                                 {"Recursive", "true"},
+                                 {"IncludeItemTypes", "Movie,Series"}});
+    order = AddWallParams(options, "released", "", params);
+    // what tells the films of one person apart at a glance
+    wallFields = "ProductionYear";
+    content = "videos";
+  }
+  else if (node == "genres" && (id == "movies" || id == "tvshows") && parts.size() <= 3)
+  {
+    path = "/Genres";
+    params = {{"UserId", userId},
+              {"IncludeItemTypes", id == "movies" ? "Movie" : "Series"},
+              {"Recursive", "true"},
+              {"SortBy", "SortName"},
+              {"EnableImages", "false"},
+              {"EnableUserData", "false"}};
+    if (parts.size() == 3)
+      params.emplace_back("ParentId", parts[2]);
+  }
   else if (node == "details" && parts.size() == 2)
   {
     path = userPath + "/Items/" + id;
@@ -336,7 +362,9 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
   // titles go under the letter the server sorts them by, which the answer then has to say
   const bool letters{wall && order.byName && GetOption(options, "letters") == "true"};
   if (letters)
-    params.emplace_back("Fields", "SortName");
+    wallFields += wallFields.empty() ? "SortName" : ",SortName";
+  if (!wallFields.empty())
+    params.emplace_back("Fields", wallFields);
 
   CVariant result;
   if (client.Get(path, params, result) != HTTP_OK)
@@ -363,6 +391,16 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
   }
   else if (node == "details")
     add(result);
+  else if (node == "genres")
+  {
+    const CVariant& genres{result["Items"]};
+    for (auto it = genres.begin_array(); it != genres.end_array(); ++it)
+    {
+      auto item{std::make_shared<CFileItem>((*it)["Name"].asString())};
+      item->SetProperty("emby.id", (*it)["Id"].asString());
+      items.Add(std::move(item));
+    }
+  }
   else if (node == "versions")
   {
     const CVariant& sources{result["MediaSources"]};

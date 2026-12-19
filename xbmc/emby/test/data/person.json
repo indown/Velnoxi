@@ -1,0 +1,102 @@
+{
+ "Items": [
+  {
+   "Id": "144",
+   "ImageTags": {
+    "Primary": "57d241accc173e9e3dd21eebfd446dd3"
+   },
+   "IsFolder": false,
+   "MediaType": "Video",
+   "Name": "奥本海默",
+   "ProductionYear": 2023,
+   "RunTimeTicks": 1200000000,
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "Type": "Movie",
+   "UserData": {
+    "IsFavorite": false,
+    "PlayCount": 0,
+    "PlaybackPositionTicks": 0,
+    "Played": false
+   }
+  },
+  {
+   "Id": "1468",
+   "ImageTags": {
+    "Primary": "b3a393147944a5153e97d4da4517a3a9"
+   },
+   "IsFolder": false,
+   "MediaType": "Video",
+   "Name": "信条",
+   "ProductionYear": 2020,
+   "RunTimeTicks": 7200210000,
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "Type": "Movie",
+   "UserData": {
+    "IsFavorite": false,
+    "PlayCount": 0,
+    "PlaybackPositionTicks": 0,
+    "Played": false
+   }
+  },
+  {
+   "Id": "157",
+   "ImageTags": {
+    "Primary": "64aaabce6b60d7baffa21632df3a843b"
+   },
+   "IsFolder": false,
+   "MediaType": "Video",
+   "Name": "星际穿越",
+   "ProductionYear": 2014,
+   "RunTimeTicks": 7200210000,
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "Type": "Movie",
+   "UserData": {
+    "IsFavorite": false,
+    "PlayCount": 0,
+    "PlaybackPositionTicks": 4464130200,
+    "Played": false,
+    "PlayedPercentage": 62
+   }
+  },
+  {
+   "Id": "149",
+   "ImageTags": {
+    "Primary": "0ce7eabbad6b297b2469b40404027e73"
+   },
+   "IsFolder": false,
+   "MediaType": "Video",
+   "Name": "盗梦空间",
+   "ProductionYear": 2010,
+   "RunTimeTicks": 7200210000,
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "Type": "Movie",
+   "UserData": {
+    "IsFavorite": false,
+    "PlayCount": 0,
+    "PlaybackPositionTicks": 2520000000,
+    "Played": false,
+    "PlayedPercentage": 34.998979196440104
+   }
+  },
+  {
+   "Id": "142",
+   "ImageTags": {
+    "Primary": "d61ed4d26fd41b667baf95fd2d4049ce"
+   },
+   "IsFolder": false,
+   "MediaType": "Video",
+   "Name": "蝙蝠侠：黑暗骑士",
+   "ProductionYear": 2008,
+   "RunTimeTicks": 7200210000,
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "Type": "Movie",
+   "UserData": {
+    "IsFavorite": false,
+    "PlayCount": 0,
+    "PlaybackPositionTicks": 0,
+    "Played": true
+   }
+  }
+ ],
+ "TotalRecordCount": 5
+}

@@ -1,0 +1,49 @@
+{
+ "Items": [
+  {
+   "Id": "1623",
+   "ImageTags": {},
+   "IsFolder": true,
+   "Name": "家庭录像",
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "Type": "Folder",
+   "UserData": {
+    "IsFavorite": false,
+    "PlayCount": 0,
+    "PlaybackPositionTicks": 0,
+    "Played": false
+   }
+  },
+  {
+   "Id": "1624",
+   "ImageTags": {},
+   "IsFolder": true,
+   "Name": "旅行 2024",
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "Type": "Folder",
+   "UserData": {
+    "IsFavorite": false,
+    "PlayCount": 0,
+    "PlaybackPositionTicks": 0,
+    "Played": false
+   }
+  },
+  {
+   "Id": "1622",
+   "ImageTags": {},
+   "IsFolder": false,
+   "MediaType": "Video",
+   "Name": "演示片段",
+   "RunTimeTicks": 7200000000,
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "Type": "Movie",
+   "UserData": {
+    "IsFavorite": false,
+    "PlayCount": 0,
+    "PlaybackPositionTicks": 0,
+    "Played": false
+   }
+  }
+ ],
+ "TotalRecordCount": 3
+}

@@ -23,12 +23,15 @@ class CEmbyClient;
  *     emby://<server>/views/                the libraries
  *     emby://<server>/resume/               continue watching
  *     emby://<server>/nextup/               the next episode of each series being watched
- *     emby://<server>/latest/               recently added
+ *     emby://<server>/latest/[<library>/]   recently added, to a library or anywhere
  *     emby://<server>/movies/[<library>/]   movies, of one library or of all
  *     emby://<server>/tvshows/[<library>/]  series, of one library or of all
  *     emby://<server>/series/<series>/      the seasons of a series
  *     emby://<server>/series/<series>/<season>/  the episodes of a season
  *     emby://<server>/folder/<item>/        what a folder or collection holds
+ *     emby://<server>/person/<person>/      the movies and series someone had a part in
+ *     emby://<server>/genres/movies/[<library>/]   the genres of movies, of a library or of all
+ *     emby://<server>/genres/tvshows/[<library>/]  the same of series
  *     emby://<server>/search/<text>/        movies, series and episodes matching a text
  *     emby://<server>/favourites/           the movies and series the user marked as favourites
  *     emby://<server>/details/<item>/       one item, as the only entry
@@ -45,15 +48,15 @@ class CEmbyClient;
  * say what to play it with, as the items of the three lists above do. Without that it is the
  * version listed first, with what the server prefers for the user.
  *
- * movies, tvshows, folder and favourites can be tens of thousands of items long. Their items
- * carry no more than a wall of posters shows: a name, a poster and how far the user watched.
- * The rest of an item comes with details/<item>/. What follows the ? of their paths says how
- * to order them and what to leave out:
+ * movies, tvshows, folder, favourites and person can be tens of thousands of items long. Their
+ * items carry no more than a wall of posters shows: a name, a poster and how far the user
+ * watched. The rest of an item comes with details/<item>/. What follows the ? of their paths
+ * says how to order them and what to leave out:
  *
- *     sort=name|added|released|rating       by name unless said
+ *     sort=name|added|released|rating       by name unless said, a person's by release
  *     order=ascending|descending            the names upwards unless said, the others downwards
  *     filter=unplayed|favourite             only what the user has not watched, or likes
- *     genre=<genre>                         only that genre, by the id the server has for it
+ *     genre=<genre>                         only that genre, by the id genres/ lists it with
  *     letters=true                          by name, the titles go under their first letters:
  *                                           the first character of an item's sort label is
  *                                           its letter

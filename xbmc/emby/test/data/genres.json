@@ -1,0 +1,23 @@
+{
+ "Items": [
+  {
+   "Id": "1436",
+   "Name": "爱情",
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "Type": "Genre"
+  },
+  {
+   "Id": "163",
+   "Name": "动画",
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "Type": "Genre"
+  },
+  {
+   "Id": "335",
+   "Name": "动作",
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "Type": "Genre"
+  }
+ ],
+ "TotalRecordCount": 3
+}

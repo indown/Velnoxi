@@ -78,10 +78,19 @@ bool ParseSubtitlePath(const std::string& path, std::string& serverId, std::stri
 /*!
  * \brief Turn an item as the API describes it into a list item.
  * \return the item, null for kinds there is no use for here (music, photos, books)
+ *
+ * What can be gone into as a wall says so in two properties: emby.kind is movies, tvshows or
+ * boxsets for a library of these, boxset for a collection and folder for anything else, and
+ * emby.list is where it is below its server, like movies/<library>.
  */
 std::shared_ptr<CFileItem> CreateFileItem(const CVariant& dto, const CEmbyClient& client);
 
-//! \brief Turn someone from the cast or crew of an item into a list item: name, role and picture.
+/*!
+ * \brief Turn someone from the cast or crew of an item into a list item: name, role and picture.
+ *
+ * The property emby.id is the id person/ lists their work by, emby.type what they did, as the
+ * API names it: Actor, Director, Writer.
+ */
 std::shared_ptr<CFileItem> CreatePersonItem(const CVariant& person, const CEmbyClient& client);
 
 /*!

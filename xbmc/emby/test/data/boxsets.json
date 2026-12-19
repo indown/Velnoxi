@@ -1,0 +1,21 @@
+{
+ "Items": [
+  {
+   "Id": "1638",
+   "ImageTags": {
+    "Primary": "2a2c029788ebd9f5d216f7cec34b3dbf"
+   },
+   "IsFolder": true,
+   "Name": "沙丘系列",
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "Type": "BoxSet",
+   "UserData": {
+    "IsFavorite": false,
+    "PlayCount": 0,
+    "PlaybackPositionTicks": 0,
+    "Played": false
+   }
+  }
+ ],
+ "TotalRecordCount": 1
+}
