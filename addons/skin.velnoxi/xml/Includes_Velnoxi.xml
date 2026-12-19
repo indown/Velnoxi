@@ -1001,4 +1001,24 @@
 			</control>
 		</control>
 	</include>
+
+	<!-- The sign for waiting, in the middle of the screen. The ids are for the window of the
+	     video, which hides what has none. -->
+	<include name="VxWaiting">
+		<control type="image" id="1">
+			<left>904</left>
+			<top>484</top>
+			<width>112</width>
+			<height>112</height>
+			<texture>velnoxi/tint-56.png</texture>
+		</control>
+		<control type="image" id="1">
+			<left>924</left>
+			<top>504</top>
+			<width>72</width>
+			<height>72</height>
+			<texture>velnoxi/spin.png</texture>
+			<animation effect="rotate" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
+		</control>
+	</include>
 </includes>
