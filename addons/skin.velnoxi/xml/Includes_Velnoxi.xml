@@ -541,6 +541,19 @@
 		<value>$INFO[Window(home).Property(vx.library)]</value>
 	</variable>
 
+	<!-- What to play an episode with: the lists of the page for choosing it. The sound tracks
+	     and subtitles are those of the version its list rests on, and begin with what plays
+	     unless the user says otherwise. -->
+	<variable name="VxChooseAudioPath">
+		<value condition="!String.IsEmpty(Container(8610).ListItem.Property(emby.source))">emby://$INFO[Window(home).Property(emby.server)]/audio/$INFO[Window(home).Property(vx.choose)]/$INFO[Container(8610).ListItem.Property(emby.source)]/?default=first</value>
+	</variable>
+	<variable name="VxChooseSubtitlesPath">
+		<value condition="!String.IsEmpty(Container(8610).ListItem.Property(emby.source))">emby://$INFO[Window(home).Property(emby.server)]/subtitles/$INFO[Window(home).Property(vx.choose)]/$INFO[Container(8610).ListItem.Property(emby.source)]/?default=first</value>
+	</variable>
+	<variable name="VxChoosePath">
+		<value>$INFO[Container(8610).ListItem.FileNameAndPath]$INFO[Container(8620).ListItem.Property(emby.index),&amp;audio=]$INFO[Container(8630).ListItem.Property(emby.index),&amp;subtitle=]</value>
+	</variable>
+
 	<!-- Walls: what the core says of the one on screen, see EmbyService.h -->
 	<expression name="VxWallFolders">String.IsEqual(Window(home).Property(emby.wall.kind),folder)</expression>
 	<expression name="VxWallOptions">!String.IsEqual(Window(home).Property(emby.wall.kind),search)</expression>

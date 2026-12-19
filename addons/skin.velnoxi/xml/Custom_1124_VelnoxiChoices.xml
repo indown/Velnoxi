@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What to play an episode with: its versions, and the sound tracks and subtitles of the one
+     chosen. What each list rests on is played; the lists start on what would play anyway.
+     The menu of an episode opens this, see EmbyContextMenu.cpp, which says which episode
+     through the properties vx.choose and vx.choosetitle of the home window. -->
+<window type="dialog" id="1124">
+	<defaultcontrol always="true">8601</defaultcontrol>
+	<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+	<animation effect="fade" start="100" end="0" time="160">WindowClose</animation>
+	<controls>
+		<control type="image">
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="FA070A12">colors/white.png</texture>
+		</control>
+		<control type="label">
+			<top>150</top>
+			<width>1920</width>
+			<height>56</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<font>vx_36m</font>
+			<textcolor>vx_hi</textcolor>
+			<label>$LOCALIZE[38911]</label>
+		</control>
+		<control type="label">
+			<left>360</left>
+			<top>212</top>
+			<width>1200</width>
+			<height>40</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<font>vx_27</font>
+			<textcolor>vx_mid</textcolor>
+			<label>$INFO[Window(home).Property(vx.choosetitle)]</label>
+		</control>
+		<control type="group">
+			<control type="label">
+				<left>324</left>
+				<top>300</top>
+				<width>380</width>
+				<height>40</height>
+				<aligny>center</aligny>
+				<font>vx_22</font>
+				<textcolor>vx_lo</textcolor>
+				<label>$LOCALIZE[31932]</label>
+			</control>
+			<control type="list" id="8610">
+				<left>300</left>
+				<top>348</top>
+				<width>420</width>
+				<height>384</height>
+				<onup>8610</onup>
+				<ondown>8601</ondown>
+				<onright>8620</onright>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<itemlayout width="420" height="64">
+					<control type="label">
+						<left>24</left>
+						<width>240</width>
+						<height>64</height>
+						<aligny>center</aligny>
+						<font>vx_26</font>
+						<textcolor>vx_mid</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<left>264</left>
+						<width>136</width>
+						<height>64</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>vx_21</font>
+						<textcolor>vx_lo</textcolor>
+						<label>$INFO[ListItem.Property(emby.video)]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout width="420" height="64">
+					<control type="image">
+						<width>420</width>
+						<height>64</height>
+						<texture border="22">velnoxi/row-sel.png</texture>
+						<visible>!Control.HasFocus(8610)</visible>
+					</control>
+					<control type="image">
+						<width>420</width>
+						<height>64</height>
+						<texture border="32">velnoxi/focus-64.png</texture>
+						<visible>Control.HasFocus(8610)</visible>
+					</control>
+					<control type="label">
+						<left>24</left>
+						<width>240</width>
+						<height>64</height>
+						<aligny>center</aligny>
+						<font>vx_26</font>
+						<textcolor>vx_hi</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!Control.HasFocus(8610)</visible>
+					</control>
+					<control type="label">
+						<left>264</left>
+						<width>136</width>
+						<height>64</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>vx_21</font>
+						<textcolor>vx_lo</textcolor>
+						<label>$INFO[ListItem.Property(emby.video)]</label>
+						<visible>!Control.HasFocus(8610)</visible>
+					</control>
+					<control type="label">
+						<left>24</left>
+						<width>240</width>
+						<height>64</height>
+						<aligny>center</aligny>
+						<font>vx_26</font>
+						<textcolor>vx_ink</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>Control.HasFocus(8610)</visible>
+					</control>
+					<control type="label">
+						<left>264</left>
+						<width>136</width>
+						<height>64</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>vx_21</font>
+						<textcolor>99000000</textcolor>
+						<label>$INFO[ListItem.Property(emby.video)]</label>
+						<visible>Control.HasFocus(8610)</visible>
+					</control>
+				</focusedlayout>
+				<onclick>SetFocus(8601)</onclick>
+				<content>emby://$INFO[Window(home).Property(emby.server)]/versions/$INFO[Window(home).Property(vx.choose)]/</content>
+			</control>
+			<control type="label">
+				<left>774</left>
+				<top>300</top>
+				<width>380</width>
+				<height>40</height>
+				<aligny>center</aligny>
+				<font>vx_22</font>
+				<textcolor>vx_lo</textcolor>
+				<label>$LOCALIZE[31912]</label>
+			</control>
+			<control type="list" id="8620">
+				<left>750</left>
+				<top>348</top>
+				<width>420</width>
+				<height>384</height>
+				<onup>8620</onup>
+				<ondown>8601</ondown>
+				<onleft>8610</onleft>
+				<onright>8630</onright>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<itemlayout width="420" height="64">
+					<control type="label">
+						<left>24</left>
+						<width>240</width>
+						<height>64</height>
+						<aligny>center</aligny>
+						<font>vx_26</font>
+						<textcolor>vx_mid</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<left>264</left>
+						<width>136</width>
+						<height>64</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>vx_21</font>
+						<textcolor>vx_lo</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout width="420" height="64">
+					<control type="image">
+						<width>420</width>
+						<height>64</height>
+						<texture border="22">velnoxi/row-sel.png</texture>
+						<visible>!Control.HasFocus(8620)</visible>
+					</control>
+					<control type="image">
+						<width>420</width>
+						<height>64</height>
+						<texture border="32">velnoxi/focus-64.png</texture>
+						<visible>Control.HasFocus(8620)</visible>
+					</control>
+					<control type="label">
+						<left>24</left>
+						<width>240</width>
+						<height>64</height>
+						<aligny>center</aligny>
+						<font>vx_26</font>
+						<textcolor>vx_hi</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!Control.HasFocus(8620)</visible>
+					</control>
+					<control type="label">
+						<left>264</left>
+						<width>136</width>
+						<height>64</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>vx_21</font>
+						<textcolor>vx_lo</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+						<visible>!Control.HasFocus(8620)</visible>
+					</control>
+					<control type="label">
+						<left>24</left>
+						<width>240</width>
+						<height>64</height>
+						<aligny>center</aligny>
+						<font>vx_26</font>
+						<textcolor>vx_ink</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>Control.HasFocus(8620)</visible>
+					</control>
+					<control type="label">
+						<left>264</left>
+						<width>136</width>
+						<height>64</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>vx_21</font>
+						<textcolor>99000000</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+						<visible>Control.HasFocus(8620)</visible>
+					</control>
+				</focusedlayout>
+				<onclick>SetFocus(8601)</onclick>
+				<content>$VAR[VxChooseAudioPath]</content>
+			</control>
+			<control type="label">
+				<left>1224</left>
+				<top>300</top>
+				<width>380</width>
+				<height>40</height>
+				<aligny>center</aligny>
+				<font>vx_22</font>
+				<textcolor>vx_lo</textcolor>
+				<label>$LOCALIZE[31913]</label>
+			</control>
+			<control type="list" id="8630">
+				<left>1200</left>
+				<top>348</top>
+				<width>420</width>
+				<height>384</height>
+				<onup>8630</onup>
+				<ondown>8601</ondown>
+				<onleft>8620</onleft>
+				<scrolltime tween="cubic" easing="out">200</scrolltime>
+				<itemlayout width="420" height="64">
+					<control type="label">
+						<left>24</left>
+						<width>240</width>
+						<height>64</height>
+						<aligny>center</aligny>
+						<font>vx_26</font>
+						<textcolor>vx_mid</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+					<control type="label">
+						<left>264</left>
+						<width>136</width>
+						<height>64</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>vx_21</font>
+						<textcolor>vx_lo</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout width="420" height="64">
+					<control type="image">
+						<width>420</width>
+						<height>64</height>
+						<texture border="22">velnoxi/row-sel.png</texture>
+						<visible>!Control.HasFocus(8630)</visible>
+					</control>
+					<control type="image">
+						<width>420</width>
+						<height>64</height>
+						<texture border="32">velnoxi/focus-64.png</texture>
+						<visible>Control.HasFocus(8630)</visible>
+					</control>
+					<control type="label">
+						<left>24</left>
+						<width>240</width>
+						<height>64</height>
+						<aligny>center</aligny>
+						<font>vx_26</font>
+						<textcolor>vx_hi</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>!Control.HasFocus(8630)</visible>
+					</control>
+					<control type="label">
+						<left>264</left>
+						<width>136</width>
+						<height>64</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>vx_21</font>
+						<textcolor>vx_lo</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+						<visible>!Control.HasFocus(8630)</visible>
+					</control>
+					<control type="label">
+						<left>24</left>
+						<width>240</width>
+						<height>64</height>
+						<aligny>center</aligny>
+						<font>vx_26</font>
+						<textcolor>vx_ink</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>Control.HasFocus(8630)</visible>
+					</control>
+					<control type="label">
+						<left>264</left>
+						<width>136</width>
+						<height>64</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>vx_21</font>
+						<textcolor>99000000</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+						<visible>Control.HasFocus(8630)</visible>
+					</control>
+				</focusedlayout>
+				<onclick>SetFocus(8601)</onclick>
+				<content>$VAR[VxChooseSubtitlesPath]</content>
+			</control>
+		</control>
+		<control type="grouplist" id="9000">
+			<left>360</left>
+			<top>800</top>
+			<width>1200</width>
+			<height>84</height>
+			<orientation>horizontal</orientation>
+			<align>center</align>
+			<itemgap>24</itemgap>
+			<onup>8620</onup>
+			<control type="button" id="8601">
+				<width>250</width>
+				<include>VxPillButton</include>
+				<label>$LOCALIZE[208]</label>
+				<onclick>PlayMedia($VAR[VxChoosePath],resume)</onclick>
+				<onclick>Dialog.Close(1124)</onclick>
+			</control>
+			<control type="button" id="8602">
+				<width>220</width>
+				<include>VxPillButton</include>
+				<label>$LOCALIZE[222]</label>
+				<onclick>Dialog.Close(1124)</onclick>
+			</control>
+		</control>
+	</controls>
+</window>
