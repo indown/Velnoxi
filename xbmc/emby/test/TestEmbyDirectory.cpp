@@ -193,6 +193,60 @@ TEST_F(TestEmbyDirectory, Search)
   EXPECT_EQ(m_items.Size(), 2);
 }
 
+TEST_F(TestEmbyDirectory, SearchAlsoFindsTitlesByTheFirstLettersOfTheirReading)
+{
+  // nothing is called that, then every movie and series
+  m_transport.AnswerOnce(USER + "/Items", HTTP_OK, R"({"Items": [], "TotalRecordCount": 0})");
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("movies-letters.json"));
+
+  ASSERT_TRUE(List("search/xjcy/"));
+  ASSERT_EQ(m_transport.m_requests.size(), 2U);
+  const CURL names{m_transport.m_requests[1].url};
+  EXPECT_FALSE(names.HasOption("SearchTerm"));
+  EXPECT_EQ(names.GetOption("IncludeItemTypes"), "Movie,Series");
+  EXPECT_EQ(names.GetOption("Recursive"), "true");
+  EXPECT_FALSE(names.HasOption("Fields"));
+
+  ASSERT_EQ(m_items.Size(), 1);
+  EXPECT_EQ(m_items[0]->GetLabel(), "星际穿越");
+  EXPECT_EQ(m_items[0]->GetPath(), ROOT + "item/157");
+}
+
+TEST_F(TestEmbyDirectory, TitlesThatBeginWithTheLettersComeBeforeThoseThatHoldThem)
+{
+  m_transport.AnswerOnce(USER + "/Items", HTTP_OK, R"({"Items": [], "TotalRecordCount": 0})");
+  m_transport.Answer(USER + "/Items", HTTP_OK,
+                     R"({"Items": [{"Id": "1", "Name": "流浪地球", "Type": "Movie"},
+                                   {"Id": "2", "Name": "地球脉动", "Type": "Series", "IsFolder": true},
+                                   {"Id": "3", "Name": "千与千寻", "Type": "Movie"}]})");
+
+  ASSERT_TRUE(List("search/dq/"));
+  ASSERT_EQ(m_items.Size(), 2);
+  EXPECT_EQ(m_items[0]->GetLabel(), "地球脉动");
+  EXPECT_EQ(m_items[1]->GetLabel(), "流浪地球");
+}
+
+TEST_F(TestEmbyDirectory, WhatASearchFoundIsNotListedTwice)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("search.json"));
+
+  ASSERT_TRUE(List("search/sq/"));
+  EXPECT_EQ(m_transport.m_requests.size(), 2U);
+  EXPECT_EQ(m_items.Size(), 2);
+}
+
+TEST_F(TestEmbyDirectory, ASearchWithOtherThanLettersAndDigitsAsksOnce)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("search.json"));
+
+  ASSERT_TRUE(List("search/" + CURL::Encode("s q") + "/"));
+  EXPECT_EQ(m_transport.m_requests.size(), 1U);
+  m_transport.m_requests.clear();
+  m_items.Clear();
+  ASSERT_TRUE(List("search/s/"));
+  EXPECT_EQ(m_transport.m_requests.size(), 1U);
+}
+
 TEST_F(TestEmbyDirectory, Folder)
 {
   m_transport.Answer(USER + "/Items", HTTP_OK, R"({"Items": [], "TotalRecordCount": 0})");

@@ -14,6 +14,7 @@
 #include "test/TestUtils.h"
 
 #include <cstdint>
+#include <deque>
 #include <map>
 #include <string>
 #include <utility>
@@ -47,13 +48,27 @@ public:
     m_answers[path] = {status, std::move(body)};
   }
 
+  //! \brief Answer the next request for a path with this, before what else is prepared for it.
+  void AnswerOnce(const std::string& path, int status, std::string body)
+  {
+    m_once[path].emplace_back(status, std::move(body));
+  }
+
   int Send(const HttpRequest& request, std::string& response) override
   {
     m_requests.emplace_back(request);
 
     // http://host/emby<path>?<parameters>
     const size_t start{request.url.find("/emby/") + 5};
-    const auto answer{m_answers.find(request.url.substr(start, request.url.find('?') - start))};
+    const std::string path{request.url.substr(start, request.url.find('?') - start)};
+    if (const auto once{m_once.find(path)}; once != m_once.end() && !once->second.empty())
+    {
+      const int status{once->second.front().first};
+      response = std::move(once->second.front().second);
+      once->second.pop_front();
+      return status;
+    }
+    const auto answer{m_answers.find(path)};
     if (answer == m_answers.end())
       return 404;
     response = answer->second.second;
@@ -75,6 +90,7 @@ public:
 
 private:
   std::map<std::string, std::pair<int, std::string>> m_answers;
+  std::map<std::string, std::deque<std::pair<int, std::string>>> m_once;
 };
 
 } // namespace KODI::EMBY::TEST

@@ -31,6 +31,7 @@
 #include <array>
 #include <memory>
 #include <optional>
+#include <set>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -44,6 +45,9 @@ constexpr int LABEL_CONTINUE_WATCHING{13362};
 constexpr int LABEL_NEXT_UP{38900};
 constexpr int LABEL_RECENTLY_ADDED{20382};
 constexpr int LABEL_SORT_DEFAULT{571};
+
+// No search shows more than this
+constexpr int SEARCH_LIMIT{100};
 
 void AddNode(const std::string& path, int label, CFileItemList& items)
 {
@@ -140,6 +144,60 @@ void FileUnderLetters(bool descending, CFileItemList& items)
     items.Add(std::move(item));
   }
   items.SetProperty("emby.letters", letters);
+}
+
+// Whether a text to search for may be the first letters of the reading of a title, which a
+// server does not search by
+bool MayBeInitials(const std::string& text)
+{
+  return text.size() > 1 &&
+         std::ranges::all_of(text, [](char c)
+                             { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+                                      (c >= '0' && c <= '9'); });
+}
+
+/*!
+ * \brief Add to what a search found the movies and series whose titles have characters that
+ * begin with the letters searched for: first those that start with them.
+ */
+void AddTitlesByInitials(const CEmbyClient& client,
+                         const std::string& letters,
+                         CFileItemList& items)
+{
+  CVariant result;
+  if (client.Get("/Users/" + client.GetServer().userId + "/Items",
+                 {{"IncludeItemTypes", "Movie,Series"},
+                  {"Recursive", "true"},
+                  {"SortBy", "SortName"},
+                  {"EnableImageTypes", "Primary"},
+                  {"ImageTypeLimit", "1"}},
+                 result) != HTTP_OK)
+    return;
+
+  std::set<std::string> found;
+  for (const auto& item : items)
+    found.insert(item->GetProperty("emby.id").asString());
+
+  std::vector<std::shared_ptr<CFileItem>> within;
+  const CVariant& dtos{result["Items"]};
+  for (auto it = dtos.begin_array(); it != dtos.end_array(); ++it)
+  {
+    bool atStart{false};
+    if (found.contains((*it)["Id"].asString()) ||
+        !MatchesInitials((*it)["Name"].asString(), letters, atStart))
+      continue;
+    if (std::shared_ptr<CFileItem> item{CreateFileItem(*it, client)})
+    {
+      if (atStart)
+        items.Add(std::move(item));
+      else
+        within.emplace_back(std::move(item));
+    }
+  }
+  for (std::shared_ptr<CFileItem>& item : within)
+    items.Add(std::move(item));
+  while (items.Size() > SEARCH_LIMIT)
+    items.Remove(items.Size() - 1);
 }
 } // namespace
 
@@ -298,7 +356,7 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
     params.insert(params.end(), {{"SearchTerm", id},
                                  {"Recursive", "true"},
                                  {"IncludeItemTypes", "Movie,Series,Episode"},
-                                 {"Limit", "100"}});
+                                 {"Limit", std::to_string(SEARCH_LIMIT)}});
     content = "videos";
   }
   else if (node == "favourites" && parts.size() == 1)
@@ -423,6 +481,8 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
 
   if (letters)
     FileUnderLetters(order.descending, items);
+  if (node == "search" && MayBeInitials(id))
+    AddTitlesByInitials(client, id, items);
 
   // for the menu of such an item, which can take it out of this list
   if (node == "resume")

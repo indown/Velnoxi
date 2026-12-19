@@ -32,7 +32,10 @@ class CEmbyClient;
  *     emby://<server>/person/<person>/      the movies and series someone had a part in
  *     emby://<server>/genres/movies/[<library>/]   the genres of movies, of a library or of all
  *     emby://<server>/genres/tvshows/[<library>/]  the same of series
- *     emby://<server>/search/<text>/        movies, series and episodes matching a text
+ *     emby://<server>/search/<text>/        movies, series and episodes matching a text, and
+ *                                           for letters and digits also the movies and
+ *                                           series they are the first letters of, as lldq
+ *                                           are of the reading of 流浪地球
  *     emby://<server>/favourites/           the movies and series the user marked as favourites
  *     emby://<server>/details/<item>/       one item, as the only entry
  *     emby://<server>/people/<item>/        the cast and crew of an item
