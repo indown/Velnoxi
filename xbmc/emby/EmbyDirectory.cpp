@@ -10,6 +10,7 @@
 
 #include "EmbyClient.h"
 #include "EmbyItems.h"
+#include "EmbyPinyin.h"
 #include "EmbyPlayback.h"
 #include "EmbyService.h"
 #include "FileItem.h"
@@ -22,6 +23,7 @@
 #include "utils/SortUtils.h"
 #include "utils/StringUtils.h"
 #include "utils/URIUtils.h"
+#include "utils/UrlOptions.h"
 #include "utils/Variant.h"
 #include "utils/log.h"
 
@@ -48,6 +50,96 @@ void AddNode(const std::string& path, int label, CFileItemList& items)
   auto item{std::make_shared<CFileItem>(path, true)};
   item->SetLabel(CServiceBroker::GetResourcesComponent().GetLocalizeStrings().Get(label));
   items.Add(std::move(item));
+}
+
+std::string GetOption(const CUrlOptions& options, const std::string& key)
+{
+  CVariant value;
+  return options.GetOption(key, value) ? value.asString() : "";
+}
+
+// The orders a wall can be asked for: what the API sorts by for each, and whether its natural
+// direction is downwards
+struct WallSort
+{
+  std::string_view option;
+  std::string_view sortBy;
+  bool descending;
+};
+constexpr std::array<WallSort, 4> WALL_SORTS{{
+    {"name", "SortName", false},
+    {"added", "DateCreated,SortName", true},
+    {"released", "ProductionYear,PremiereDate,SortName", true},
+    {"rating", "CommunityRating,SortName", true},
+}};
+
+struct WallOrder
+{
+  bool byName{true};
+  bool descending{false};
+};
+
+/*!
+ * \brief Ask for a wall in the order its path wants, without what the path wants left out.
+ * \param fallback the order of a path that asks for none
+ * \param filters what this wall leaves out anyway
+ */
+WallOrder AddWallParams(const CUrlOptions& options,
+                        std::string_view fallback,
+                        std::string filters,
+                        Params& params)
+{
+  auto sort{std::ranges::find(WALL_SORTS, std::string_view{GetOption(options, "sort")},
+                              &WallSort::option)};
+  if (sort == WALL_SORTS.end())
+    sort = std::ranges::find(WALL_SORTS, fallback, &WallSort::option);
+
+  const std::string order{GetOption(options, "order")};
+  const bool descending{order == "descending" || (order != "ascending" && sort->descending)};
+  params.emplace_back("SortBy", std::string{sort->sortBy});
+  params.emplace_back("SortOrder", descending ? "Descending" : "Ascending");
+
+  const std::string filter{GetOption(options, "filter")};
+  if (filter == "unplayed" || filter == "favourite")
+    filters += (filters.empty() ? "" : ",") + std::string{filter == "unplayed" ? "IsUnplayed"
+                                                                               : "IsFavorite"};
+  if (!filters.empty())
+    params.emplace_back("Filters", filters);
+  if (const std::string genre{GetOption(options, "genre")}; !genre.empty())
+    params.emplace_back("GenreIds", genre);
+
+  return {.byName = sort->option == "name", .descending = descending};
+}
+
+/*!
+ * \brief Put the titles of a wall under their first letters, in the order the server has them
+ * within a letter.
+ *
+ * By name, a server set up for Chinese has the Chinese titles first, by their reading, and all
+ * others after them; one that is not has Chinese titles in no order a reader would look them
+ * up by. The first character of an item's sort label is its letter; the property emby.letters
+ * of the list holds the letters that have titles.
+ */
+void FileUnderLetters(bool descending, CFileItemList& items)
+{
+  std::vector<std::shared_ptr<CFileItem>> sorted{items.GetList()};
+  const auto letter = [](const std::shared_ptr<CFileItem>& item)
+  { return item->GetSortLabel().empty() ? L'#' : item->GetSortLabel().front(); };
+  if (descending)
+    std::ranges::stable_sort(sorted, std::ranges::greater{}, letter);
+  else
+    std::ranges::stable_sort(sorted, std::ranges::less{}, letter);
+
+  std::string letters;
+  items.ClearItems();
+  for (std::shared_ptr<CFileItem>& item : sorted)
+  {
+    const char own{static_cast<char>(letter(item))};
+    if (letters.empty() || letters.back() != own)
+      letters += own;
+    items.Add(std::move(item));
+  }
+  items.SetProperty("emby.letters", letters);
 }
 } // namespace
 
@@ -89,7 +181,11 @@ bool CEmbyDirectory::GetDirectory(const CURL& url, CFileItemList& items)
     AddNode(root + "nextup/", LABEL_NEXT_UP, items);
     AddNode(root + "latest/", LABEL_RECENTLY_ADDED, items);
   }
-  return GetDirectory(*client, url, items);
+  if (!GetDirectory(*client, url, items))
+    return false;
+  if (items.HasProperty("emby.letters"))
+    service.Publish("emby.letters", items.GetProperty("emby.letters").asString());
+  return true;
 }
 
 bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CFileItemList& items)
@@ -98,7 +194,9 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
   const std::string userPath{"/Users/" + userId};
 
   std::string fileName{url.GetFileName()};
-  fileName.erase(std::min(fileName.find('?'), fileName.size()));
+  const size_t mark{std::min(fileName.find('?'), fileName.size())};
+  const CUrlOptions options{fileName.substr(mark)};
+  fileName.erase(mark);
   URIUtils::RemoveSlashAtEnd(fileName);
   std::vector<std::string> parts{StringUtils::Split(fileName, '/')};
   if (parts.empty())
@@ -124,8 +222,10 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
   // nothing limits the length of these, so they ask for no more than a wall shows of an item
   static constexpr std::array<std::string_view, 4> WALLS{"favourites", "folder", "movies",
                                                          "tvshows"};
-  if (std::ranges::find(WALLS, std::string_view{node}) != WALLS.end())
+  const bool wall{std::ranges::find(WALLS, std::string_view{node}) != WALLS.end()};
+  if (wall)
     params = {{"EnableImageTypes", "Primary"}, {"ImageTypeLimit", "1"}};
+  WallOrder order;
 
   if ((node.empty() || node == "views") && parts.size() == 1)
   {
@@ -155,9 +255,8 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
   {
     path = userPath + "/Items";
     params.insert(params.end(), {{"IncludeItemTypes", node == "movies" ? "Movie" : "Series"},
-                                 {"Recursive", "true"},
-                                 {"SortBy", "SortName"},
-                                 {"SortOrder", "Ascending"}});
+                                 {"Recursive", "true"}});
+    order = AddWallParams(options, "name", "", params);
     if (!id.empty())
       params.emplace_back("ParentId", id);
     content = node;
@@ -177,7 +276,17 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
   else if (node == "folder" && parts.size() == 2)
   {
     path = userPath + "/Items";
-    params.insert(params.end(), {{"ParentId", id}, {"SortBy", "IsFolder,SortName"}});
+    params.emplace_back("ParentId", id);
+    order = AddWallParams(options, "name", "", params);
+    // by name, what can be gone into comes first, unless it all goes under letters
+    if (order.byName && !order.descending && GetOption(options, "letters") != "true")
+    {
+      for (auto& [name, value] : params)
+      {
+        if (name == "SortBy")
+          value = "IsFolder,SortName";
+      }
+    }
     content = "videos";
   }
   else if (node == "search" && parts.size() == 2)
@@ -192,10 +301,8 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
   else if (node == "favourites" && parts.size() == 1)
   {
     path = userPath + "/Items";
-    params.insert(params.end(), {{"Filters", "IsFavorite"},
-                                 {"Recursive", "true"},
-                                 {"IncludeItemTypes", "Movie,Series"},
-                                 {"SortBy", "SortName"}});
+    params.insert(params.end(), {{"Recursive", "true"}, {"IncludeItemTypes", "Movie,Series"}});
+    order = AddWallParams(options, "name", "IsFavorite", params);
     content = "videos";
   }
   else if (node == "details" && parts.size() == 2)
@@ -226,14 +333,27 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
     return false;
   }
 
+  // titles go under the letter the server sorts them by, which the answer then has to say
+  const bool letters{wall && order.byName && GetOption(options, "letters") == "true"};
+  if (letters)
+    params.emplace_back("Fields", "SortName");
+
   CVariant result;
   if (client.Get(path, params, result) != HTTP_OK)
     return false;
 
-  const auto add = [&items, &client](const CVariant& dto)
+  const auto add = [&items, &client, letters](const CVariant& dto)
   {
-    if (std::shared_ptr<CFileItem> item{CreateFileItem(dto, client)})
-      items.Add(std::move(item));
+    std::shared_ptr<CFileItem> item{CreateFileItem(dto, client)};
+    if (!item)
+      return;
+    if (letters)
+    {
+      const std::string& name{dto.isMember("SortName") ? dto["SortName"].asString()
+                                                       : item->GetLabel()};
+      item->SetSortLabel(GetInitial(name) + item->GetLabel());
+    }
+    items.Add(std::move(item));
   };
   if (node == "people")
   {
@@ -262,6 +382,9 @@ bool CEmbyDirectory::GetDirectory(const CEmbyClient& client, const CURL& url, CF
     for (auto it = dtos.begin_array(); it != dtos.end_array(); ++it)
       add(*it);
   }
+
+  if (letters)
+    FileUnderLetters(order.descending, items);
 
   // for the menu of such an item, which can take it out of this list
   if (node == "resume")

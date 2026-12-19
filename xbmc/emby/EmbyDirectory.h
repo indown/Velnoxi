@@ -47,9 +47,19 @@ class CEmbyClient;
  *
  * movies, tvshows, folder and favourites can be tens of thousands of items long. Their items
  * carry no more than a wall of posters shows: a name, a poster and how far the user watched.
- * The rest of an item comes with details/<item>/.
+ * The rest of an item comes with details/<item>/. What follows the ? of their paths says how
+ * to order them and what to leave out:
  *
- * Whatever follows a ? is ignored: a skin appends a value that changes to have a list read again.
+ *     sort=name|added|released|rating       by name unless said
+ *     order=ascending|descending            the names upwards unless said, the others downwards
+ *     filter=unplayed|favourite             only what the user has not watched, or likes
+ *     genre=<genre>                         only that genre, by the id the server has for it
+ *     letters=true                          by name, the titles go under their first letters:
+ *                                           the first character of an item's sort label is
+ *                                           its letter
+ *
+ * Whatever else follows a ? is ignored: a skin appends a value that changes to have a list read
+ * again.
  */
 class CEmbyDirectory : public XFILE::IDirectory
 {

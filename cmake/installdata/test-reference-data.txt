@@ -12,6 +12,7 @@ xbmc/emby/test/data/authenticate.json
 xbmc/emby/test/data/episodes.json
 xbmc/emby/test/data/item.json
 xbmc/emby/test/data/latest.json
+xbmc/emby/test/data/movies-letters.json
 xbmc/emby/test/data/movies.json
 xbmc/emby/test/data/nextup-series.json
 xbmc/emby/test/data/nextup.json

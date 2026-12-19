@@ -294,6 +294,113 @@ TEST_F(TestEmbyDirectory, SoundTracksAndSubtitlesOfAVersion)
   EXPECT_EQ(m_items[0]->GetPath(), ROOT + "item/159?source=mediasource_159&subtitle=-1");
 }
 
+TEST_F(TestEmbyDirectory, AWallInAnotherOrder)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("movies.json"));
+
+  ASSERT_TRUE(List("movies/101/?sort=added&rev=3"));
+  const CURL request{Request()};
+  EXPECT_EQ(request.GetOption("SortBy"), "DateCreated,SortName");
+  EXPECT_EQ(request.GetOption("SortOrder"), "Descending");
+  EXPECT_EQ(request.GetOption("ParentId"), "101");
+  EXPECT_FALSE(request.HasOption("Filters"));
+  EXPECT_FALSE(request.HasOption("GenreIds"));
+  EXPECT_FALSE(request.HasOption("Fields"));
+  EXPECT_EQ(m_items.Size(), 3);
+}
+
+TEST_F(TestEmbyDirectory, AWallTheOtherWayRound)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("movies.json"));
+
+  ASSERT_TRUE(List("movies/?sort=rating&order=ascending"));
+  EXPECT_EQ(Request().GetOption("SortBy"), "CommunityRating,SortName");
+  EXPECT_EQ(Request().GetOption("SortOrder"), "Ascending");
+}
+
+TEST_F(TestEmbyDirectory, NamesDownwards)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("movies.json"));
+
+  ASSERT_TRUE(List("movies/?sort=name&order=descending"));
+  EXPECT_EQ(Request().GetOption("SortBy"), "SortName");
+  EXPECT_EQ(Request().GetOption("SortOrder"), "Descending");
+}
+
+TEST_F(TestEmbyDirectory, AnOrderThereIsNotIsTheUsualOne)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("movies.json"));
+
+  ASSERT_TRUE(List("movies/?sort=bogus&order=sideways"));
+  EXPECT_EQ(Request().GetOption("SortBy"), "SortName");
+  EXPECT_EQ(Request().GetOption("SortOrder"), "Ascending");
+}
+
+TEST_F(TestEmbyDirectory, AWallOfOneGenreWithoutWhatWasWatched)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("tvshows.json"));
+
+  ASSERT_TRUE(List("tvshows/?sort=released&filter=unplayed&genre=163"));
+  const CURL request{Request()};
+  EXPECT_EQ(request.GetOption("IncludeItemTypes"), "Series");
+  EXPECT_EQ(request.GetOption("SortBy"), "ProductionYear,PremiereDate,SortName");
+  EXPECT_EQ(request.GetOption("Filters"), "IsUnplayed");
+  EXPECT_EQ(request.GetOption("GenreIds"), "163");
+}
+
+TEST_F(TestEmbyDirectory, FavouritesNotYetWatched)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("movies.json"));
+
+  ASSERT_TRUE(List("favourites/?filter=unplayed"));
+  EXPECT_EQ(Request().GetOption("Filters"), "IsFavorite,IsUnplayed");
+}
+
+TEST_F(TestEmbyDirectory, TitlesUnderTheirFirstLetters)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("movies-letters.json"));
+
+  ASSERT_TRUE(List("movies/?letters=true"));
+  EXPECT_EQ(Request().GetOption("Fields"), "SortName");
+
+  // the server has the Chinese titles first and the others after them
+  ASSERT_EQ(m_items.Size(), 6);
+  EXPECT_EQ(m_items[0]->GetLabel(), "奥本海默");
+  EXPECT_EQ(m_items[1]->GetLabel(), "Charge");
+  EXPECT_EQ(m_items[2]->GetLabel(), "盗梦空间");
+  EXPECT_EQ(m_items[3]->GetLabel(), "沙丘");
+  EXPECT_EQ(m_items[4]->GetLabel(), "Spring");
+  EXPECT_EQ(m_items[5]->GetLabel(), "星际穿越");
+  EXPECT_EQ(m_items[0]->GetSortLabel().front(), L'A');
+  EXPECT_EQ(m_items[1]->GetSortLabel().front(), L'C');
+  EXPECT_EQ(m_items[4]->GetSortLabel().front(), L'S');
+  EXPECT_EQ(m_items[5]->GetSortLabel().front(), L'X');
+  EXPECT_EQ(m_items.GetProperty("emby.letters").asString(), "ACDSX");
+}
+
+TEST_F(TestEmbyDirectory, LettersDownwards)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("movies-letters.json"));
+
+  ASSERT_TRUE(List("movies/?letters=true&order=descending"));
+  EXPECT_EQ(Request().GetOption("SortOrder"), "Descending");
+  ASSERT_EQ(m_items.Size(), 6);
+  EXPECT_EQ(m_items[0]->GetLabel(), "星际穿越");
+  EXPECT_EQ(m_items[5]->GetLabel(), "奥本海默");
+  EXPECT_EQ(m_items.GetProperty("emby.letters").asString(), "XSDCA");
+}
+
+TEST_F(TestEmbyDirectory, NoLettersInAnotherOrder)
+{
+  m_transport.Answer(USER + "/Items", HTTP_OK, LoadRecording("movies-letters.json"));
+
+  ASSERT_TRUE(List("movies/?letters=true&sort=added"));
+  EXPECT_FALSE(Request().HasOption("Fields"));
+  ASSERT_EQ(m_items.Size(), 6);
+  EXPECT_EQ(m_items[1]->GetLabel(), "盗梦空间");
+  EXPECT_FALSE(m_items.HasProperty("emby.letters"));
+}
+
 TEST_F(TestEmbyDirectory, IgnoresWhatFollowsAQuestionMark)
 {
   m_transport.Answer(USER + "/Items/Resume", HTTP_OK, LoadRecording("resume.json"));

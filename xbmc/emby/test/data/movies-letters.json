@@ -1,0 +1,121 @@
+{
+ "Items": [
+  {
+   "Id": "144",
+   "ImageTags": {
+    "Primary": "57d241accc173e9e3dd21eebfd446dd3"
+   },
+   "IsFolder": false,
+   "MediaType": "Video",
+   "Name": "奥本海默",
+   "RunTimeTicks": 1200000000,
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "SortName": "奥本海默",
+   "Type": "Movie",
+   "UserData": {
+    "IsFavorite": false,
+    "PlayCount": 0,
+    "PlaybackPositionTicks": 0,
+    "Played": false
+   }
+  },
+  {
+   "Id": "149",
+   "ImageTags": {
+    "Primary": "0ce7eabbad6b297b2469b40404027e73"
+   },
+   "IsFolder": false,
+   "MediaType": "Video",
+   "Name": "盗梦空间",
+   "RunTimeTicks": 7200210000,
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "SortName": "盗梦空间",
+   "Type": "Movie",
+   "UserData": {
+    "IsFavorite": false,
+    "PlayCount": 0,
+    "PlaybackPositionTicks": 2520000000,
+    "Played": false,
+    "PlayedPercentage": 34.998979196440104
+   }
+  },
+  {
+   "Id": "159",
+   "ImageTags": {
+    "Primary": "9085c8d3f9523e8d31665e2928286479"
+   },
+   "IsFolder": false,
+   "MediaType": "Video",
+   "Name": "沙丘",
+   "RunTimeTicks": 7200000000,
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "SortName": "沙丘",
+   "Type": "Movie",
+   "UserData": {
+    "IsFavorite": false,
+    "PlayCount": 0,
+    "PlaybackPositionTicks": 0,
+    "Played": false
+   }
+  },
+  {
+   "Id": "157",
+   "ImageTags": {
+    "Primary": "64aaabce6b60d7baffa21632df3a843b"
+   },
+   "IsFolder": false,
+   "MediaType": "Video",
+   "Name": "星际穿越",
+   "RunTimeTicks": 7200210000,
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "SortName": "星际穿越",
+   "Type": "Movie",
+   "UserData": {
+    "IsFavorite": false,
+    "PlayCount": 0,
+    "PlaybackPositionTicks": 4464130200,
+    "Played": false,
+    "PlayedPercentage": 62
+   }
+  },
+  {
+   "Id": "132",
+   "ImageTags": {
+    "Primary": "f0e332f90fcc2d23fba8eabba9514082"
+   },
+   "IsFolder": false,
+   "MediaType": "Video",
+   "Name": "Charge",
+   "RunTimeTicks": 7200210000,
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "SortName": "Charge",
+   "Type": "Movie",
+   "UserData": {
+    "IsFavorite": false,
+    "PlayCount": 0,
+    "PlaybackPositionTicks": 0,
+    "Played": false
+   }
+  },
+  {
+   "Id": "152",
+   "ImageTags": {
+    "Primary": "25e927d42c3939682eba777d7b42a536"
+   },
+   "IsFolder": false,
+   "MediaType": "Video",
+   "Name": "Spring",
+   "RunTimeTicks": 7200210000,
+   "ServerId": "feedfacefeedfacefeedfacefeedface",
+   "SortName": "Spring",
+   "Type": "Movie",
+   "UserData": {
+    "IsFavorite": false,
+    "PlayCount": 0,
+    "PlaybackPositionTicks": 0,
+    "Played": false
+   }
+  }
+ ],
+ "TotalRecordCount": 6
+}
