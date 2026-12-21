@@ -65,7 +65,8 @@
   </SlideShow>
   <FullscreenVideo>
     <mouse>
-      <rightclick>Info</rightclick>
+      <!-- Velnoxi: the way out of a video for a mouse, which has no key to stop with -->
+      <rightclick>Stop</rightclick>
     </mouse>
   </FullscreenVideo>
   <FullscreenGame>
