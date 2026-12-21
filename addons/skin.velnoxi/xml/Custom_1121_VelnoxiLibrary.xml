@@ -7,6 +7,7 @@
 	<defaultcontrol always="true">50</defaultcontrol>
 	<backgroundcolor>vx_night</backgroundcolor>
 	<onunload>ClearProperty(vx.genres)</onunload>
+	<onunload>ClearProperty(vx.panel)</onunload>
 	<onunload condition="Window.Next(home)">Emby.BrowseEnd</onunload>
 	<controls>
 		<!-- What it is, where in it, and how it is ordered -->
@@ -234,6 +235,8 @@
 			</focusedlayout>
 			<include>VxOpenFromWall</include>
 			<onback condition="Integer.IsGreater(Window(home).Property(emby.wall.depth),1)">59</onback>
+			<onfocus>ClearProperty(vx.panel)</onfocus>
+			<onleft condition="$EXP[VxWallOptions]">SetProperty(vx.panel,open)</onleft>
 			<onleft condition="$EXP[VxWallOptions] + String.IsEqual(Window(home).Property(emby.wall.sort),name)">8711</onleft>
 			<onleft condition="$EXP[VxWallOptions] + String.IsEqual(Window(home).Property(emby.wall.sort),added)">8712</onleft>
 			<onleft condition="$EXP[VxWallOptions] + String.IsEqual(Window(home).Property(emby.wall.sort),released)">8713</onleft>
@@ -465,17 +468,26 @@
 		</control>
 
 		<!-- Order and filter: a handle at the edge, and the panel that a move to the left from
-		     the first column brings in. Its rows are always there and out of sight, because a
-		     row has to take the focus before anything says that the panel is open. -->
+		     the first column brings in (see VxWallPanel). Its rows are always there and out of
+		     sight, so that one can take the focus at once. -->
 		<control type="group">
 			<visible>$EXP[VxWallOptions]</visible>
-			<animation effect="fade" start="100" end="0" time="160" condition="ControlGroup(8700).HasFocus">Conditional</animation>
-			<control type="image">
+			<animation effect="fade" start="100" end="0" time="160" condition="$EXP[VxWallPanel]">Conditional</animation>
+			<!-- for a mouse, which has no move to the left: a click opens the panel -->
+			<control type="button" id="8790">
 				<left>20</left>
 				<top>474</top>
 				<width>52</width>
 				<height>132</height>
-				<texture border="26">velnoxi/tint-26.png</texture>
+				<texturefocus border="26">velnoxi/focus-52.png</texturefocus>
+				<texturenofocus border="26">velnoxi/tint-26.png</texturenofocus>
+				<onright>50</onright>
+				<onclick>SetProperty(vx.panel,open)</onclick>
+				<onclick condition="String.IsEqual(Window(home).Property(emby.wall.sort),name)">SetFocus(8711)</onclick>
+				<onclick condition="String.IsEqual(Window(home).Property(emby.wall.sort),added)">SetFocus(8712)</onclick>
+				<onclick condition="String.IsEqual(Window(home).Property(emby.wall.sort),released)">SetFocus(8713)</onclick>
+				<onclick condition="String.IsEqual(Window(home).Property(emby.wall.sort),rating)">SetFocus(8714)</onclick>
+				<enable>!$EXP[VxWallPanel]</enable>
 			</control>
 			<control type="image">
 				<left>32</left>
@@ -483,18 +495,38 @@
 				<width>28</width>
 				<height>28</height>
 				<texture colordiffuse="vx_mid">velnoxi/icon-sliders.png</texture>
+				<visible>!Control.HasFocus(8790)</visible>
+			</control>
+			<control type="image">
+				<left>32</left>
+				<top>526</top>
+				<width>28</width>
+				<height>28</height>
+				<texture colordiffuse="vx_ink">velnoxi/icon-sliders.png</texture>
+				<visible>Control.HasFocus(8790)</visible>
 			</control>
 		</control>
 		<control type="image">
 			<width>1920</width>
 			<height>1080</height>
 			<texture>velnoxi/scrim-left.png</texture>
-			<animation effect="fade" start="100" end="0" time="200" condition="!ControlGroup(8700).HasFocus">Conditional</animation>
+			<animation effect="fade" start="100" end="0" time="200" condition="!$EXP[VxWallPanel]">Conditional</animation>
 		</control>
 		<control type="group" id="8700">
 			<left>40</left>
 			<top>40</top>
-			<animation effect="slide" start="0,0" end="-560,0" time="260" tween="cubic" easing="out" condition="!ControlGroup(8700).HasFocus">Conditional</animation>
+			<animation effect="slide" start="0,0" end="-560,0" time="260" tween="cubic" easing="out" condition="!$EXP[VxWallPanel]">Conditional</animation>
+			<!-- A pointer between two rows would be on the wall behind, whose focus closes the panel -->
+			<control type="button" id="8701">
+				<width>500</width>
+				<height>1000</height>
+				<texturefocus />
+				<texturenofocus />
+				<onup>8711</onup>
+				<ondown>8711</ondown>
+				<onright>50</onright>
+				<onback>50</onback>
+			</control>
 			<control type="image">
 				<width>500</width>
 				<height>1000</height>
@@ -512,6 +544,10 @@
 			</control>
 			<control type="group" id="8750">
 				<animation effect="fade" start="100" end="0" time="120" condition="!String.IsEmpty(Window.Property(vx.genres))">Conditional</animation>
+				<include content="VxOutOfReach">
+					<param name="when" value="!String.IsEmpty(Window.Property(vx.genres))" />
+					<param name="delay" value="120" />
+				</include>
 				<control type="label">
 					<left>50</left>
 					<top>100</top>
@@ -685,6 +721,10 @@
 			<!-- The genres the list has, in place of the rows above while one is chosen -->
 			<control type="group" id="8740">
 				<animation effect="fade" start="100" end="0" time="120" condition="String.IsEmpty(Window.Property(vx.genres))">Conditional</animation>
+				<include content="VxOutOfReach">
+					<param name="when" value="String.IsEmpty(Window.Property(vx.genres))" />
+					<param name="delay" value="120" />
+				</include>
 				<control type="label">
 					<left>50</left>
 					<top>100</top>

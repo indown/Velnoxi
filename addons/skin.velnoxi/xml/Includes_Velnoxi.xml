@@ -577,6 +577,9 @@
 	<expression name="VxWallOptions">!String.IsEqual(Window(home).Property(emby.wall.kind),search)</expression>
 	<expression name="VxWallLetters">String.Contains(Window(home).Property(emby.wall.options),letters=true)</expression>
 	<expression name="VxWallGenres">String.IsEqual(Window(home).Property(emby.wall.kind),movies) | String.IsEqual(Window(home).Property(emby.wall.kind),tvshows)</expression>
+	<!-- The panel for order and filter is open from the move or click that leads into it until
+	     the wall or a letter has the focus again; with the focus on nothing it stays. -->
+	<expression name="VxWallPanel">!String.IsEmpty(Window.Property(vx.panel))</expression>
 	<expression name="VxWallReversed">String.IsEqual(Window(home).Property(emby.wall.reversed),true)</expression>
 	<variable name="VxWallSortLabel">
 		<value condition="String.IsEqual(Window(home).Property(emby.wall.sort),added)">$LOCALIZE[31954]</value>
@@ -782,6 +785,7 @@
 				<ondown>$PARAM[down]</ondown>
 				<onleft>50</onleft>
 				<onback>50</onback>
+				<onfocus>ClearProperty(vx.panel)</onfocus>
 				<onfocus>Emby.JumpToLetter(50,$PARAM[letter])</onfocus>
 				<onclick>SetFocus(50)</onclick>
 				<enable>String.Contains(Window(home).Property(emby.letters),$PARAM[letter])</enable>
