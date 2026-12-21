@@ -17,6 +17,8 @@
 	<!-- Film page: whether there is more than one version, sound track or way to show subtitles,
 	     and whether the sound or the subtitles chosen there are for the version that shows -->
 	<expression name="VxDVersions">Integer.IsGreater(Container(62).NumItems,1)</expression>
+	<!-- Film page: whether it shows its last row, the similar titles, which says so with its focus. -->
+	<expression name="VxDMore">!String.IsEmpty(Window(home).Property(vx.more))</expression>
 	<expression name="VxDAudioChoice">Integer.IsGreater(Container(64).NumItems,1)</expression>
 	<expression name="VxDSubtitleChoice">Integer.IsGreater(Container(65).NumItems,1)</expression>
 	<expression name="VxDChosen">!String.IsEmpty(Window(home).Property(vx.choice)) + String.IsEqual(Window(home).Property(vx.choice),Container(62).ListItem.Property(emby.source))</expression>
@@ -1018,6 +1020,8 @@
 		<onback>$PARAM[row]</onback>
 		<scrolltime>200</scrolltime>
 		<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Window(home).Property(vx.pick),$PARAM[kind])">Conditional</animation>
+		<!-- and out of a pointer's reach, see VxOutOfReach -->
+		<animation effect="slide" start="0,0" end="0,-3000" time="0" condition="!String.IsEqual(Window(home).Property(vx.pick),$PARAM[kind])">Conditional</animation>
 	</include>
 
 	<!-- A list to choose the sound or the subtitles from. What is chosen is kept, with the version

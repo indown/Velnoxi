@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="window" id="1120">
-	<defaultcontrol always="true">8201</defaultcontrol>
+	<defaultcontrol always="true">8299</defaultcontrol>
 	<backgroundcolor>vx_night</backgroundcolor>
 	<onload>ClearProperty(vx.pick,home)</onload>
+	<onload>ClearProperty(vx.more,home)</onload>
 	<onload condition="!String.IsEqual(Window(home).Property(vx.kind),series)">SetFocus(8201)</onload>
 	<onload condition="String.IsEqual(Window(home).Property(vx.kind),series)">SetFocus(8221)</onload>
 	<!-- Leaving for good forgets what was chosen; leaving to play does not, it comes back here -->
@@ -29,7 +30,7 @@
 			<fadetime>350</fadetime>
 			<texture diffuse="velnoxi/glass-detail-film.png" background="true">$VAR[VxDFanartBlur]</texture>
 			<visible>!String.IsEqual(Window(home).Property(vx.kind),series) + !Container(61).ListItem.IsResumable + !$EXP[VxDTrailer]</visible>
-			<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(8400)">Conditional</animation>
+			<animation effect="fade" start="100" end="0" time="200" condition="$EXP[VxDMore]">Conditional</animation>
 		</control>
 		<control type="image">
 			<left>0</left>
@@ -40,7 +41,7 @@
 			<fadetime>350</fadetime>
 			<texture diffuse="velnoxi/glass-detail-film-2.png" background="true">$VAR[VxDFanartBlur]</texture>
 			<visible>!String.IsEqual(Window(home).Property(vx.kind),series) + Container(61).ListItem.IsResumable + !$EXP[VxDTrailer]</visible>
-			<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(8400)">Conditional</animation>
+			<animation effect="fade" start="100" end="0" time="200" condition="$EXP[VxDMore]">Conditional</animation>
 		</control>
 		<control type="image">
 			<left>0</left>
@@ -51,7 +52,7 @@
 			<fadetime>350</fadetime>
 			<texture diffuse="velnoxi/glass-detail-film-t.png" background="true">$VAR[VxDFanartBlur]</texture>
 			<visible>!String.IsEqual(Window(home).Property(vx.kind),series) + !Container(61).ListItem.IsResumable + $EXP[VxDTrailer]</visible>
-			<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(8400)">Conditional</animation>
+			<animation effect="fade" start="100" end="0" time="200" condition="$EXP[VxDMore]">Conditional</animation>
 		</control>
 		<control type="image">
 			<left>0</left>
@@ -62,7 +63,7 @@
 			<fadetime>350</fadetime>
 			<texture diffuse="velnoxi/glass-detail-film-2-t.png" background="true">$VAR[VxDFanartBlur]</texture>
 			<visible>!String.IsEqual(Window(home).Property(vx.kind),series) + Container(61).ListItem.IsResumable + $EXP[VxDTrailer]</visible>
-			<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(8400)">Conditional</animation>
+			<animation effect="fade" start="100" end="0" time="200" condition="$EXP[VxDMore]">Conditional</animation>
 		</control>
 		<!-- The same backdrop, blurred, showing through the glass shapes only -->
 		<control type="image">
@@ -138,12 +139,31 @@
 			<label>$VAR[VxDLogo]</label>
 		</control>
 
+		<!-- Under a pointer the focus is often on nothing, and the next key gives it to the control
+		     a page names for that. This one hands it on to where the page is. -->
+		<control type="button" id="8299">
+			<width>1</width>
+			<height>1</height>
+			<texturefocus />
+			<texturenofocus />
+			<onup condition="String.IsEqual(Window(home).Property(vx.kind),series)">8221</onup>
+			<onup>8201</onup>
+			<ondown condition="String.IsEqual(Window(home).Property(vx.kind),series)">8221</ondown>
+			<ondown>8201</ondown>
+			<onfocus condition="String.IsEqual(Window(home).Property(vx.kind),series)">SetFocus(8221)</onfocus>
+			<onfocus condition="!String.IsEqual(Window(home).Property(vx.kind),series) + !$EXP[VxDMore]">SetFocus(8201)</onfocus>
+			<onfocus condition="!String.IsEqual(Window(home).Property(vx.kind),series) + $EXP[VxDMore]">SetFocus(8400)</onfocus>
+		</control>
+
 		<!-- ===== Film ===== -->
 		<control type="group" id="8200">
 			<visible>!String.IsEqual(Window(home).Property(vx.kind),series)</visible>
 			<control type="group">
 				<left>96</left>
-				<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(8400)">Conditional</animation>
+				<animation effect="fade" start="100" end="0" time="200" condition="$EXP[VxDMore]">Conditional</animation>
+				<include content="VxOutOfReach">
+					<param name="when" value="$EXP[VxDMore]" />
+				</include>
 				<control type="image">
 					<top>92</top>
 					<width>600</width>
@@ -282,7 +302,10 @@
 			<control type="group">
 				<left>1224</left>
 				<top>92</top>
-				<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(8400)">Conditional</animation>
+				<animation effect="fade" start="100" end="0" time="200" condition="$EXP[VxDMore]">Conditional</animation>
+				<include content="VxOutOfReach">
+					<param name="when" value="$EXP[VxDMore]" />
+				</include>
 				<control type="image">
 					<width>600</width>
 					<height>372</height>
@@ -292,6 +315,10 @@
 				<control type="group" id="8205">
 					<top>22</top>
 					<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEmpty(Window(home).Property(vx.pick))">Conditional</animation>
+					<include content="VxOutOfReach">
+						<param name="when" value="!String.IsEmpty(Window(home).Property(vx.pick))" />
+						<param name="delay" value="0" />
+					</include>
 					<control type="group">
 						<visible>$EXP[VxDVersions]</visible>
 						<control type="button" id="8208">
@@ -418,7 +445,7 @@
 
 			<!-- Cast, then similar titles -->
 			<control type="group">
-				<animation effect="slide" start="0,0" end="0,-330" time="320" tween="cubic" easing="inout" condition="Control.HasFocus(8400)">Conditional</animation>
+				<animation effect="slide" start="0,0" end="0,-330" time="320" tween="cubic" easing="inout" condition="$EXP[VxDMore]">Conditional</animation>
 				<control type="label">
 					<left>96</left>
 					<top>712</top>
@@ -439,6 +466,7 @@
 					<scrolltime tween="cubic" easing="out">320</scrolltime>
 					<onup>8201</onup>
 					<ondown>8400</ondown>
+					<onfocus>ClearProperty(vx.more,home)</onfocus>
 					<itemlayout width="184" height="240">
 						<include>VxPortrait</include>
 						<control type="image">
@@ -493,6 +521,7 @@
 					<orientation>horizontal</orientation>
 					<scrolltime tween="cubic" easing="out">320</scrolltime>
 					<onup>8300</onup>
+					<onfocus>SetProperty(vx.more,1,home)</onfocus>
 					<itemlayout width="236" height="380">
 						<control type="group">
 							<left>24</left>
@@ -519,6 +548,7 @@
 					<onclick>SetFocus(62,0,absolute)</onclick>
 					<onclick>ClearProperty(vx.choice,home)</onclick>
 					<onclick>SetProperty(vx.id,$INFO[ListItem.Property(emby.id)],home)</onclick>
+					<onclick>ClearProperty(vx.more,home)</onclick>
 					<onclick>SetFocus(8201)</onclick>
 					<content>$VAR[VxDSimilarPath]</content>
 				</control>
