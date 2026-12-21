@@ -42,6 +42,19 @@
       <mousemove>mousemove</mousemove>
     </mouse>
   </global>
+  <!-- Pages of Velnoxi that are made of rows: the wheel goes from row to row -->
+  <Home>
+    <mouse>
+      <wheelup>Up</wheelup>
+      <wheeldown>Down</wheeldown>
+    </mouse>
+  </Home>
+  <window1120>
+    <mouse>
+      <wheelup>Up</wheelup>
+      <wheeldown>Down</wheeldown>
+    </mouse>
+  </window1120>
   <SlideShow>
     <mouse>
       <leftclick>Pause</leftclick>
