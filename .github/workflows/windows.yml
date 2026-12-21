@@ -1,0 +1,98 @@
+name: Windows
+
+on:
+  push:
+    branches: [velnoxi-windows, 'ci/**']
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  x64:
+    runs-on: windows-2022
+    timeout-minutes: 300
+    permissions:
+      contents: write # the logs are kept on a branch
+    defaults:
+      run:
+        shell: cmd
+    env:
+      CCACHE_DIR: C:\ccache
+      CCACHE_MAXSIZE: 5G
+      LOGS: C:\logs
+    steps:
+      # The batch files are stored with LF, and cmd only finds their labels reliably with CRLF.
+      - name: Prepare
+        run: |
+          git config --global core.autocrlf true
+          mkdir %LOGS%
+
+      - uses: actions/checkout@v7
+
+      - name: Fetch ccache
+        shell: pwsh
+        run: |
+          $name = 'ccache-4.13.6-windows-x86_64'
+          $zip = "$env:RUNNER_TEMP\$name.zip"
+          curl.exe -sSfL -o $zip "https://github.com/ccache/ccache/releases/download/v4.13.6/$name.zip"
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne '3d7cebb05850ad704e197b3f1d3f0f924ab6c9fdfc561578e146184fe9d89380')
+          {
+            throw 'The archive of ccache is not the expected one'
+          }
+          Expand-Archive $zip C:\
+          Add-Content $env:GITHUB_PATH "C:\$name"
+
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            C:\ccache
+            project\BuildDependencies\downloads
+            project\BuildDependencies\downloads2
+          key: windows-x64-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: windows-x64-
+
+      - name: Dependencies
+        run: call tools\buildsteps\windows\x64\download-dependencies.bat > %LOGS%\dependencies.txt 2>&1
+
+      - name: MSYS2
+        run: call tools\buildsteps\windows\x64\download-msys2.bat sh > %LOGS%\msys2.txt 2>&1
+
+      - name: Build
+        run: call tools\buildsteps\windows\x64\BuildSetup.bat noprompt nobinaryaddons > %LOGS%\build.txt 2>&1
+
+      - name: Installer
+        uses: actions/upload-artifact@v7
+        with:
+          path: project/Win32BuildSetup/*Setup-*.exe
+          archive: false
+          if-no-files-found: error
+
+      - name: Tests
+        run: call tools\buildsteps\windows\x64\run-tests.bat > %LOGS%\tests.txt 2>&1
+
+      - uses: actions/cache/save@v6
+        if: always()
+        with:
+          path: |
+            C:\ccache
+            project\BuildDependencies\downloads
+            project\BuildDependencies\downloads2
+          key: windows-x64-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # Nobody can read what a run printed without signing in; a branch can be fetched.
+      - name: Logs
+        if: always()
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          cd "$LOGS"
+          cp "$GITHUB_WORKSPACE/kodi-build.x64/gtestresults.xml" . 2>/dev/null || true
+          echo "$GITHUB_SHA $GITHUB_REF_NAME ${{ github.run_id }} ${{ job.status }}" > run.txt
+          git init -q -b ci-logs
+          git add -A
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -q -m "Logs of ${GITHUB_SHA::10}"
+          git push -q -f "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY" ci-logs
