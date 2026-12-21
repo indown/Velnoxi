@@ -1,11 +1,11 @@
 APP_NAME Velnoxi
-COMPANY_NAME Kodi Foundation
-DEV_NAME Team Kodi
-ABOUT_WEBSITE https://kodi.tv/about/
-FORUM_WEBSITE https://forum.kodi.tv/
-DOCS_WEBSITE https://kodi.wiki/
+COMPANY_NAME Velnoxi contributors
+DEV_NAME Velnoxi contributors
+ABOUT_WEBSITE https://github.com/indown/Velnoxi
+FORUM_WEBSITE https://github.com/indown/Velnoxi
+DOCS_WEBSITE https://github.com/indown/Velnoxi
 COPYRIGHT_YEARS 2005-2021
-WEBSITE http://kodi.tv
+WEBSITE https://github.com/indown/Velnoxi
 VERSION_MAJOR 22
 VERSION_MINOR 0
 VERSION_TAG RC2
@@ -13,6 +13,6 @@ VERSION_CODE 21.90.902
 ADDON_API 21.90.902
 ADDON_REPOS repository.xbmc.org|https://mirrors.kodi.tv
 APP_PACKAGE com.velnoxi.app
-PACKAGE_IDENTITY XBMCFoundation.Kodi
-PACKAGE_PUBLISHER C62BD90A-CDD8-477F-96C3-B25992247B97
-PACKAGE_DESCRIPTION Kodi is an open source (GPL) software media center for playing videos, music, pictures, games, and more.
+PACKAGE_IDENTITY Velnoxi
+PACKAGE_PUBLISHER Velnoxi contributors
+PACKAGE_DESCRIPTION Velnoxi is a player for Emby servers, a modified version of Kodi.

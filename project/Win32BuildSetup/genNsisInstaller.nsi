@@ -39,7 +39,7 @@
   VIProductVersion                   ${VERSION_NUMBER}
   VIAddVersionKey "ProductName"      "${APP_NAME}"
   VIAddVersionKey "Comments"         "This application and its source code are freely distributable."
-  VIAddVersionKey "LegalCopyright"   "The trademark is owned by ${COMPANY_NAME}"
+  VIAddVersionKey "LegalCopyright"   "Copyright (c) Team Kodi and ${COMPANY_NAME}"
   VIAddVersionKey "CompanyName"      "${COMPANY_NAME}"
   VIAddVersionKey "FileDescription"  "${APP_NAME} ${VERSION_NUMBER} Setup"
   VIAddVersionKey "FileVersion"      "${VERSION_NUMBER}"
