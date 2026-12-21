@@ -467,6 +467,7 @@
 					<onup>8201</onup>
 					<ondown>8400</ondown>
 					<onfocus>ClearProperty(vx.more,home)</onfocus>
+					<pagecontrol>8309</pagecontrol>
 					<itemlayout width="184" height="240">
 						<include>VxPortrait</include>
 						<control type="image">
@@ -502,6 +503,13 @@
 					<onclick>Emby.Browse(person/$INFO[ListItem.Property(emby.id)],person,$ESCINFO[ListItem.Label],$ESCINFO[ListItem.Art(thumb)])</onclick>
 					<content>$VAR[VxDPeoplePath]</content>
 				</control>
+				<include content="VxRowArrows">
+					<param name="list" value="8300" />
+					<param name="bar" value="8309" />
+					<param name="back" value="8307" />
+					<param name="on" value="8308" />
+					<param name="top" value="800" />
+				</include>
 				<control type="label">
 					<left>96</left>
 					<top>1016</top>
@@ -522,6 +530,7 @@
 					<scrolltime tween="cubic" easing="out">320</scrolltime>
 					<onup>8300</onup>
 					<onfocus>SetProperty(vx.more,1,home)</onfocus>
+					<pagecontrol>8409</pagecontrol>
 					<itemlayout width="236" height="380">
 						<control type="group">
 							<left>24</left>
@@ -552,6 +561,13 @@
 					<onclick>SetFocus(8201)</onclick>
 					<content>$VAR[VxDSimilarPath]</content>
 				</control>
+				<include content="VxRowArrows">
+					<param name="list" value="8400" />
+					<param name="bar" value="8409" />
+					<param name="back" value="8407" />
+					<param name="on" value="8408" />
+					<param name="top" value="1200" />
+				</include>
 			</control>
 		</control>
 
@@ -669,6 +685,7 @@
 					<scrolltime tween="cubic" easing="out">240</scrolltime>
 					<onup>8221</onup>
 					<ondown>8500</ondown>
+					<pagecontrol>8239</pagecontrol>
 					<onclick>SetFocus(8500)</onclick>
 					<itemlayout width="170" height="76">
 						<control type="label">
@@ -732,6 +749,7 @@
 				<orientation>horizontal</orientation>
 				<scrolltime tween="cubic" easing="out">320</scrolltime>
 				<onup>8230</onup>
+				<pagecontrol>8509</pagecontrol>
 				<itemlayout width="432" height="350">
 					<control type="group">
 						<left>24</left>
@@ -758,6 +776,21 @@
 				<onclick>PlayMedia($INFO[ListItem.FileNameAndPath],resume)</onclick>
 				<content>$VAR[VxDEpisodesPath]</content>
 			</control>
+			<include content="VxRowArrows">
+				<param name="list" value="8230" />
+				<param name="bar" value="8239" />
+				<param name="back" value="8237" />
+				<param name="on" value="8238" />
+				<param name="top" value="544" />
+				<param name="right" value="1706" />
+			</include>
+			<include content="VxRowArrows">
+				<param name="list" value="8500" />
+				<param name="bar" value="8509" />
+				<param name="back" value="8507" />
+				<param name="on" value="8508" />
+				<param name="top" value="735" />
+			</include>
 			<control type="label">
 				<left>96</left>
 				<top>996</top>

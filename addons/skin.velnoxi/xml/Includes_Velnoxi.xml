@@ -336,6 +336,80 @@
 			<animation effect="slide" start="0,0" end="0,-3000" time="1" delay="$PARAM[delay]" condition="$PARAM[when]">Conditional</animation>
 		</definition>
 	</include>
+	<!-- For a mouse: keys at both ends of a row that bring its page before and its next one. On
+	     pages made of rows the wheel goes from row to row, so it cannot go along one. The bar
+	     is never drawn: a list turns its pages when its bar says so. -->
+	<include name="VxRowArrows">
+		<param name="right">1844</param>
+		<definition>
+			<control type="scrollbar" id="$PARAM[bar]">
+				<left>-20</left>
+				<top>$PARAM[top]</top>
+				<width>1</width>
+				<height>1</height>
+				<orientation>horizontal</orientation>
+				<visible>false</visible>
+			</control>
+			<control type="group">
+				<left>20</left>
+				<top>$PARAM[top]</top>
+				<visible>Window.IsActive(10099) + Container($PARAM[list]).HasPrevious</visible>
+				<control type="button" id="$PARAM[back]">
+					<include>VxRowArrow</include>
+					<onup>$PARAM[list]</onup>
+					<ondown>$PARAM[list]</ondown>
+					<onleft>$PARAM[list]</onleft>
+					<onright>$PARAM[list]</onright>
+					<onclick>PageUp($PARAM[bar])</onclick>
+				</control>
+				<control type="image">
+					<include>VxRowArrowMark</include>
+					<texture flipx="true" colordiffuse="vx_hi">velnoxi/icon-chev.png</texture>
+					<visible>!Control.HasFocus($PARAM[back])</visible>
+				</control>
+				<control type="image">
+					<include>VxRowArrowMark</include>
+					<texture flipx="true" colordiffuse="vx_ink">velnoxi/icon-chev.png</texture>
+					<visible>Control.HasFocus($PARAM[back])</visible>
+				</control>
+			</control>
+			<control type="group">
+				<left>$PARAM[right]</left>
+				<top>$PARAM[top]</top>
+				<visible>Window.IsActive(10099) + Container($PARAM[list]).HasNext</visible>
+				<control type="button" id="$PARAM[on]">
+					<include>VxRowArrow</include>
+					<onup>$PARAM[list]</onup>
+					<ondown>$PARAM[list]</ondown>
+					<onleft>$PARAM[list]</onleft>
+					<onright>$PARAM[list]</onright>
+					<onclick>PageDown($PARAM[bar])</onclick>
+				</control>
+				<control type="image">
+					<include>VxRowArrowMark</include>
+					<texture colordiffuse="vx_hi">velnoxi/icon-chev.png</texture>
+					<visible>!Control.HasFocus($PARAM[on])</visible>
+				</control>
+				<control type="image">
+					<include>VxRowArrowMark</include>
+					<texture colordiffuse="vx_ink">velnoxi/icon-chev.png</texture>
+					<visible>Control.HasFocus($PARAM[on])</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="VxRowArrow">
+		<width>56</width>
+		<height>56</height>
+		<texturefocus border="28">velnoxi/focus-56.png</texturefocus>
+		<texturenofocus border="28">velnoxi/tint-28.png</texturenofocus>
+	</include>
+	<include name="VxRowArrowMark">
+		<left>14</left>
+		<top>14</top>
+		<width>28</width>
+		<height>28</height>
+	</include>
 
 	<!-- A glass capsule button that turns white under focus. -->
 	<include name="VxPillButton">

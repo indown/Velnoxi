@@ -411,6 +411,7 @@
 					<onup>8001</onup>
 					<ondown>9150</ondown>
 					<onfocus>ClearProperty(vx.row,home)</onfocus>
+					<pagecontrol>9109</pagecontrol>
 					<itemlayout width="460" height="372">
 						<control type="group">
 							<left>24</left>
@@ -437,6 +438,13 @@
 					<include>VxOpenDetail</include>
 					<content>emby://$INFO[Window(home).Property(emby.server)]/resume/?rev=$INFO[Window(home).Property(emby.revision)]</content>
 				</control>
+				<include content="VxRowArrows">
+					<param name="list" value="9100" />
+					<param name="bar" value="9109" />
+					<param name="back" value="9107" />
+					<param name="on" value="9108" />
+					<param name="top" value="776" />
+				</include>
 			</control>
 			<!-- The libraries of the server, each of which opens as a wall -->
 			<control type="group">
@@ -465,6 +473,7 @@
 					<onup>9100</onup>
 					<ondown>9200</ondown>
 					<onfocus>SetProperty(vx.row,2,home)</onfocus>
+					<pagecontrol>9159</pagecontrol>
 					<!-- as the row below the one shown it begins just inside the screen, where a pointer would get it -->
 					<hitrect x="72" y="1098" w="1848" h="308" />
 					<itemlayout width="364" height="330">
@@ -493,6 +502,13 @@
 					<onclick>Emby.Browse($INFO[ListItem.Property(emby.list)],$INFO[ListItem.Property(emby.kind)],$ESCINFO[ListItem.Label])</onclick>
 					<content>emby://$INFO[Window(home).Property(emby.server)]/views/?rev=$INFO[Window(home).Property(emby.revision)]</content>
 				</control>
+				<include content="VxRowArrows">
+					<param name="list" value="9150" />
+					<param name="bar" value="9159" />
+					<param name="back" value="9157" />
+					<param name="on" value="9158" />
+					<param name="top" value="1164" />
+				</include>
 				<!-- what was added last to the library the hero describes, out of sight -->
 				<control type="list" id="9160">
 					<left>-10</left>
@@ -523,6 +539,7 @@
 				<scrolltime tween="cubic" easing="out">320</scrolltime>
 				<onup>9150</onup>
 				<onfocus>SetProperty(vx.row,3,home)</onfocus>
+				<pagecontrol>9209</pagecontrol>
 				<hitrect x="72" y="1516" w="1848" h="356" />
 				<itemlayout width="236" height="380">
 					<control type="group">
@@ -550,6 +567,13 @@
 				<include>VxOpenDetail</include>
 				<content>emby://$INFO[Window(home).Property(emby.server)]/latest/?rev=$INFO[Window(home).Property(emby.revision)]</content>
 			</control>
+			<include content="VxRowArrows">
+				<param name="list" value="9200" />
+				<param name="bar" value="9209" />
+				<param name="back" value="9207" />
+				<param name="on" value="9208" />
+				<param name="top" value="1644" />
+			</include>
 		</control>
 
 		<!-- The server is not there, or wants the user to sign in again -->
