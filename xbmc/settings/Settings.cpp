@@ -262,6 +262,9 @@ bool CSettings::InitializeDefinitions()
   if (CFile::Exists(SETTINGS_XML_FOLDER "win10.xml") && !Initialize(SETTINGS_XML_FOLDER "win10.xml"))
     CLog::Log(LOGFATAL, "Unable to load win10-specific settings definitions");
 #endif
+  if (PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_CHINESE &&
+      !Initialize(SETTINGS_XML_FOLDER "chinese.xml"))
+    CLog::Log(LOGERROR, "Unable to load the defaults for a device set to Chinese");
 #elif defined(TARGET_ANDROID)
   if (CFile::Exists(SETTINGS_XML_FOLDER "android.xml") && !Initialize(SETTINGS_XML_FOLDER "android.xml"))
     CLog::Log(LOGFATAL, "Unable to load android-specific settings definitions");
