@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-	<defaultcontrol>8001</defaultcontrol>
+	<defaultcontrol>8999</defaultcontrol>
 	<!-- the focus a window remembers may be on what the other state hides -->
 	<onload condition="!$EXP[VxSignedIn]">SetFocus(8901)</onload>
 	<onload condition="!$EXP[VxSignedIn]">Emby.Login</onload>
@@ -75,6 +75,22 @@
 			<texture>velnoxi/scrim-bottom.png</texture>
 		</control>
 
+		<!-- Under a pointer the focus is often on nothing, and the next key gives it to the control
+		     a page names for that. This one hands it on to the row the page shows. -->
+		<control type="button" id="8999">
+			<width>1</width>
+			<height>1</height>
+			<texturefocus />
+			<texturenofocus />
+			<onup>7002</onup>
+			<ondown>7002</ondown>
+			<onleft>7002</onleft>
+			<onright>7002</onright>
+			<onfocus condition="$EXP[VxRow2]">SetFocus(9150)</onfocus>
+			<onfocus condition="$EXP[VxRow3]">SetFocus(9200)</onfocus>
+			<onfocus condition="!$EXP[VxRow2] + !$EXP[VxRow3]">SetFocus(8001)</onfocus>
+		</control>
+
 		<!-- Top navigation -->
 		<control type="group" id="7000">
 			<visible>$EXP[VxSignedIn]</visible>
@@ -89,7 +105,7 @@
 					<texturenofocus border="40">velnoxi/pill-80.png</texturenofocus>
 					<include>VxFocusZoom</include>
 					<onright>7001</onright>
-					<ondown>8001</ondown>
+					<ondown>8999</ondown>
 					<onclick>Emby.VoiceSearch</onclick>
 				</control>
 				<control type="image">
@@ -119,7 +135,7 @@
 				<include>VxFocusZoom</include>
 				<onleft condition="$EXP[VxCanListen]">7010</onleft>
 				<onright>7002</onright>
-				<ondown>8001</ondown>
+				<ondown>8999</ondown>
 				<onclick>Emby.Search</onclick>
 			</control>
 			<control type="image">
@@ -214,7 +230,7 @@
 				<texturenofocus>velnoxi/avatar.png</texturenofocus>
 				<include>VxFocusZoom</include>
 				<onleft>7005</onleft>
-				<ondown>8001</ondown>
+				<ondown>8999</ondown>
 				<onclick>ActivateWindow(1122)</onclick>
 			</control>
 		</control>
@@ -308,8 +324,10 @@
 				<textwidth>150</textwidth>
 				<include>VxPillButton</include>
 				<label>$VAR[VxHeroPlay]</label>
+				<onup condition="$EXP[VxRow3]">9150</onup>
 				<onup>7002</onup>
 				<onright>8002</onright>
+				<ondown condition="$EXP[VxRow3]">9200</ondown>
 				<ondown>9100</ondown>
 				<onclick condition="!$EXP[VxHeroFromLatest]">PlayMedia($INFO[Container(9100).ListItem.FileNameAndPath],resume)</onclick>
 				<onclick condition="$EXP[VxHeroFromLatest] + !Container(9200).ListItem.IsFolder">PlayMedia($INFO[Container(9200).ListItem.FileNameAndPath],resume)</onclick>
@@ -340,8 +358,10 @@
 				<width>190</width>
 				<include>VxPillButton</include>
 				<label>$LOCALIZE[31921]</label>
+				<onup condition="$EXP[VxRow3]">9150</onup>
 				<onup>7002</onup>
 				<onleft>8001</onleft>
+				<ondown condition="$EXP[VxRow3]">9200</ondown>
 				<ondown>9100</ondown>
 				<onclick condition="!$EXP[VxHeroFromLatest]">SetFocus(9100)</onclick>
 				<onclick condition="$EXP[VxHeroFromLatest]">SetFocus(9200)</onclick>
@@ -360,13 +380,16 @@
 			</control>
 		</control>
 
-		<!-- Rows: the focused row sits right under the hero, the next one peeks in from below -->
+		<!-- Rows: one of them sits right under the hero (see VxRow2), the next one peeks in from below -->
 		<control type="group" id="9000">
 			<visible>$EXP[VxSignedIn] + $EXP[VxConnected]</visible>
-			<animation effect="slide" start="0,0" end="0,-416" time="320" tween="cubic" easing="inout" condition="Control.HasFocus(9150)">Conditional</animation>
-			<animation effect="slide" start="0,0" end="0,-832" time="320" tween="cubic" easing="inout" condition="Control.HasFocus(9200)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="0,-416" time="320" tween="cubic" easing="inout" condition="$EXP[VxRow2]">Conditional</animation>
+			<animation effect="slide" start="0,0" end="0,-832" time="320" tween="cubic" easing="inout" condition="$EXP[VxRow3]">Conditional</animation>
 			<control type="group">
-				<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(9150) | Control.HasFocus(9200)">Conditional</animation>
+				<animation effect="fade" start="100" end="0" time="200" condition="$EXP[VxRow2] | $EXP[VxRow3]">Conditional</animation>
+				<include content="VxOutOfReach">
+					<param name="when" value="$EXP[VxRow2] | $EXP[VxRow3]" />
+				</include>
 				<control type="label">
 					<left>96</left>
 					<top>628</top>
@@ -387,6 +410,7 @@
 					<scrolltime tween="cubic" easing="out">320</scrolltime>
 					<onup>8001</onup>
 					<ondown>9150</ondown>
+					<onfocus>ClearProperty(vx.row,home)</onfocus>
 					<itemlayout width="460" height="372">
 						<control type="group">
 							<left>24</left>
@@ -416,7 +440,10 @@
 			</control>
 			<!-- The libraries of the server, each of which opens as a wall -->
 			<control type="group">
-				<animation effect="fade" start="100" end="0" time="200" condition="Control.HasFocus(9200)">Conditional</animation>
+				<animation effect="fade" start="100" end="0" time="200" condition="$EXP[VxRow3]">Conditional</animation>
+				<include content="VxOutOfReach">
+					<param name="when" value="$EXP[VxRow3]" />
+				</include>
 				<control type="label">
 					<left>96</left>
 					<top>1044</top>
@@ -437,6 +464,9 @@
 					<scrolltime tween="cubic" easing="out">320</scrolltime>
 					<onup>9100</onup>
 					<ondown>9200</ondown>
+					<onfocus>SetProperty(vx.row,2,home)</onfocus>
+					<!-- as the row below the one shown it begins just inside the screen, where a pointer would get it -->
+					<hitrect x="72" y="1098" w="1848" h="308" />
 					<itemlayout width="364" height="330">
 						<control type="group">
 							<left>24</left>
@@ -492,6 +522,8 @@
 				<orientation>horizontal</orientation>
 				<scrolltime tween="cubic" easing="out">320</scrolltime>
 				<onup>9150</onup>
+				<onfocus>SetProperty(vx.row,3,home)</onfocus>
+				<hitrect x="72" y="1516" w="1848" h="356" />
 				<itemlayout width="236" height="380">
 					<control type="group">
 						<left>24</left>

@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
-	<!-- The hero describes the item of the row that has focus. With focus elsewhere it stays with
-	     "continue watching", or with "recently added" while nothing is being watched. -->
-	<expression name="VxHeroFromLatest">Control.HasFocus(9200) | Integer.IsEqual(Container(9100).NumItems,0)</expression>
-	<!-- with the focus on a library, the hero describes that: the lists above give its name and what was added to it last -->
-	<expression name="VxHeroLibrary">Control.HasFocus(9150)</expression>
-	<expression name="VxHeroLibraryLatest">Control.HasFocus(9150) + !Container(9160).IsUpdating + !Integer.IsEqual(Container(9160).NumItems,0)</expression>
+	<!-- The home page shows one of its rows under the hero, the one that had the focus last
+	     (a row says so when it gets the focus). Not the one that has it now: under a pointer the
+	     focus is on whatever the pointer is on, and often on nothing. -->
+	<expression name="VxRow2">String.IsEqual(Window(home).Property(vx.row),2)</expression>
+	<expression name="VxRow3">String.IsEqual(Window(home).Property(vx.row),3)</expression>
+	<!-- The hero describes the item of that row: of "continue watching", or of "recently added"
+	     while nothing is being watched. -->
+	<expression name="VxHeroFromLatest">$EXP[VxRow3] | Integer.IsEqual(Container(9100).NumItems,0)</expression>
+	<!-- of the row of libraries, the hero describes the one chosen: the lists above give its name and what was added to it last -->
+	<expression name="VxHeroLibrary">$EXP[VxRow2]</expression>
+	<expression name="VxHeroLibraryLatest">$EXP[VxRow2] + !Container(9160).IsUpdating + !Integer.IsEqual(Container(9160).NumItems,0)</expression>
 	<expression name="VxSignedIn">!String.IsEmpty(Window(home).Property(emby.server))</expression>
 	<expression name="VxConnected">String.IsEmpty(Window(home).Property(emby.status))</expression>
 	<expression name="VxCanListen">String.IsEqual(Window(home).Property(emby.voice),true)</expression>
@@ -320,6 +325,15 @@
 		<animation effect="zoom" start="100" end="105" center="auto" time="160" tween="cubic" easing="out">Focus</animation>
 		<animation effect="zoom" start="105" end="100" center="auto" time="120" tween="cubic" easing="out">UnFocus</animation>
 	</include>
+	<!-- What a page has faded out is still where it was, and a pointer there would give it the
+	     focus. Once it has faded it goes off the screen. (An animation that waits needs a length to
+	     come back by.) -->
+	<include name="VxOutOfReach">
+		<param name="delay">200</param>
+		<definition>
+			<animation effect="slide" start="0,0" end="0,-3000" time="1" delay="$PARAM[delay]" condition="$PARAM[when]">Conditional</animation>
+		</definition>
+	</include>
 
 	<!-- A glass capsule button that turns white under focus. -->
 	<include name="VxPillButton">
@@ -345,7 +359,7 @@
 		<focusedcolor>vx_ink</focusedcolor>
 		<align>center</align>
 		<aligny>center</aligny>
-		<ondown>8001</ondown>
+		<ondown>8999</ondown>
 	</include>
 
 	<include name="VxChip">
