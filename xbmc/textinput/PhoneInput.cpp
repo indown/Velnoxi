@@ -38,7 +38,7 @@ namespace
 using namespace std::chrono_literals;
 
 // How long the server goes on when the page is no longer needed, so that the phone gets its answer
-constexpr auto LINGER{2s};
+constexpr auto LINGER_TIME{2s};
 
 // Capitals and digits, which make a small QR code, without those that look alike
 constexpr std::string_view CHARACTERS{"23456789ABCDEFGHJKLMNPQRSTUVWXYZ"};
@@ -110,7 +110,7 @@ CPhoneInput::~CPhoneInput()
   XFILE::CFile::Delete(m_qrCode);
   m_server->ClosePage();
   CServiceBroker::GetJobManager()->Submit([server = std::move(m_server)]
-                                          { KODI::TIME::Sleep(LINGER); });
+                                          { KODI::TIME::Sleep(LINGER_TIME); });
 }
 
 #else
