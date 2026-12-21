@@ -7,11 +7,11 @@ set(HEADERS GUIDialogTextInput.h
 
 if(TARGET ${APP_NAME_LC}::MicroHttpd)
   set(QRCODEGEN ${CMAKE_SOURCE_DIR}/lib/qrcodegen)
-  set_source_files_properties(${QRCODEGEN}/qrcodegen.cpp PROPERTIES SKIP_LINTING ON)
+  set_source_files_properties(QRCodeGenerator.cpp PROPERTIES SKIP_LINTING ON)
 
   list(APPEND SOURCES PhoneInputPage.cpp
                       QRCode.cpp
-                      ${QRCODEGEN}/qrcodegen.cpp)
+                      QRCodeGenerator.cpp)
   list(APPEND HEADERS PhoneInputPage.h
                       QRCode.h)
 endif()
