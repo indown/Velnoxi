@@ -24,7 +24,11 @@ namespace
 class TestEmbyServers : public testing::Test
 {
 protected:
-  TestEmbyServers() : m_file(XBMC_CREATETEMPFILE(".json")), m_path(XBMC_TEMPFILEPATH(m_file)) {}
+  TestEmbyServers() : m_file(XBMC_CREATETEMPFILE(".json")), m_path(XBMC_TEMPFILEPATH(m_file))
+  {
+    // Only its name is used. Windows lets nobody else write a file that is open.
+    m_file->Close();
+  }
   ~TestEmbyServers() override { XBMC_DELETETEMPFILE(m_file); }
 
   void Write(const std::string& content) const

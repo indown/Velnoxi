@@ -26,7 +26,11 @@ const Wall FOLDER{.list = "folder/1610", .kind = "folder", .title = "其他"};
 class TestEmbyWalls : public testing::Test
 {
 protected:
-  TestEmbyWalls() : m_file(XBMC_CREATETEMPFILE(".json")), m_path(XBMC_TEMPFILEPATH(m_file)) {}
+  TestEmbyWalls() : m_file(XBMC_CREATETEMPFILE(".json")), m_path(XBMC_TEMPFILEPATH(m_file))
+  {
+    // Only its name is used. Windows lets nobody else write a file that is open.
+    m_file->Close();
+  }
   ~TestEmbyWalls() override { XBMC_DELETETEMPFILE(m_file); }
 
   XFILE::CFile* m_file;
