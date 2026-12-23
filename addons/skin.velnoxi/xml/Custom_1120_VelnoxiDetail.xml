@@ -3,12 +3,13 @@
 	<defaultcontrol always="true">8299</defaultcontrol>
 	<backgroundcolor>vx_night</backgroundcolor>
 	<onload>ClearProperty(vx.pick,home)</onload>
-	<onload>ClearProperty(vx.more,home)</onload>
 	<onload condition="!String.IsEqual(Window(home).Property(vx.kind),series)">SetFocus(8201)</onload>
 	<onload condition="String.IsEqual(Window(home).Property(vx.kind),series)">SetFocus(8221)</onload>
 	<!-- Leaving for good forgets what was chosen; leaving to play does not, it comes back here -->
 	<onunload condition="!Player.HasVideo">SetFocus(62,0,absolute)</onunload>
 	<onunload condition="!Player.HasVideo">ClearProperty(vx.choice,home)</onunload>
+	<!-- not when the page opens: by then the control that takes the focus first has read it -->
+	<onunload>ClearProperty(vx.more,home)</onunload>
 	<onunload condition="Window.Next(home)">Emby.BrowseEnd</onunload>
 	<controls>
 		<control type="image">
