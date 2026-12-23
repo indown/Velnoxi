@@ -1,0 +1,225 @@
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.46
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+-------------------------------------------------------------------------------
+ Downloading will be performed from mirror https://mirrors.kodi.tv
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+- Download msys2 basic system (Kodi mirrors: yes)
+-------------------------------------------------------------------------------
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0 11 56.08M  11  6.51M   0      0  4.15M      0   00:13   00:01   00:12  6.46M 76 56.08M  76 42.65M   0      0 16.25M      0   00:03   00:02   00:01 20.65M100 56.08M 100 56.08M   0      0 19.03M      0   00:02   00:02         20.65M100 56.08M 100 56.08M   0      0 19.03M      0   00:02   00:02         20.65M100 56.08M 100 56.08M   0      0 19.02M      0   00:02   00:02         20.65M
+-------------------------------------------------------------------------------
+- Installing msys2 basic system
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+update pacman mirrors
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+create local win32 folders
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+create local x64 folders
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+create local arm64 folders
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+- write fstab mount file
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+install msys2 base system
+-------------------------------------------------------------------------------
+'C:\Windows\system32\drivers\etc\hosts' -> '/etc/hosts'
+'C:\Windows\system32\drivers\etc\protocol' -> '/etc/protocols'
+'C:\Windows\system32\drivers\etc\services' -> '/etc/services'
+'C:\Windows\system32\drivers\etc\networks' -> '/etc/networks'
+gpg: /etc/pacman.d/gnupg/trustdb.gpg: trustdb created
+gpg: no ultimately trusted keys found
+gpg: starting migration from earlier GnuPG versions
+gpg: porting secret keys from '/etc/pacman.d/gnupg/secring.gpg' to gpg-agent
+gpg: migration succeeded
+==> Generating pacman master key. This may take some time.
+gpg: Generating pacman keyring master key...
+gpg: directory '/etc/pacman.d/gnupg/openpgp-revocs.d' created
+gpg: revocation certificate stored as '/etc/pacman.d/gnupg/openpgp-revocs.d/271A503B58A111080555EC51F560EF4A18A2E2A6.rev'
+gpg: Done
+==> Updating trust database...
+gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+gpg: depth: 0  valid:   1  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 1u
+==> Appending keys from msys2.gpg...
+==> Locally signing trusted keys in keyring...
+  -> Locally signed 5 keys.
+==> Importing owner trust values...
+gpg: setting ownertrust to 4
+gpg: setting ownertrust to 4
+gpg: setting ownertrust to 4
+gpg: setting ownertrust to 4
+gpg: setting ownertrust to 4
+==> Disabling revoked keys in keyring...
+  -> Disabled 4 keys.
+==> Updating trust database...
+gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+gpg: depth: 0  valid:   1  signed:   5  trust: 0-, 0q, 0n, 0m, 0f, 1u
+gpg: depth: 1  valid:   5  signed:   6  trust: 0-, 0q, 0n, 5m, 0f, 0u
+gpg: depth: 2  valid:   3  signed:   2  trust: 3-, 0q, 0n, 0m, 0f, 0u
+gpg: error retrieving 'alexey.pawlow@gmail.com' via WKD: No data
+gpg: error reading key: No data
+gpg: refreshing 1 key from hkps://keyserver.ubuntu.com
+gpg: key F40D263ECA25678A: "Alexey Pavlov (Alexpux) <alexey.pawlow@gmail.com>" not changed
+gpg: Total number processed: 1
+gpg:              unchanged: 1
+gpg: error retrieving 'david.macek.0@gmail.com' via WKD: No data
+gpg: error reading key: No data
+gpg: refreshing 1 key from hkps://keyserver.ubuntu.com
+gpg: key 790AE56A1D3CFDDC: "David Macek (MSYS2 master key) <david.macek.0@gmail.com>" not changed
+gpg: Total number processed: 1
+gpg:              unchanged: 1
+gpg: error retrieving 'martellmalone@gmail.com' via WKD: No data
+gpg: error reading key: No data
+gpg: refreshing 1 key from hkps://keyserver.ubuntu.com
+gpg: key DA7EF2ABAEEA755C: "Martell Malone (martell) <martellmalone@gmail.com>" not changed
+gpg: Total number processed: 1
+gpg:              unchanged: 1
+gpg: error retrieving 'reiter.christoph@gmail.com' via WKD: No data
+gpg: error reading key: No data
+gpg: refreshing 1 key from hkps://keyserver.ubuntu.com
+gpg: key 755B8182ACD22879: "Christoph Reiter (MSYS2 master key) <reiter.christoph@gmail.com>" not changed
+gpg: Total number processed: 1
+gpg:              unchanged: 1
+gpg: error retrieving 'icquinteiro@gmail.com' via WKD: No data
+gpg: error reading key: No data
+gpg: refreshing 1 key from hkps://keyserver.ubuntu.com
+gpg: key 9F418C233E652008: "Ignacio Casal Quinteiro <icquinteiro@gmail.com>" not changed
+gpg: Total number processed: 1
+gpg:              unchanged: 1
+gpg: error retrieving 'mingw.android@gmail.com' via WKD: No data
+gpg: error reading key: No data
+gpg: refreshing 1 key from hkps://keyserver.ubuntu.com
+gpg: key BBE514E53E0D0813: "Ray Donnelly (MSYS2 Developer - master key) <mingw.android@gmail.com>" not changed
+gpg: Total number processed: 1
+gpg:              unchanged: 1
+gpg: error retrieving 'alexpux@gmail.com' via WKD: No data
+gpg: error reading key: No data
+gpg: refreshing 1 key from hkps://keyserver.ubuntu.com
+gpg: key 5F92EFC1A47D45A1: "Alexey Pavlov (Alexpux) <alexpux@gmail.com>" not changed
+gpg: Total number processed: 1
+gpg:              unchanged: 1
+gpg: error retrieving 'david.macek.0@gmail.com' via WKD: No data
+gpg: error reading key: No data
+gpg: refreshing 1 key from hkps://keyserver.ubuntu.com
+gpg: key 974C8BE49078F532: "David Macek <david.macek.0@gmail.com>" 3 new signatures
+gpg: key 974C8BE49078F532: "David Macek <david.macek.0@gmail.com>" 1 signature cleaned
+gpg: Total number processed: 1
+gpg:         new signatures: 3
+gpg:     signatures cleaned: 1
+gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+gpg: depth: 0  valid:   1  signed:   5  trust: 0-, 0q, 0n, 0m, 0f, 1u
+gpg: depth: 1  valid:   5  signed:   7  trust: 0-, 0q, 0n, 5m, 0f, 0u
+gpg: depth: 2  valid:   4  signed:   2  trust: 4-, 0q, 0n, 0m, 0f, 0u
+gpg: next trustdb check due at 2027-06-01
+gpg: error retrieving 'reiter.christoph@gmail.com' via WKD: No data
+gpg: error reading key: No data
+gpg: refreshing 1 key from hkps://keyserver.ubuntu.com
+gpg: key FA11531AA0AA7F57: "Christoph Reiter (MSYS2 development key) <reiter.christoph@gmail.com>" not changed
+gpg: Total number processed: 1
+gpg:              unchanged: 1
+gpg: error retrieving 'me@martellmalone.com' via WKD: No name
+gpg: error reading key: No name
+gpg: refreshing 1 key from hkps://keyserver.ubuntu.com
+gpg: key 794DCF97F93FC717: "Martell Malone (martell) <me@martellmalone.com>" not changed
+gpg: Total number processed: 1
+gpg:              unchanged: 1
+gpg: error retrieving 'martellmalone@gmail.com' via WKD: No data
+gpg: error reading key: No data
+gpg: refreshing 1 key from hkps://keyserver.ubuntu.com
+gpg: key D595C9AB2C51581E: "Martell Malone (MSYS2 Developer) <martellmalone@gmail.com>" not changed
+gpg: Total number processed: 1
+gpg:              unchanged: 1
+gpg: error retrieving 'mingw.android@gmail.com' via WKD: No data
+gpg: error reading key: No data
+gpg: refreshing 1 key from hkps://keyserver.ubuntu.com
+gpg: key 4DF3B7664CA56930: "Ray Donnelly (MSYS2 Developer) <mingw.android@gmail.com>" not changed
+gpg: Total number processed: 1
+gpg:              unchanged: 1
+]0;install base systemwarning: perl-5.36.1-2 is up to date -- reinstalling
+warning: tar-1.35-2 is up to date -- reinstalling
+resolving dependencies...
+looking for conflicting packages...
+
+Packages (15) binutils-2.41-3  isl-0.26-1  mpc-1.3.1-1  msys2-runtime-devel-3.4.9-2  msys2-w32api-headers-11.0.1.r0.gc3e587c06-1  msys2-w32api-runtime-11.0.1.r0.gc3e587c06-1  windows-default-manifest-6.4-1  diffutils-3.10-1  gcc-13.2.0-2  make-4.4.1-1  nasm-2.16.01-1  patch-2.7.6-2  perl-5.36.1-2  tar-1.35-2  yasm-1.3.0-3
+
+Total Download Size:    54.62 MiB
+Total Installed Size:  399.45 MiB
+Net Upgrade Size:      354.11 MiB
+
+:: Proceed with installation? [Y/n] 
+:: Retrieving packages...
+ gcc-13.2.0-2-x86_64 downloading...
+ perl-5.36.1-2-x86_64 downloading...
+ binutils-2.41-3-x86_64 downloading...
+ msys2-w32api-headers-11.0.1.r0.gc3e587c06-1-x86_64 downloading...
+ msys2-w32api-runtime-11.0.1.r0.gc3e587c06-1-x86_64 downloading...
+ tar-1.35-2-x86_64 downloading...
+ isl-0.26-1-x86_64 downloading...
+ make-4.4.1-1-x86_64 downloading...
+ diffutils-3.10-1-x86_64 downloading...
+ yasm-1.3.0-3-x86_64 downloading...
+ msys2-runtime-devel-3.4.9-2-x86_64 downloading...
+ nasm-2.16.01-1-x86_64 downloading...
+ patch-2.7.6-2-x86_64 downloading...
+ mpc-1.3.1-1-x86_64 downloading...
+ windows-default-manifest-6.4-1-x86_64 downloading...
+checking keyring...
+checking package integrity...
+loading package files...
+checking for file conflicts...
+checking available disk space...
+:: Processing package changes...
+installing diffutils...
+installing binutils...
+installing isl...
+installing mpc...
+installing msys2-runtime-devel...
+installing msys2-w32api-headers...
+installing msys2-w32api-runtime...
+installing windows-default-manifest...
+installing gcc...
+installing make...
+installing nasm...
+installing patch...
+Optional dependencies for patch
+    ed: for patch -e functionality
+reinstalling perl...
+reinstalling tar...
+installing yasm...
+:: Running post-transaction hooks...
+(1/1) Updating the info directory file...
+[H[2J[3J-------------------------------------------------------------------------------
+- write profile for 32 bit compiling
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+- write profile for 64 bit compiling
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+- write profile for arm64 compiling
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+- Downloading gas-preprocessor.pl
+-------------------------------------------------------------------------------
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100  14595   0  14595   0      0  44115      0                              0100  14595   0  14595   0      0  44102      0                              0100  14595   0  14595   0      0  44091      0                              0
+-------------------------------------------------------------------------------
+- Installing gas-preprocessor.pl
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+install msys2 system done
+-------------------------------------------------------------------------------
+
+D:\a\Velnoxi\Velnoxi\tools\buildsteps\windows>POPD

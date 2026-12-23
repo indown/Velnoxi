@@ -1,0 +1,382 @@
+TARGETPLATFORM: x64
+NATIVEPLATFORM: win32
+Downloading from mirror https://mirrors.kodi.tv
+Downloading from mirror https://mirrors.kodi.tv
+
+==================================================
+Starting downloads of Host (win32) formed packages...
+
+==================================================
+Getting lessmsi-v2.10.3.zip...
+Downloading lessmsi-v2.10.3.zip from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0           00:01              0100 675.5k 100 675.5k   0      0 356.1k      0   00:01   00:01              0100 675.5k 100 675.5k   0      0 356.1k      0   00:01   00:01              0100 675.5k 100 675.5k   0      0 356.1k      0   00:01   00:01              0
+Extracting lessmsi-v2.10.3.zip...
+Arrange package data for package lessmsi-v2.10.3.zip...
+File Not Found
+File Not Found
+Re-arrange old-formed package lessmsi-v2.10.3.zip if necessary...
+Copying lessmsi-v2.10.3.zip to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\tools...
+Post-Cleaning lessmsi-v2.10.3.zip...
+Done lessmsi-v2.10.3.zip.
+
+==================================================
+Getting apache-ant-1.10.15-bin.zip...
+Downloading apache-ant-1.10.15-bin.zip from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100  9.47M 100  9.47M   0      0 18.73M      0                              0100  9.47M 100  9.47M   0      0 18.73M      0                              0100  9.47M 100  9.47M   0      0 18.73M      0                              0
+Extracting apache-ant-1.10.15-bin.zip...
+File Not Found
+Re-arrange old-formed package apache-ant-1.10.15-bin.zip if necessary...
+Copying apache-ant-1.10.15-bin.zip to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\tools...
+Post-Cleaning apache-ant-1.10.15-bin.zip...
+Done apache-ant-1.10.15-bin.zip.
+
+==================================================
+Getting meson-1.12.1-64.msi...
+Downloading meson-1.12.1-64.msi from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0           00:01              0100 14.92M 100 14.92M   0      0 12.77M      0   00:01   00:01              0100 14.92M 100 14.92M   0      0 12.77M      0   00:01   00:01              0100 14.92M 100 14.92M   0      0 12.77M      0   00:01   00:01              0
+Extracting meson-1.12.1-64.msi...
+Pre-Cleaning meson-1.12.1-64.msi...
+Re-arrange old-formed package meson-1.12.1-64.msi if necessary...
+Copying meson-1.12.1-64.msi to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\tools...
+Post-Cleaning meson-1.12.1-64.msi...
+Done meson-1.12.1-64.msi.
+
+==================================================
+Getting nasm-3.02-win64.zip...
+Downloading nasm-3.02-win64.zip from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0           00:01              0100 626.2k 100 626.2k   0      0 367.2k      0   00:01   00:01              0100 626.2k 100 626.2k   0      0 367.2k      0   00:01   00:01              0100 626.2k 100 626.2k   0      0 367.2k      0   00:01   00:01              0
+Extracting nasm-3.02-win64.zip...
+Re-arrange old-formed package nasm-3.02-win64.zip if necessary...
+Copying nasm-3.02-win64.zip to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\tools...
+Post-Cleaning nasm-3.02-win64.zip...
+Done nasm-3.02-win64.zip.
+
+==================================================
+Getting swig-4.5.0-win32-v143-20260814.7z...
+Downloading swig-4.5.0-win32-v143-20260814.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100  1.62M 100  1.62M   0      0  1.24M      0   00:01   00:01              0100  1.62M 100  1.62M   0      0  1.24M      0   00:01   00:01              0100  1.62M 100  1.62M   0      0  1.24M      0   00:01   00:01              0
+Extracting swig-4.5.0-win32-v143-20260814.7z...
+Re-arrange old-formed package swig-4.5.0-win32-v143-20260814.7z if necessary...
+Copying swig-4.5.0-win32-v143-20260814.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\tools...
+Post-Cleaning swig-4.5.0-win32-v143-20260814.7z...
+Done swig-4.5.0-win32-v143-20260814.7z.
+
+==================================================
+Getting TexturePacker-win32-v141-20200105.7z...
+Downloading TexturePacker-win32-v141-20200105.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100 592.1k 100 592.1k   0      0 488.4k      0   00:01   00:01              0100 592.1k 100 592.1k   0      0 488.4k      0   00:01   00:01              0100 592.1k 100 592.1k   0      0 488.4k      0   00:01   00:01              0
+Extracting TexturePacker-win32-v141-20200105.7z...
+Re-arrange old-formed package TexturePacker-win32-v141-20200105.7z if necessary...
+Copying TexturePacker-win32-v141-20200105.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\tools...
+Post-Cleaning TexturePacker-win32-v141-20200105.7z...
+Done TexturePacker-win32-v141-20200105.7z.
+
+==================================================
+Starting downloads of Target (x64) formed packages...
+
+==================================================
+Getting detours-9764ceb-x64-v143-20260223.7z...
+Downloading detours-9764ceb-x64-v143-20260223.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100 231.1k 100 231.1k   0      0 586.7k      0                              0100 231.1k 100 231.1k   0      0 586.6k      0                              0100 231.1k 100 231.1k   0      0 586.5k      0                              0
+Extracting detours-9764ceb-x64-v143-20260223.7z...
+Re-arrange old-formed package detours-9764ceb-x64-v143-20260223.7z if necessary...
+Copying detours-9764ceb-x64-v143-20260223.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning detours-9764ceb-x64-v143-20260223.7z...
+Done detours-9764ceb-x64-v143-20260223.7z.
+
+==================================================
+Getting dnssd-2881.60.4-x64-v143-20260209.7z...
+Downloading dnssd-2881.60.4-x64-v143-20260209.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100 152.9k 100 152.9k   0      0 108.5k      0   00:01   00:01              0100 152.9k 100 152.9k   0      0 108.5k      0   00:01   00:01              0100 152.9k 100 152.9k   0      0 108.5k      0   00:01   00:01              0
+Extracting dnssd-2881.60.4-x64-v143-20260209.7z...
+Re-arrange old-formed package dnssd-2881.60.4-x64-v143-20260209.7z if necessary...
+Copying dnssd-2881.60.4-x64-v143-20260209.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning dnssd-2881.60.4-x64-v143-20260209.7z...
+Done dnssd-2881.60.4-x64-v143-20260209.7z.
+
+==================================================
+Getting expat-2.9.0-x64-v143-20261023.7z...
+Downloading expat-2.9.0-x64-v143-20261023.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100 240.0k 100 240.0k   0      0 658.9k      0                              0100 240.0k 100 240.0k   0      0 658.8k      0                              0100 240.0k 100 240.0k   0      0 658.6k      0                              0
+Extracting expat-2.9.0-x64-v143-20261023.7z...
+Re-arrange old-formed package expat-2.9.0-x64-v143-20261023.7z if necessary...
+Copying expat-2.9.0-x64-v143-20261023.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning expat-2.9.0-x64-v143-20261023.7z...
+Done expat-2.9.0-x64-v143-20261023.7z.
+
+==================================================
+Getting freetype-2.14.3-x64-v143-20260408.7z...
+Downloading freetype-2.14.3-x64-v143-20260408.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100  1.26M 100  1.26M   0      0  0.99M      0   00:01   00:01              0100  1.26M 100  1.26M   0      0  0.99M      0   00:01   00:01              0100  1.26M 100  1.26M   0      0  0.99M      0   00:01   00:01              0
+Extracting freetype-2.14.3-x64-v143-20260408.7z...
+Re-arrange old-formed package freetype-2.14.3-x64-v143-20260408.7z if necessary...
+Copying freetype-2.14.3-x64-v143-20260408.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning freetype-2.14.3-x64-v143-20260408.7z...
+Done freetype-2.14.3-x64-v143-20260408.7z.
+
+==================================================
+Getting fstrcmp-0.7-x64-v143-20260223.7z...
+Downloading fstrcmp-0.7-x64-v143-20260223.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100  24337 100  24337   0      0  33218      0                              0100  24337 100  24337   0      0  33214      0                              0100  24337 100  24337   0      0  33210      0                              0
+Extracting fstrcmp-0.7-x64-v143-20260223.7z...
+Re-arrange old-formed package fstrcmp-0.7-x64-v143-20260223.7z if necessary...
+Copying fstrcmp-0.7-x64-v143-20260223.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning fstrcmp-0.7-x64-v143-20260223.7z...
+Done fstrcmp-0.7-x64-v143-20260223.7z.
+
+==================================================
+Getting harfbuzz-12.3.2-x64-v143-20260209.7z...
+Downloading harfbuzz-12.3.2-x64-v143-20260209.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0           00:05              0  0      0   0      0   0      0      0      0           00:07              0  4  4.00M   4 175.6k   0      0  20611      0   03:23   00:08   03:15  63310 32  4.00M  32  1.28M   0      0 134.6k      0   00:30   00:09   00:21 339.8k100  4.00M 100  4.00M   0      0 389.2k      0   00:10   00:10         339.8k100  4.00M 100  4.00M   0      0 389.2k      0   00:10   00:10         339.8k100  4.00M 100  4.00M   0      0 389.2k      0   00:10   00:10         339.8k
+Extracting harfbuzz-12.3.2-x64-v143-20260209.7z...
+Re-arrange old-formed package harfbuzz-12.3.2-x64-v143-20260209.7z if necessary...
+Copying harfbuzz-12.3.2-x64-v143-20260209.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning harfbuzz-12.3.2-x64-v143-20260209.7z...
+Done harfbuzz-12.3.2-x64-v143-20260209.7z.
+
+==================================================
+Getting libaacs-0.11.1-x64-v143-20260223.7z...
+Downloading libaacs-0.11.1-x64-v143-20260223.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100  1.06M 100  1.06M   0      0 590.5k      0   00:01   00:01              0100  1.06M 100  1.06M   0      0 590.5k      0   00:01   00:01              0100  1.06M 100  1.06M   0      0 590.5k      0   00:01   00:01              0
+Extracting libaacs-0.11.1-x64-v143-20260223.7z...
+Re-arrange old-formed package libaacs-0.11.1-x64-v143-20260223.7z if necessary...
+Copying libaacs-0.11.1-x64-v143-20260223.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning libaacs-0.11.1-x64-v143-20260223.7z...
+Done libaacs-0.11.1-x64-v143-20260223.7z.
+
+==================================================
+Getting libbdplus-0.2.0-x64-v143-20260223.7z...
+Downloading libbdplus-0.2.0-x64-v143-20260223.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100  1.01M 100  1.01M   0      0 616.6k      0   00:01   00:01              0100  1.01M 100  1.01M   0      0 616.6k      0   00:01   00:01              0100  1.01M 100  1.01M   0      0 616.6k      0   00:01   00:01              0
+Extracting libbdplus-0.2.0-x64-v143-20260223.7z...
+Re-arrange old-formed package libbdplus-0.2.0-x64-v143-20260223.7z if necessary...
+Copying libbdplus-0.2.0-x64-v143-20260223.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning libbdplus-0.2.0-x64-v143-20260223.7z...
+Done libbdplus-0.2.0-x64-v143-20260223.7z.
+
+==================================================
+Getting libcdio-2.3.0-x64-v143-20260223.7z...
+Downloading libcdio-2.3.0-x64-v143-20260223.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100 939.6k 100 939.6k   0      0  1.19M      0                              0100 939.6k 100 939.6k   0      0  1.19M      0                              0100 939.6k 100 939.6k   0      0  1.19M      0                              0
+Extracting libcdio-2.3.0-x64-v143-20260223.7z...
+Re-arrange old-formed package libcdio-2.3.0-x64-v143-20260223.7z if necessary...
+Copying libcdio-2.3.0-x64-v143-20260223.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning libcdio-2.3.0-x64-v143-20260223.7z...
+Done libcdio-2.3.0-x64-v143-20260223.7z.
+
+==================================================
+Getting libfribidi-1.0.8-x64-v141-20200105.7z...
+Downloading libfribidi-1.0.8-x64-v141-20200105.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100  70231 100  70231   0      0 121.1k      0                              0100  70231 100  70231   0      0 121.1k      0                              0100  70231 100  70231   0      0 121.1k      0                              0
+Extracting libfribidi-1.0.8-x64-v141-20200105.7z...
+Re-arrange old-formed package libfribidi-1.0.8-x64-v141-20200105.7z if necessary...
+Copying libfribidi-1.0.8-x64-v141-20200105.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning libfribidi-1.0.8-x64-v141-20200105.7z...
+Done libfribidi-1.0.8-x64-v141-20200105.7z.
+
+==================================================
+Getting libiconv-1.19-x64-v143-20260403.7z...
+Downloading libiconv-1.19-x64-v143-20260403.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100 598.4k 100 598.4k   0      0 474.7k      0   00:01   00:01              0100 598.4k 100 598.4k   0      0 474.7k      0   00:01   00:01              0100 598.4k 100 598.4k   0      0 474.7k      0   00:01   00:01              0
+Extracting libiconv-1.19-x64-v143-20260403.7z...
+Re-arrange old-formed package libiconv-1.19-x64-v143-20260403.7z if necessary...
+Copying libiconv-1.19-x64-v143-20260403.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning libiconv-1.19-x64-v143-20260403.7z...
+Done libiconv-1.19-x64-v143-20260403.7z.
+
+==================================================
+Getting libplist-2.7.0-x64-v143-20260211.7z...
+Downloading libplist-2.7.0-x64-v143-20260211.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100 579.8k 100 579.8k   0      0 469.7k      0   00:01   00:01              0100 579.8k 100 579.8k   0      0 469.6k      0   00:01   00:01              0100 579.8k 100 579.8k   0      0 469.6k      0   00:01   00:01              0
+Extracting libplist-2.7.0-x64-v143-20260211.7z...
+Re-arrange old-formed package libplist-2.7.0-x64-v143-20260211.7z if necessary...
+Copying libplist-2.7.0-x64-v143-20260211.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning libplist-2.7.0-x64-v143-20260211.7z...
+Done libplist-2.7.0-x64-v143-20260211.7z.
+
+==================================================
+Getting libxml2-2.15.1-x64-v143-20260211.7z...
+Downloading libxml2-2.15.1-x64-v143-20260211.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100  1.20M 100  1.20M   0      0 748.9k      0   00:01   00:01          0.98M100  1.20M 100  1.20M   0      0 748.9k      0   00:01   00:01          0.98M100  1.20M 100  1.20M   0      0 748.8k      0   00:01   00:01          0.98M100  1.20M 100  1.20M   0      0 748.8k      0   00:01   00:01          0.98M
+Extracting libxml2-2.15.1-x64-v143-20260211.7z...
+Re-arrange old-formed package libxml2-2.15.1-x64-v143-20260211.7z if necessary...
+Copying libxml2-2.15.1-x64-v143-20260211.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning libxml2-2.15.1-x64-v143-20260211.7z...
+Done libxml2-2.15.1-x64-v143-20260211.7z.
+
+==================================================
+Getting miniwdk-10.0.17763-20200106.7z...
+Downloading miniwdk-10.0.17763-20200106.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100 203.6k 100 203.6k   0      0 206.2k      0                              0100 203.6k 100 203.6k   0      0 206.2k      0                              0100 203.6k 100 203.6k   0      0 206.2k      0                              0
+Extracting miniwdk-10.0.17763-20200106.7z...
+Re-arrange old-formed package miniwdk-10.0.17763-20200106.7z if necessary...
+Copying miniwdk-10.0.17763-20200106.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning miniwdk-10.0.17763-20200106.7z...
+Done miniwdk-10.0.17763-20200106.7z.
+
+==================================================
+Getting openssl-3.5.9-x64-v143-20261004.7z...
+Downloading openssl-3.5.9-x64-v143-20261004.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0 75  8.73M  75  6.60M   0      0  3.81M      0   00:02   00:01   00:01  6.53M100  8.73M 100  8.73M   0      0  5.02M      0   00:01   00:01          6.53M100  8.73M 100  8.73M   0      0  5.02M      0   00:01   00:01          6.53M100  8.73M 100  8.73M   0      0  5.01M      0   00:01   00:01          6.53M
+Extracting openssl-3.5.9-x64-v143-20261004.7z...
+Re-arrange old-formed package openssl-3.5.9-x64-v143-20261004.7z if necessary...
+Copying openssl-3.5.9-x64-v143-20261004.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning openssl-3.5.9-x64-v143-20261004.7z...
+Done openssl-3.5.9-x64-v143-20261004.7z.
+
+==================================================
+Getting pillow-12.3.0-x64-v143-20260806.7z...
+Downloading pillow-12.3.0-x64-v143-20260806.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100  1.92M 100  1.92M   0      0  1.54M      0   00:01   00:01              0100  1.92M 100  1.92M   0      0  1.54M      0   00:01   00:01              0100  1.92M 100  1.92M   0      0  1.54M      0   00:01   00:01              0
+Extracting pillow-12.3.0-x64-v143-20260806.7z...
+Re-arrange old-formed package pillow-12.3.0-x64-v143-20260806.7z if necessary...
+Copying pillow-12.3.0-x64-v143-20260806.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning pillow-12.3.0-x64-v143-20260806.7z...
+Done pillow-12.3.0-x64-v143-20260806.7z.
+
+==================================================
+Getting pycryptodome-3.24.1-x64-v143-20261012.7z...
+Downloading pycryptodome-3.24.1-x64-v143-20261012.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100  1.74M 100  1.74M   0      0  1.12M      0   00:01   00:01              0100  1.74M 100  1.74M   0      0  1.12M      0   00:01   00:01              0100  1.74M 100  1.74M   0      0  1.12M      0   00:01   00:01              0
+Extracting pycryptodome-3.24.1-x64-v143-20261012.7z...
+Re-arrange old-formed package pycryptodome-3.24.1-x64-v143-20261012.7z if necessary...
+Copying pycryptodome-3.24.1-x64-v143-20261012.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning pycryptodome-3.24.1-x64-v143-20261012.7z...
+Done pycryptodome-3.24.1-x64-v143-20261012.7z.
+
+==================================================
+Getting python-3.14.10-x64-v143-20261105.7z...
+Downloading python-3.14.10-x64-v143-20261105.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0 32 19.99M  32  6.54M   0      0  4.15M      0   00:04   00:01   00:03  6.48M100 19.99M 100 19.99M   0      0 10.37M      0   00:01   00:01          6.48M100 19.99M 100 19.99M   0      0 10.37M      0   00:01   00:01          6.48M100 19.99M 100 19.99M   0      0 10.37M      0   00:01   00:01          6.48M
+Extracting python-3.14.10-x64-v143-20261105.7z...
+Re-arrange old-formed package python-3.14.10-x64-v143-20261105.7z if necessary...
+Copying python-3.14.10-x64-v143-20261105.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning python-3.14.10-x64-v143-20261105.7z...
+Done python-3.14.10-x64-v143-20261105.7z.
+
+==================================================
+Getting shairplay-096b61a-x64-v143-20260331.7z...
+Downloading shairplay-096b61a-x64-v143-20260331.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100 432.4k 100 432.4k   0      0 347.2k      0   00:01   00:01              0100 432.4k 100 432.4k   0      0 347.2k      0   00:01   00:01              0100 432.4k 100 432.4k   0      0 347.2k      0   00:01   00:01              0
+Extracting shairplay-096b61a-x64-v143-20260331.7z...
+Re-arrange old-formed package shairplay-096b61a-x64-v143-20260331.7z if necessary...
+Copying shairplay-096b61a-x64-v143-20260331.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning shairplay-096b61a-x64-v143-20260331.7z...
+Done shairplay-096b61a-x64-v143-20260331.7z.
+
+==================================================
+Getting sqlite-3.51.3-x64-v143-20260408.7z...
+Downloading sqlite-3.51.3-x64-v143-20260408.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100  1.16M 100  1.16M   0      0 846.6k      0   00:01   00:01              0100  1.16M 100  1.16M   0      0 846.5k      0   00:01   00:01              0100  1.16M 100  1.16M   0      0 846.5k      0   00:01   00:01              0
+Extracting sqlite-3.51.3-x64-v143-20260408.7z...
+Re-arrange old-formed package sqlite-3.51.3-x64-v143-20260408.7z if necessary...
+Copying sqlite-3.51.3-x64-v143-20260408.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning sqlite-3.51.3-x64-v143-20260408.7z...
+Done sqlite-3.51.3-x64-v143-20260408.7z.
+
+==================================================
+Getting tinyxml-2.6.2-x64-v143-20260223.7z...
+Downloading tinyxml-2.6.2-x64-v143-20260223.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0           00:01              0 25 372.2k  25  97915   0      0  32976      0   00:11   00:02   00:09  92544 34 372.2k  34 127.6k   0      0  32160      0   00:11   00:04   00:07  60718 90 372.2k  90 335.6k   0      0  57244      0   00:06   00:06          83978 90 372.2k  90 335.6k   0      0  49063      0   00:07   00:07          67472 90 372.2k  90 335.6k   0      0  42911      0   00:08   00:08          56360 90 372.2k  90 335.6k   0      0  38144      0   00:09   00:09          40685 90 372.2k  90 335.6k   0      0  34328      0   00:11   00:10   00:01  35808 90 372.2k  90 335.6k   0      0  31205      0   00:12   00:11   00:01      0 90 372.2k  90 335.6k   0      0  28602      0   00:13   00:12   00:01      0 90 372.2k  90 335.6k   0      0  26404      0   00:14   00:13   00:01      0100 372.2k 100 372.2k   0      0  28972      0   00:13   00:13           7293100 372.2k 100 372.2k   0      0  28972      0   00:13   00:13           7293100 372.2k 100 372.2k   0      0  28972      0   00:13   00:13           7293
+Extracting tinyxml-2.6.2-x64-v143-20260223.7z...
+Re-arrange old-formed package tinyxml-2.6.2-x64-v143-20260223.7z if necessary...
+Copying tinyxml-2.6.2-x64-v143-20260223.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning tinyxml-2.6.2-x64-v143-20260223.7z...
+Done tinyxml-2.6.2-x64-v143-20260223.7z.
+
+==================================================
+Getting zlib-1.3.2-x64-v143-20260302.7z...
+Downloading zlib-1.3.2-x64-v143-20260302.7z from https://mirrors.kodi.tv/build-deps/win32...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0100 945.5k 100 945.5k   0      0 716.6k      0   00:01   00:01              0100 945.5k 100 945.5k   0      0 716.6k      0   00:01   00:01              0100 945.5k 100 945.5k   0      0 716.5k      0   00:01   00:01              0
+Extracting zlib-1.3.2-x64-v143-20260302.7z...
+Re-arrange old-formed package zlib-1.3.2-x64-v143-20260302.7z if necessary...
+Copying zlib-1.3.2-x64-v143-20260302.7z to path D:\a\Velnoxi\Velnoxi\project\BuildDependencies\x64...
+Post-Cleaning zlib-1.3.2-x64-v143-20260302.7z...
+Done zlib-1.3.2-x64-v143-20260302.7z.
+
+==================================================
+All formed packages ready.
