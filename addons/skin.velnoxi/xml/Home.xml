@@ -76,7 +76,8 @@
 		</control>
 
 		<!-- Under a pointer the focus is often on nothing, and the next key gives it to the control
-		     a page names for that. This one hands it on to the row the page shows. -->
+		     a page names for that. This one hands it on to what the page shows. A control in a
+		     hidden group must not be asked: it takes the focus all the same, unseen. -->
 		<control type="button" id="8999">
 			<width>1</width>
 			<height>1</height>
@@ -86,9 +87,11 @@
 			<ondown>7002</ondown>
 			<onleft>7002</onleft>
 			<onright>7002</onright>
-			<onfocus condition="$EXP[VxRow2]">SetFocus(9150)</onfocus>
-			<onfocus condition="$EXP[VxRow3]">SetFocus(9200)</onfocus>
-			<onfocus condition="!$EXP[VxRow2] + !$EXP[VxRow3]">SetFocus(8001)</onfocus>
+			<onfocus condition="!$EXP[VxSignedIn]">SetFocus(8901)</onfocus>
+			<onfocus condition="$EXP[VxSignedIn] + !$EXP[VxConnected]">SetFocus(8951)</onfocus>
+			<onfocus condition="$EXP[VxSignedIn] + $EXP[VxConnected] + $EXP[VxRow2]">SetFocus(9150)</onfocus>
+			<onfocus condition="$EXP[VxSignedIn] + $EXP[VxConnected] + $EXP[VxRow3]">SetFocus(9200)</onfocus>
+			<onfocus condition="$EXP[VxSignedIn] + $EXP[VxConnected] + !$EXP[VxRow2] + !$EXP[VxRow3]">SetFocus(8001)</onfocus>
 		</control>
 
 		<!-- Top navigation -->
