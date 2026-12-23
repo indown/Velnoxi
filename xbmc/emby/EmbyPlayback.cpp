@@ -296,7 +296,14 @@ bool KODI::EMBY::OnFullScreenVideoAction(int actionId)
     case ACTION_SHOW_GUI:
     case ACTION_NAV_BACK:
     case ACTION_PREVIOUS_MENU:
-      return reporter.DismissOffer();
+      if (reporter.DismissOffer())
+        return true;
+      // Kodi would show the page again and let the video play on behind it, and the pages for
+      // what a server has show nothing of a video that plays.
+      if (!g_application.CurrentFileItem().HasProperty(PROPERTY_PLAY_SESSION))
+        return false;
+      CServiceBroker::GetAppMessenger()->PostMsg(TMSG_MEDIA_STOP);
+      return true;
     default:
       return false;
   }

@@ -103,8 +103,9 @@ PlaybackPreferences GetPlaybackPreferences(const CEmbyClient& client);
 std::shared_ptr<CFileItem> GetNextEpisode(const CEmbyClient& client, const CFileItem& episode);
 
 /*!
- * \brief Let what is on offer while an item plays have a key pressed in the full-screen video.
- * \return true if that used the key up: it took the offer or put it away
+ * \brief Let what is on offer while an item plays have a key pressed in the full-screen video,
+ * and have going back from an item of a server end its playback.
+ * \return true if that used the key up: it took the offer, put it away or ended playback
  */
 bool OnFullScreenVideoAction(int actionId);
 
